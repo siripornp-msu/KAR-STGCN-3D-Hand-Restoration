@@ -1,3 +1,4 @@
+**Author:** Asst. Prof. Dr. Siriporn Noiumkar ([ORCID: 0009-0006-8444-7177](https://orcid.org/0009-0006-8444-7177))  
 # Independent Reproduction & Artifact Integrity Certificate (`v2.0.0`)
 
 **Repository:** `https://github.com/siripornp-msu/KAR-STGCN-3D-Hand-Restoration`  

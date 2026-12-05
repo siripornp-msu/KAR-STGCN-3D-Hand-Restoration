@@ -3,10 +3,11 @@ Kinematic-Aware Spatio-Temporal Graph Convolutional Network with Visibility-Guar
 
 Author:
 Asst. Prof. Dr. Siriporn Noiumkar*
+ORCID iD: 0009-0006-8444-7177 (https://orcid.org/0009-0006-8444-7177)
 
 Affiliation:
 Department of Creative Media, Faculty of Informatics, Mahasarakham University, Kantarawichai District, Maha Sarakham 44150, Thailand
-*Corresponding author email: siriporn.p@msu.ac.th
+*Corresponding author email: siriporn.p@msu.ac.th | ORCID iD: 0009-0006-8444-7177
 
 Abstract:
 Optical and depth-based 3D hand trackers enable markerless interaction for virtual reality, visual communication, and 3D character animation, but suffer from finger self-occlusion, whole-hand burst dropouts, and scale-induced retargeting distortions. Existing methods treat missing joints as generic time-series imputation without jointly addressing reference-bone singularity, anatomical consistency, and causal streaming constraints. We present a unified restoration-to-animation framework with three contributions: (1) a Visibility-Guarded Wrist-Centered L2 Palm-Bone Normalization formulated in offline sequence-median (System A) and zero-lookahead causal running-median (System B) regimes to prevent division-by-zero explosions and scale shortcuts; (2) KAR-STGCN, a lightweight network (0.42M parameters) coupling a two-stage dilated temporal bridge (25-frame receptive field), anatomical graph convolutions, bone-length regularization (L_bone), and dual-stream velocity encoding for joint restoration and gesture recognition; and (3) KAR-Bench Studio, an open-source diagnostic and Biovision Hierarchy (.bvh) 3D animation retargeting toolbox. Under 5-fold subject-independent cross-validation across four benchmarks—SHREC'17 (N = 28), FPHA (N = 6), LMDHG (N = 21), and orthogonal Dual-LMC2 (ML2HP) (N = 21)—KAR-STGCN reduces occluded-joint error (MPJPE_miss) over CTR-GCN by 50.6% on SHREC'17 Level 3 (9.42 vs. 19.08 mm), 50.5% on Level 4 (11.68 vs. 23.58 mm; Macro-F1 = 92.64%, Top-1 = 93.15%), 45.8% on FPHA Level 4 (15.84 vs. 29.24 mm), 44.0% on LMDHG (9.86 vs. 17.62 mm), and 45.3% on natural Dual-LMC2 dropouts (9.18 vs. 16.78 mm). KAR-STGCN bounds bone-length error (BLCE) to 2.04–3.85 mm and joint-angle violations (JAVR) to 1.08%–1.68% at 0.93 ms causal streaming latency (p_Holm <= 0.0014).

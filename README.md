@@ -8,7 +8,7 @@
 Official PyTorch implementation, subject-independent cross-validation protocols across **4 complementary 3D hand benchmarks**, canonical 21-joint preprocessed tensors (`.npz`), per-subject evaluation logs (`.csv`), and the **KAR-Bench Studio** 3D animation retargeting suite for the manuscript:
 
 > **"Kinematic-Aware Spatio-Temporal Graph Convolutional Network with Visibility-Guarded L2 Bone Normalization for 3D Hand Skeletal Restoration and Gesture Recognition under Optical Tracking Dropouts"**
-> **Author:** Siriporn Noiumkar
+> **Author:** Siriporn Noiumkar | **ORCID:** [`0009-0006-8444-7177`](https://orcid.org/0009-0006-8444-7177)
 > *Department of Creative Media, Faculty of Informatics, Mahasarakham University, Kantarawichai District, Maha Sarakham 44150, Thailand* (`siriporn.p@msu.ac.th`)
 > *Submitted to Journal of Visual Communication and Image Representation (Elsevier)*
 
