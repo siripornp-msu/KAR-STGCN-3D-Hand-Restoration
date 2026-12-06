@@ -1,0 +1,11 @@
+Declaration of Interests:
+The author declares no known competing financial interests or personal relationships.
+
+Funding:
+This research project was financially supported by Mahasarakham University.
+
+CRediT Author Statement:
+Siriporn Noiumkar: Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data Curation, Writing - Original Draft, Writing - Review & Editing, Visualization, Project administration, Funding acquisition.
+
+Declaration of Generative AI in the Writing Process:
+During the preparation of this work, the author used generative AI tools strictly for English language polishing and LaTeX table formatting verification, in accordance with Elsevier publishing ethics. After using these tools, the author reviewed and edited the content as needed and takes full responsibility for the content of the publication.

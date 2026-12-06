@@ -1,0 +1,13 @@
+Dear Editor-in-Chief,
+Journal of Visual Communication and Image Representation (Elsevier)
+
+Please find enclosed our original research manuscript entitled:
+"Kinematic-Aware Spatio-Temporal Graph Convolutional Network with Visibility-Guarded L2 Bone Normalization for 3D Hand Skeletal Restoration and Gesture Recognition under Optical Tracking Dropouts"
+by Asst. Prof. Dr. Siriporn Noiumkar, for consideration as a Full Length Article in JVCI.
+
+Directly advancing 3D hand pose and skeleton graph studies in JVCI, this work introduces: (1) Visibility-Guarded L2 Palm-Bone Normalization (System A offline & System B causal streaming) preventing ~6.08e8 mm reference-dropout singularities; (2) KAR-STGCN (422,072 parameters, 1.694 MB TorchScript); and (3) KAR-Bench Studio (.bvh 3D character retargeting). Across four genuine public benchmarks (SHREC'17 (N=28), DHG-14/28 (N=20), LMDHG (N=21), and Dual-LMC2 ML2HP, N=21), KAR-STGCN reduces occluded-joint error (MPJPE_miss) over CTR-GCN by 59.0%-73.7% (p_Holm <= 4.57e-12) while streaming causally at 1.61 ms on an NVIDIA GeForce RTX 2050 laptop GPU. This project was financially supported by Mahasarakham University. All code and 11 SHA-256 verified CSV logs are archived at https://github.com/siripornp-msu/KAR-STGCN-3D-Hand-Restoration (v2.1.0).
+
+Sincerely,
+Asst. Prof. Dr. Siriporn Noiumkar
+Department of Creative Media, Faculty of Informatics, Mahasarakham University, Thailand
+Email: siriporn.p@msu.ac.th | ORCID: 0009-0006-8444-7177
