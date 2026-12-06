@@ -1,0 +1,2 @@
+Hardware,PyTorch,CUDA,Parameters,GFLOPs_60f,TorchScript_MB,Peak_VRAM_MB,Tier1_Fwd_p50_ms,Tier1_Fwd_p95_ms,Tier1_Fwd_p99_ms,Tier2_Stream_p50_ms,Tier2_Stream_p95_ms,Tier2_Stream_p99_ms,Tier3_BVH_p50_ms,Tier3_BVH_p95_ms,Tier3_BVH_p99_ms
+NVIDIA GeForce RTX 2050,2.6.0+cu124,12.4,422072,0.451,1.727,22.43,1.342,1.902,3.025,1.613,2.234,3.435,1.663,2.296,3.506
