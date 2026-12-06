@@ -1,0 +1,15 @@
+Ablation,MPJPE_all,MPJPE_miss,BLCE,Macro_F1
+Full_KAR_STGCN_RF25_lb0.6,9.64,22.01,4.13,91.37
+wo_Dilated_Bridge,13.66,35.07,6.42,90.78
+RF_13_Short,9.64,21.84,4.11,91.13
+RF_37_Long,9.91,22.73,4.23,91.45
+Purely_Learned_Adjacency,10.07,22.22,4.19,91.48
+wo_Bone_Loss_lb0.0,9.8,22.28,4.38,91.14
+Bone_Loss_lb0.1,11.37,26.7,4.6,90.48
+Bone_Loss_lb1.0,11.11,25.91,4.44,90.57
+wo_Velocity_Stream,11.59,27.38,4.58,86.42
+Inferred_Kinematic_Mask_Vhat,11.29,26.42,4.51,90.83
+Mask_Flip_5pct,50.09,162.76,48.66,65.99
+Mask_Flip_10pct,77.6,258.83,58.09,53.33
+Mask_Flip_15pct,97.22,326.59,58.01,46.25
+Mask_Flip_20pct,111.88,375.92,54.81,42.03

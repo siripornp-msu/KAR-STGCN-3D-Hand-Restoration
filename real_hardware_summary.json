@@ -1,0 +1,32 @@
+{
+  "device_type": "cuda",
+  "hardware_name": "NVIDIA GeForce RTX 2050",
+  "pytorch_version": "2.6.0+cu124",
+  "cuda_version": "12.4",
+  "exact_parameter_count": 422072,
+  "exact_parameters_millions": 0.4221,
+  "exact_macs_60f": 225476880,
+  "exact_gflops_60f": 0.451,
+  "torchscript_serialized_mb": 1.727,
+  "peak_gpu_vram_mb": 22.43,
+  "trials_measured": 1000,
+  "realtime_120hz_budget_ms": 8.333,
+  "passes_120hz_p99_budget": true,
+  "tier1_fwd_ms": {
+    "p50": 1.342,
+    "p95": 1.902,
+    "p99": 3.025
+  },
+  "tier2_stream_ms": {
+    "p50": 1.613,
+    "p95": 2.234,
+    "p99": 3.435
+  },
+  "tier3_bvh_ms": {
+    "p50": 1.663,
+    "p95": 2.296,
+    "p99": 3.506
+  },
+  "sha256_csv": "42c9211717061e1fb67b80c1c1cacf2ec6a271ea1e3ca7cb5cf9cb4f3e491e48",
+  "sha256_bvh": "10aff9924389ed80d0f0620c17b5c39937cf018e10993f3de030d0f2c2b7c66a"
+}

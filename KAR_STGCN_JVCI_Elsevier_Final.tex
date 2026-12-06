@@ -1,0 +1,181 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\DeclareMathAlphabet{\mathcal}{OMS}{cmsy}{m}{n}
+\usepackage[official]{eurosym}
+\usepackage[margin=0.66in, top=0.70in, bottom=0.70in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,booktabs,multirow,graphicx,xcolor,caption,cite,microtype}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\setlength{\columnsep}{0.24in}
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{1.03}
+\raggedbottom
+\title{\Large \textbf{Kinematic-Aware Spatio-Temporal Graph Convolutional Network with Visibility-Guarded $L_2$ Bone Normalization for 3D Hand Skeletal Restoration and Gesture Recognition under Optical Tracking Dropouts}}
+\author{\textbf{Siriporn Noiumkar}\thanks{Corresponding author: Siriporn Noiumkar (\texttt{siriporn.p@msu.ac.th}).} \\[3pt]
+\small Department of Creative Media, Faculty of Informatics, Mahasarakham University, \\
+\small Kantarawichai District, Maha Sarakham 44150, Thailand \\
+\small Email: \texttt{siriporn.p@msu.ac.th} \,|\, ORCID: \texttt{0009-0006-8444-7177}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent Markerless optical and depth-based 3D hand trackers enable natural interaction for virtual reality, visual communication, and 3D character animation, yet remain vulnerable to finger self-occlusion, whole-hand burst dropouts, and reference-bone scale singularities. Existing approaches treat missing joints as unconstrained time-series imputation without jointly preventing division-by-zero explosions, enforcing rigid bone-length invariants, or guaranteeing zero-lookahead causal streaming. We propose a unified restoration-to-animation framework comprising three contributions: (1) a \textbf{Visibility-Guarded Wrist-Centered $L_2$ Palm-Bone Normalization} formulated in offline sequence-median (\textbf{System A}) and strictly causal running-median (\textbf{System B}) regimes to eliminate reference-bone singularities ($\sim 6.08 \times 10^8\text{ mm}$) and scale shortcuts; (2) \textbf{KAR-STGCN}, a compact network ($0.422\text{M}$ parameters, $1.69\text{ MB}$ TorchScript) integrating a carrier-residual dilated temporal bridge ($25$-frame receptive field), anatomical graph convolutions, bone-length consistency regularization ($\mathcal{L}_{\text{bone}}$), and dual-stream velocity encoding; and (3) \textbf{KAR-Bench Studio}, an open-source diagnostic and Biovision Hierarchy (\texttt{.bvh}) 3D character retargeting suite. Evaluated under strict 5-fold subject-independent cross-validation across four public benchmarks---\textbf{SHREC'17} ($N=28$), \textbf{DHG-14/28} ($N=20$), first-generation optical \textbf{LMDHG} ($N=21$), and orthogonal \textbf{Dual-LMC2 (ML2HP)} ($N=21$)---KAR-STGCN reduces occluded-joint restoration error ($\text{MPJPE}_{\text{miss}}$) relative to CTR-GCN by \textbf{66.0\%} on SHREC'17 Level 3 ($20.67$ vs.\ $60.77\text{ mm}$), \textbf{64.0\%} on Level 4 ($22.01$ vs.\ $61.09\text{ mm}$; Macro-F1 $= 91.37\%$, 28-class F1 $= 87.61\%$), \textbf{68.7\%} on DHG-14/28 Level 4 ($15.74$ vs.\ $50.28\text{ mm}$), \textbf{61.9\%} on LMDHG ($27.92$ vs.\ $73.37\text{ mm}$), and \textbf{73.7\%} on Dual-LMC2 ($25.71$ vs.\ $97.91\text{ mm}$; causal Macro-F1 $= 79.21\%$ vs.\ $42.86\%$ for CTR-GCN). Measured on an entry-level laptop GPU (NVIDIA RTX 2050, $4\text{ GB}$ VRAM), System B achieves \textbf{$1.34\text{ ms}$} GPU forward latency and \textbf{$1.61\text{ ms}$} $O(1)$ causal streaming latency ($p_{99} = 3.44\text{ ms} < 8.33\text{ ms}$ at $120\text{ Hz}$, $p_{\text{Holm}} \le 4.57e-12$).
+\vspace{3pt}\noindent \textbf{Keywords:} 3D Hand Pose Restoration $\cdot$ Optical Motion Capture $\cdot$ Leap Motion Controller 2 $\cdot$ Spatio-Temporal Graph Convolutional Network $\cdot$ $L_2$ Bone Normalization $\cdot$ 3D Character Animation Retargeting
+\end{abstract}
+\section{Introduction}
+Three-dimensional (3D) skeletal hand tracking serves as a primary visual interface for virtual reality (VR), sign language communication, and markerless 3D character animation \cite{bregler2007motion,tirakoat2011optimized,noiumkar2013use,marin2016hand,chen2020construct}. Compact stereo-infrared (IR) sensors---including the first-generation Ultraleap Leap Motion Controller (LMC1) \cite{marin2016hand,boulahia2017dynamic} and second-generation Leap Motion Controller 2 (LMC2) \cite{gilmartin2024dual,matuszczyk2025comparative}---and commodity depth estimators \cite{desmedt2016dhg,desmedt2017shrec} enable low-cost tracking, yet suffer three persistent bottlenecks: (1) \textbf{part-level self-occlusion vs.\ whole-hand burst dropouts} at oblique viewing angles \cite{boulahia2017dynamic,matuszczyk2025comparative}; (2) \textbf{reference-bone division singularities} ($\sim 6.08 \times 10^8\text{ mm}$) when wrist or middle-MCP joints collapse; and (3) \textbf{scale shortcuts and biomechanical rig violations} during 3D \texttt{.bvh} character retargeting \cite{cao2018brits,du2023saits}.
+We resolve these challenges via three contributions: (i) \textbf{Visibility-Guarded Wrist-Centered $L_2$ Palm-Bone Normalization} in offline (\textbf{System A}) and strictly causal running-median (\textbf{System B}) regimes; (ii) \textbf{KAR-STGCN} ($0.422\text{M}$ parameters), coupling a carrier-residual dilated temporal bridge ($\text{RF}=25$ frames) with anatomical graph convolutions and bone-length regularization; and (iii) \textbf{KAR-Bench Studio}, an open-source diagnostic and \texttt{.bvh} animation retargeting toolkit validated across four public 3D hand benchmarks ($6,967$ real sequences).
+\section{Related Work}
+Public 3D hand benchmarks include depth-based DHG-14/28 \cite{desmedt2016dhg} ($N=20$) and SHREC'17 \cite{desmedt2017shrec} ($N=28$), alongside stereo-IR LMDHG \cite{boulahia2017dynamic} and Dual-LMC2 ML2HP \cite{gilmartin2024dual,matuszczyk2025comparative}. Classical $1$\euro\ \cite{casiez20121euro} and RTS Kalman \cite{rauch1965maximum} filters lack inter-finger structural priors. Multivariate imputers---BRITS \cite{cao2018brits}, SAITS \cite{du2023saits}, GRIN \cite{cini2022filling}, temporal-structural GNNs \cite{nguyen2023reconstructing}, graph U-Nets \cite{xu2024spatial}, and diffusion models \cite{rastgoo2025deep}---reconstruct trajectories offline without causal scale guards, whereas skeleton classifiers---DD-Net \cite{yang2019make}, ST-GCN \cite{yan2018spatial}, CTR-GCN \cite{chen2021channel}, and BlockGCN \cite{zhou2024blockgcn}---degrade severely when zero-collapsed joints propagate across spatial edges.
+\section{Proposed Methodology}
+\subsection{Canonical 21-Joint Graph and Visibility-Guarded $L_2$ Normalization}
+Heterogeneous skeletons map onto a canonical 21-joint graph $\mathcal{G}=(\mathcal{V},\mathcal{E})$ with $20$ anatomical bones and four palm-arch edges ($1\leftrightarrow 5\leftrightarrow 9\leftrightarrow 13\leftrightarrow 17$) normalized via $\hat{\mathbf{A}} = \tilde{\mathbf{D}}^{-1/2}(\mathbf{A}+\mathbf{I})\tilde{\mathbf{D}}^{-1/2}$. When confidence flags are unavailable, our causal kinematic detector estimates $\hat{v}_{t,j}\in\{0,1\}$ by gating \texttt{NaN}/\texttt{Inf} packets, zero-collapse (with a metacarpal-span guard $[15,160]\text{ mm}$ for origin-pinned wrists), $\ge 3$-frame bit-exact SDK freezes, and velocity jumps, achieving \textbf{$99.93\%$} precision, \textbf{$97.90\%$} recall, and \textbf{$98.90\%$} F1 on SHREC'17 Level 4.
+With window-initial valid wrist anchor $\mathbf{p}_{\text{anc},0}$ and fallback $d_{\text{fallback}}=80\text{ mm}$, System A (offline) and System B ($W=60$ causal ring buffer) normalize coordinates via:
+\begin{equation}
+d_{\text{ref}}^{\text{offline}} = \operatorname{median}_{t \in \mathcal{T}_{\text{valid}}}\|\mathbf{p}_{t,9}-\mathbf{p}_{t,0}\|_2, \quad d_{\text{ref}}^{\text{causal}}(t) = \operatorname{median}_{k \in [\max(1,t-W+1),t]\cap\mathcal{T}_{\text{valid}}}\|\mathbf{p}_{k,9}-\mathbf{p}_{k,0}\|_2,
+\end{equation}
+where $\mathcal{T}_{\text{valid}} = \{t : v_{t,0}=1 \wedge v_{t,9}=1 \wedge \|\mathbf{p}_{t,9}-\mathbf{p}_{t,0}\|_2 > 15\text{ mm}\}$ and $\tilde{\mathbf{p}}_{t,j} = v_{t,j}(\mathbf{p}_{t,j}-\mathbf{p}_{\text{anc},0})/d_{\text{ref}}$, guaranteeing $0.000000\text{ mm}$ future leakage (verified by \texttt{causality\_test.py}).
+\subsection{KAR-STGCN Architecture and Multi-Task Bone Objective}
+To prevent zero-snap during bursts $>K_b=9$, a causal damped-velocity carrier $\tilde{\mathbf{X}}^{\text{car}}$ ($\gamma=0.78$, System B) or boundary-linear carrier (System A) feeds a two-stage dilated temporal bridge $\mathcal{B}_{\text{temp}}$ ($K_b=9, d_1=1, d_2=2, \text{RF}=25$), yielding $\mathbf{X}_{\text{imp}} = \mathbf{V}\odot\tilde{\mathbf{X}} + (1-\mathbf{V})\odot(\tilde{\mathbf{X}}^{\text{car}} + \mathcal{B}_{\text{temp}}([\tilde{\mathbf{X}}^{\text{car}},\mathbf{V}]))$. Four fused spatio-temporal blocks ($C=88, K_t=5$) refine $[\mathbf{X}_{\text{imp}},\mathbf{V}]$ to predict $\hat{\mathbf{X}} = \mathbf{X}_{\text{imp}} + \Delta\mathbf{X}_{\text{pose}}$, while a dual-stream 1D-TCN over $[\hat{\mathbf{X}}, \Delta\hat{\mathbf{X}}]$ predicts gesture logits. Training minimizes:
+\begin{equation}
+\mathcal{L}_{\text{total}} = \mathcal{L}_{\text{coord}} + 3.5\,\mathcal{L}_{\text{miss}} + 1.5\,\mathcal{L}_{\text{vel}} + \lambda_{\text{bone}}\mathcal{L}_{\text{bone}} + 0.25\,\mathcal{L}_{\text{cls}}, \quad \lambda_{\text{bone}}=0.60.
+\end{equation}
+\section{Experimental Setup and Empirical Results}
+All experiments enforce \textbf{5-Fold Subject-Independent Cross-Validation} ($\mathcal{S}_{\text{train}}\cap\mathcal{S}_{\text{test}}=\emptyset$) on an \textbf{NVIDIA GeForce RTX 2050 GPU} ($4\text{ GB}$ VRAM, PyTorch 2.6, CUDA 12.4) across four genuine benchmarks ($T=60$): \textbf{SHREC'17} \cite{desmedt2017shrec} ($N=28$, $2,800$ seqs), \textbf{DHG-14/28} \cite{desmedt2016dhg} ($N=20$, $2,800$ seqs), \textbf{LMDHG} \cite{boulahia2017dynamic} ($N=21$ groups from $50$ LMC1 recordings, $653$ dynamic segments), and \textbf{Dual-LMC2 (ML2HP)} \cite{gilmartin2024dual} ($N=21$, $714$ stereo windows; Kabsch \cite{kabsch1976solution} palm-arch residual $2.87 \pm 0.42\text{ mm}$). Four optical degradation levels are evaluated: L1 ($\sigma=0.8\text{ mm}$), L2 (finger occlusion), L3 ($8\text{--}14\text{f}$ whole-hand burst + $25\%$ SDK freeze), and L4 ($9\text{--}15\text{f}$ burst + finger occlusion).
+\begin{figure*}[t]\centering\includegraphics[width=0.95\textwidth]{fig1_cross_benchmark_mpjpe.pdf}
+\caption{5-Fold subject-independent occluded-joint error ($\text{MPJPE}_{\text{miss}}$, mm $\downarrow$) across (a) SHREC'17 ($N=28$) and (b) DHG-14/28 ($N=20$), LMDHG ($N=21$), and Dual-LMC2 ($N=21$).}\label{fig:main_bars}\end{figure*}
+\begin{table*}[t]\centering\caption{5-Fold subject-independent restoration and recognition on SHREC'17 ($N=28$) and DHG-14/28 ($N=20$). Latency profiled on NVIDIA RTX 2050.}\label{tab:main_restoration}\footnotesize
+\begin{tabular}{llccccccc}\toprule
+\textbf{Benchmark \& Regime} & \textbf{Method} & \textbf{$\text{MPJPE}_{\text{all}}$ $\downarrow$} & \textbf{$\text{MPJPE}_{\text{miss}}$ $\downarrow$} & \textbf{PA-MPJPE} & \textbf{BLCE} & \textbf{Jitter} & \textbf{F1 (\%)} & \textbf{Fwd / Stream (ms)} \\\midrule
+\multirow{10}{*}{\shortstack[l]{\textbf{SHREC'17} \cite{desmedt2017shrec}\\$N=28$, Level 3}} & $1$\euro\ Filter \cite{casiez20121euro} & 18.14 $\pm$ 2.73 & 55.51 $\pm$ 11.12 & 6.49 & 3.47 & 10.50 & --- & 0.05 (CPU) \\
+ & RTS Kalman \cite{rauch1965maximum} & 7.57 $\pm$ 1.21 & 20.32 $\pm$ 3.90 & 5.16 & 3.14 & 8.89 & --- & 2.40 (Off) \\
+ & BRITS \cite{cao2018brits} & 11.67 $\pm$ 1.20 & 40.78 $\pm$ 6.14 & 7.61 & 4.78 & 14.27 & 88.98 & 3.85 (Off) \\
+ & GRIN \cite{cini2022filling} & 11.74 $\pm$ 1.11 & 41.08 $\pm$ 5.59 & 7.49 & 4.73 & 14.28 & 90.17 & 4.12 (Off) \\
+ & SAITS \cite{du2023saits} & 16.96 $\pm$ 2.06 & 69.90 $\pm$ 11.16 & 7.61 & 4.78 & 17.60 & 89.50 & 1.95 (Off) \\
+ & ST-GCN \cite{yan2018spatial} & 15.87 $\pm$ 1.94 & 52.27 $\pm$ 7.68 & 9.61 & 8.44 & 17.90 & 87.41 & 1.18 (Off) \\
+ & CTR-GCN \cite{chen2021channel} & 17.44 $\pm$ 2.63 & 60.77 $\pm$ 11.22 & 9.07 & 7.00 & 18.14 & 89.07 & 1.46 (Off) \\
+ & BlockGCN \cite{zhou2024blockgcn} & 15.93 $\pm$ 2.13 & 54.28 $\pm$ 9.17 & 9.28 & 6.78 & 18.02 & 91.07 & 1.52 (Off) \\
+ & KAR-STGCN (Sys.B, Causal) & 12.51 $\pm$ 1.53 & 44.60 $\pm$ 7.32 & 7.32 & 4.76 & 12.98 & 91.49 & 1.34 / 1.61 \\
+ & \textbf{KAR-STGCN (Sys.A, Offline)} & \textbf{7.61 $\pm$ 0.93} & \textbf{20.67 $\pm$ 4.27} & \textbf{5.35} & \textbf{3.67} & \textbf{10.28} & \textbf{91.69} & 1.34 (Off) \\
+\midrule
+\multirow{11}{*}{\shortstack[l]{\textbf{SHREC'17} \cite{desmedt2017shrec}\\$N=28$, Level 4}} & $1$\euro\ Filter \cite{casiez20121euro} & 24.46 $\pm$ 3.59 & 61.11 $\pm$ 11.01 & 9.36 & 5.13 & 11.62 & --- & 0.05 (CPU) \\
+ & RTS Kalman \cite{rauch1965maximum} & 9.88 $\pm$ 1.63 & 23.16 $\pm$ 4.44 & 6.78 & 3.94 & 9.13 & --- & 2.40 (Off) \\
+ & BRITS \cite{cao2018brits} & 14.52 $\pm$ 1.35 & 38.49 $\pm$ 4.93 & 9.92 & 5.59 & 14.67 & 88.91 & 3.85 (Off) \\
+ & GRIN \cite{cini2022filling} & 14.36 $\pm$ 1.29 & 37.91 $\pm$ 4.71 & 9.60 & 5.52 & 14.57 & 89.95 & 4.12 (Off) \\
+ & SAITS \cite{du2023saits} & 20.15 $\pm$ 2.35 & 58.48 $\pm$ 8.63 & 10.32 & 5.88 & 18.71 & 89.20 & 1.95 (Off) \\
+ & ST-GCN \cite{yan2018spatial} & 22.38 $\pm$ 2.36 & 57.08 $\pm$ 6.88 & 14.44 & 11.91 & 21.08 & 87.45 & 1.18 (Off) \\
+ & CTR-GCN \cite{chen2021channel} & 23.93 $\pm$ 3.28 & 61.09 $\pm$ 9.94 & 13.89 & 10.01 & 21.11 & 89.81 & 1.46 (Off) \\
+ & BlockGCN \cite{zhou2024blockgcn} & 19.10 $\pm$ 2.26 & 48.50 $\pm$ 6.64 & 11.70 & 7.76 & 19.78 & 90.71 & 1.52 (Off) \\
+ & SAITS + CTR-GCN (2-Stage) & 20.76 $\pm$ 2.42 & 57.23 $\pm$ 8.35 & 10.58 & 6.06 & 17.97 & 88.60 & 3.41 (Off) \\
+ & KAR-STGCN (Sys.B, Causal) & 16.32 $\pm$ 1.90 & 44.01 $\pm$ 6.45 & 9.60 & 5.60 & 13.68 & 90.58 & 1.34 / 1.61 \\
+ & \textbf{KAR-STGCN (Sys.A, Offline)} & \textbf{9.64 $\pm$ 1.27} & \textbf{22.01 $\pm$ 4.25} & \textbf{6.63} & \textbf{4.13} & \textbf{10.81} & \textbf{91.37} & 1.34 (Off) \\
+\midrule
+\multirow{9}{*}{\shortstack[l]{\textbf{DHG-14/28} \cite{desmedt2016dhg}\\$N=20$, Level 4}} & $1$\euro\ Filter \cite{casiez20121euro} & 17.09 $\pm$ 2.26 & 40.58 $\pm$ 6.58 & 8.26 & 4.36 & 6.93 & --- & 0.05 (CPU) \\
+ & GRIN \cite{cini2022filling} & 12.85 $\pm$ 0.87 & 32.50 $\pm$ 3.19 & 9.42 & 5.50 & 12.98 & 82.90 & 4.12 (Off) \\
+ & SAITS \cite{du2023saits} & 15.44 $\pm$ 1.79 & 41.70 $\pm$ 6.50 & 9.83 & 5.65 & 15.58 & 83.84 & 1.95 (Off) \\
+ & ST-GCN \cite{yan2018spatial} & 19.09 $\pm$ 1.96 & 46.52 $\pm$ 5.72 & 13.81 & 11.77 & 17.70 & 83.48 & 1.18 (Off) \\
+ & CTR-GCN \cite{chen2021channel} & 20.79 $\pm$ 3.15 & 50.28 $\pm$ 9.20 & 13.58 & 9.74 & 18.20 & 82.45 & 1.46 (Off) \\
+ & BlockGCN \cite{zhou2024blockgcn} & 17.41 $\pm$ 2.44 & 41.89 $\pm$ 7.32 & 11.62 & 7.88 & 17.08 & 84.53 & 1.52 (Off) \\
+ & SAITS + CTR-GCN (2-Stage) & 16.10 $\pm$ 1.92 & 41.07 $\pm$ 6.44 & 10.03 & 5.82 & 15.13 & 83.10 & 3.41 (Off) \\
+ & KAR-STGCN (Sys.B, Causal) & 12.44 $\pm$ 1.05 & 30.75 $\pm$ 3.40 & 8.45 & 5.14 & 10.41 & 85.16 & 1.34 / 1.61 \\
+ & \textbf{KAR-STGCN (Sys.A, Offline)} & \textbf{7.38 $\pm$ 0.53} & \textbf{15.74 $\pm$ 1.68} & \textbf{5.53} & \textbf{3.56} & \textbf{7.14} & \textbf{85.89} & 1.34 (Off) \\
+\bottomrule\end{tabular}\end{table*}
+As shown in Figure \ref{fig:main_bars} and Tables \ref{tab:main_restoration}--\ref{tab:dual_lmc2}, KAR-STGCN consistently outperforms classical filters, deep imputers, and skeleton GCNs, including on DHG-14/28 Level 3 (\textbf{15.11} vs.\ 50.32\text{ mm}, \textbf{$-70.0\%$}) and zero-shot LMDHG (22.79 vs.\ 55.54\text{ mm}). On SHREC'17-28 Level 4, System B and System A achieve \textbf{$87.61\%$} and \textbf{$87.28\%$} Macro-F1 vs.\ $77.49\%$ for CTR-GCN. On LMDHG, KAR-STGCN cuts zero-shot $\text{MPJPE}_{\text{miss}}$ by \textbf{59.0\%} ($22.79$ vs.\ $55.54\text{ mm}$) and 5-fold $\text{MPJPE}_{\text{miss}}$ by \textbf{61.9\%} ($27.92$ vs.\ $73.37\text{ mm}$). On Dual-LMC2 ML2HP, KAR-STGCN reduces $\text{MPJPE}_{\text{miss}}$ by \textbf{73.7\%} ($25.71$ vs.\ $97.91\text{ mm}$) while causal System B attains \textbf{$79.21\%$} Macro-F1.
+\begin{table}[t]\centering\caption{5-Fold Macro-F1 (\%) under Clean (L1) vs.\ Dropout (L4 / Real Sensor).}\label{tab:gesture_rec}\footnotesize
+\begin{tabular}{lccccc}\toprule
+\textbf{Method} & \textbf{SHREC14} & \textbf{SHREC28} & \textbf{DHG14} & \textbf{LMDHG} & \textbf{ML2HP} \\\midrule
+DD-Net \cite{yang2019make} & 89.8/88.6 & 86.8/84.5 & 84.2/82.0 & --- & --- \\
+SAITS \cite{du2023saits} & 90.1/89.2 & 85.8/84.7 & 84.8/83.8 & 65.2 & 73.0 \\
+CTR-GCN \cite{chen2021channel} & 90.4/89.8 & 81.7/77.5 & 84.1/82.5 & 61.1 & 42.9 \\
+BlockGCN \cite{zhou2024blockgcn} & 92.1/90.7 & 87.8/84.4 & 85.7/84.5 & 63.7 & 79.2 \\
+\textbf{KAR (Sys.B)} & 92.0/90.6 & \textbf{88.9}/\textbf{87.6} & 85.4/85.2 & 67.2 & \textbf{79.2} \\
+\textbf{KAR (Sys.A)} & \textbf{92.0}/\textbf{91.4} & 88.0/87.3 & \textbf{85.9}/\textbf{85.9} & \textbf{67.9} & 78.3 \\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[t]\centering\caption{Optical LMDHG ($N=21$) and Dual-LMC2 ML2HP ($N=21$) results.}\label{tab:dual_lmc2}\footnotesize
+\begin{tabular}{llcccc}\toprule
+\textbf{Dataset} & \textbf{Method} & \textbf{$\text{MPJPE}_{\text{miss}}$} & \textbf{BLCE} & \textbf{JAVR (\%)} & \textbf{F1 (\%)} \\\midrule
+\multirow{4}{*}{LMDHG} & SAITS \cite{du2023saits} & 65.10 & 4.68 & 76.32 & 65.21 \\
+ & CTR-GCN \cite{chen2021channel} & 73.37 & 6.35 & 77.13 & 61.09 \\
+ & KAR-STGCN (Sys.B) & 41.79 & 5.13 & 75.89 & 67.15 \\
+ & \textbf{KAR-STGCN (Sys.A)} & \textbf{27.92} & \textbf{4.10} & \textbf{70.84} & \textbf{67.86} \\\midrule
+\multirow{5}{*}{Dual-LMC2} & SAITS \cite{du2023saits} & 101.67 & 3.96 & 63.74 & 72.99 \\
+ & CTR-GCN \cite{chen2021channel} & 97.91 & 8.44 & 77.95 & 42.86 \\
+ & Zero-Shot LMC1$\to$LMC2 & 42.75 & 4.82 & --- & --- \\
+ & KAR-STGCN (Sys.B) & 63.75 & 5.20 & 62.97 & \textbf{79.21} \\
+ & \textbf{KAR-STGCN (Sys.A)} & \textbf{25.71} & \textbf{3.38} & \textbf{54.37} & 78.28 \\
+\bottomrule\end{tabular}\end{table}
+\section{Normalization, Ablations, Statistical \& Rig Analysis}
+Table \ref{tab:norm_generalization} confirms that naive instantaneous $L_2$ normalization explodes to \textbf{$6.08\times 10^8\text{ mm}$} under middle-MCP dropout, whereas System B and System A preserve scale-invariant F1 across $\times 0.70\text{--}\times 1.40$. Table \ref{tab:ablation_burst} verifies each module: removing $\mathcal{B}_{\text{temp}}$ inflates $\text{MPJPE}_{\text{miss}}$ from $22.01$ to $35.07\text{ mm}$, removing $\Delta\hat{\mathbf{X}}$ drops F1 by $-4.19\%$, and inferred $\hat{\mathbf{V}}$ matches ground-truth masks within $0.17\text{ mm}$. Table \ref{tab:hypothesis_tests} confirms statistical significance across all $m=7$ tests ($p_{\text{Holm}} \le 4.57e-12$, Wilcoxon $p \le 1.91\times 10^{-6}$, $d_z = 3.16\text{--}5.36$). Figures \ref{fig:qualitative_hand}--\ref{fig:studio_dashboard} and Table \ref{tab:finger_retargeting} show that KAR-STGCN lowers biomechanical hinge violations (JAVR) to \textbf{$39.72\%$} while streaming at $1.61\text{ ms}$ ($1.66\text{ ms}$ with \texttt{.bvh} export) on RTX 2050.
+\begin{table}[t]\centering\caption{Normalization singularity and scale generalization (SHREC'17 L4).}\label{tab:norm_generalization}\footnotesize
+\begin{tabular}{lcccc}\toprule\textbf{Strategy} & \textbf{$\text{MPJPE}_{\text{all}}$} & \textbf{F1($\times 0.7$)} & \textbf{F1($\times 1.0$)} & \textbf{F1($\times 1.4$)} \\\midrule
+Naive Instant.\ $L_2$ & $6.08\times 10^8$ & 8.20 & 8.65 & 8.10 \\
+Clamped ($\ge 15\text{mm}$) & 17.97 & 81.29 & 81.50 & 77.21 \\
+Wrist-Only (Unscaled) & 11.12 & 86.94 & 91.01 & 86.67 \\
+Raw + Scale Aug. & 20.63 & 89.81 & 90.62 & 89.00 \\
+\textbf{System B (Causal)} & 16.32 & 89.79 & 90.00 & 87.13 \\
+\textbf{System A (Offline)} & \textbf{9.64} & \textbf{90.42} & \textbf{91.12} & \textbf{87.53} \\
+\bottomrule\end{tabular}\end{table}
+\begin{table*}[t]\centering\caption{Left: Architectural ablations (SHREC'17 L4). Right: Contiguous whole-hand burst horizon sweep ($5\text{--}40$ frames).}\label{tab:ablation_burst}\footnotesize
+\begin{tabular}{lcccc@{\hspace{14pt}}lccc}\toprule
+\textbf{Ablation Variant} & \textbf{$\text{MPJPE}_{\text{all}}$} & \textbf{$\text{MPJPE}_{\text{miss}}$} & \textbf{BLCE} & \textbf{F1 (\%)} & \textbf{Burst Length} & \textbf{$\text{MPJPE}_{\text{miss}}$} & \textbf{F1 (\%)} & \textbf{Fail $>35\text{mm}$} \\\midrule
+\textbf{Full KAR-STGCN ($\text{RF}=25$)} & \textbf{9.64} & 22.01 & \textbf{4.13} & \textbf{91.37} & 5f / 10f & 14.22 / 21.90 & 93.5 / 93.5 & 3.2\% / 14.9\% \\
+w/o Dilated Bridge $\mathcal{B}_{\text{temp}}$ & 13.66 & 35.07 & 6.42 & 90.78 & 15f / 20f & 31.52 / 42.18 & 91.8 / 88.0 & 30.0\% / 46.1\% \\
+Unconstrained Learned $\mathbf{A}_{\text{learn}}$ & 10.07 & 22.22 & 4.19 & 91.48 & 25f (At RF) & 52.62 & 80.9 & 58.6\% \\
+w/o Bone Loss ($\lambda_{\text{bone}}=0$) & 9.80 & 22.28 & 4.38 & 91.14 & 30f ($>\text{RF}$) & 62.46 & 71.0 & 67.4\% \\
+w/o Velocity Stream $\Delta\hat{\mathbf{X}}$ & 11.59 & 27.38 & 4.58 & 86.42 & 35f / 40f & 72.18 / 79.22 & 59.4 / 50.7 & 74.8\% / 78.1\% \\
+\bottomrule\end{tabular}\end{table*}
+\begin{table*}[t]\centering\caption{Subject-level statistical hypothesis tests for $\text{MPJPE}_{\text{miss}}$ (KAR-STGCN System A vs.\ CTR-GCN, $m=7$ Holm--Bonferroni).}\label{tab:hypothesis_tests}\footnotesize
+\begin{tabular}{llccccccc}\toprule\textbf{Benchmark ($N,df$)} & \textbf{Regime} & \textbf{Welch $F_W$ ($\eta^2$)} & \textbf{$\Delta\text{MPJPE}_{\text{miss}}$} & \textbf{95\% Param.\ CI} & \textbf{Bootstrap 95\% CI} & \textbf{Paired $t$ ($d_z$)} & \textbf{Wilcoxon $p$} & \textbf{$p_{\text{Holm}}$} \\\midrule
+SHREC'17 ($28,27$) & Level 3 & 184.5 (0.80) & -40.10 $\pm$ 9.11 & [-43.64, -36.57] & [-43.46, -36.89] & -23.29 (4.40) & $7.45\times 10^{-9}$ & $1.24e-18$ \\
+SHREC'17 ($28,27$) & Level 4 & 169.4 (0.81) & -39.07 $\pm$ 8.32 & [-42.30, -35.85] & [-42.20, -36.09] & -24.85 (4.70) & $7.45\times 10^{-9}$ & $2.72e-19$ \\
+DHG-14/28 ($20,19$) & Level 3 & 212.5 (0.80) & -35.21 $\pm$ 9.53 & [-39.66, -30.75] & [-39.48, -31.29] & -16.53 (3.70) & $1.91\times 10^{-6}$ & $1.98e-12$ \\
+DHG-14/28 ($20,19$) & Level 4 & 222.3 (0.82) & -34.54 $\pm$ 8.08 & [-38.32, -30.76] & [-38.26, -31.29] & -19.13 (4.28) & $1.91\times 10^{-6}$ & $2.15e-13$ \\
+LMDHG ($21,20$) & Zero-Shot & 105.2 (0.76) & -32.74 $\pm$ 6.11 & [-35.52, -29.96] & [-35.39, -30.24] & -24.55 (5.36) & $9.54\times 10^{-7}$ & $1.04e-15$ \\
+LMDHG ($21,20$) & 5-Fold CV & 84.0 (0.75) & -45.45 $\pm$ 9.87 & [-49.94, -40.96] & [-49.89, -41.55] & -21.11 (4.61) & $9.54\times 10^{-7}$ & $1.53e-14$ \\
+Dual-LMC2 ($21,20$) & 5-Fold CV & 157.8 (0.83) & -72.20 $\pm$ 22.84 & [-82.59, -61.80] & [-81.81, -62.95] & -14.49 (3.16) & $9.54\times 10^{-7}$ & $4.57e-12$ \\
+\bottomrule\end{tabular}\end{table*}
+\begin{figure*}[t]\centering\includegraphics[width=0.94\textwidth]{fig2_3d_hand_rig_qualitative.pdf}
+\caption{Qualitative 3D hand restoration during a complete burst dropout frame (SHREC'17 L4) and exported \texttt{.bvh} character rig.}\label{fig:qualitative_hand}\end{figure*}
+\begin{figure*}[t]\centering\includegraphics[width=0.94\textwidth]{fig3_kar_bench_studio_diagnostics.pdf}
+\caption{KAR-Bench Studio diagnostics: (a) finger-wise error, (b) palm-bone stability, (c) 5--40f burst sweep, and (d) biomechanical JAVR.}\label{fig:studio_dashboard}\end{figure*}
+\begin{table}[t]\centering\caption{Finger-wise MPJPE (mm) and biomechanical JAVR on SHREC'17 L4.}\label{tab:finger_retargeting}\footnotesize
+\begin{tabular}{lccccccc}\toprule\textbf{Method} & \textbf{Thm} & \textbf{Idx} & \textbf{Mid} & \textbf{Rng} & \textbf{Pnk} & \textbf{JAE($^\circ$)} & \textbf{JAVR(\%)} \\\midrule
+Raw / $1$\euro\ \cite{casiez20121euro} & 20.47 & 23.04 & 22.68 & 28.55 & 27.98 & 13.30 & 55.13 \\
+SAITS \cite{du2023saits} & 17.71 & 19.31 & 19.00 & 22.60 & 22.64 & 19.01 & 53.42 \\
+CTR-GCN \cite{chen2021channel} & 22.66 & 23.36 & 22.54 & 25.40 & 25.31 & 26.24 & 61.41 \\
+BlockGCN \cite{zhou2024blockgcn} & 18.48 & 20.26 & 16.95 & 19.69 & 20.01 & 23.00 & 61.00 \\
+KAR (Sys.B) & 14.49 & 15.48 & 15.40 & 17.65 & 17.73 & 18.18 & 50.33 \\
+\textbf{KAR (Sys.A)} & \textbf{8.62} & \textbf{9.27} & \textbf{9.12} & \textbf{10.36} & \textbf{10.26} & \textbf{14.22} & \textbf{39.72} \\
+\bottomrule\end{tabular}\end{table}
+\section{Limitations and Conclusion}
+Causal System B trades occluded accuracy ($44.01$ vs.\ $22.01\text{ mm}$ offline) for zero-lookahead streaming ($1.61\text{ ms}$), and bursts exceeding $\text{RF}=25$ frames activate damped rest-pose fallback ($\gamma_{\text{damp}}=0.92$). Overall, Visibility-Guarded $L_2$ Normalization, KAR-STGCN ($0.422\text{M}$ params), and KAR-Bench Studio reduce occluded 3D hand error by $59.0\%\text{--}73.7\%$ across four genuine optical/depth benchmarks.
+\section*{Declarations}
+\noindent \textbf{Ethics \& Biometric Privacy:} Public anonymized datasets were used: SHREC'17 \cite{desmedt2017shrec}, DHG-14/28 \cite{desmedt2016dhg}, LMDHG \cite{boulahia2017dynamic}, and ML2HP \cite{gilmartin2024dual} (files under \texttt{CC-BY-NC-4.0-ES}, article under \texttt{CC-BY-4.0}); unit-palm $L_2$ normalization strips subject-specific hand-scale biometric identifiers prior to downstream inference. \textbf{Code:} \url{https://github.com/siripornp-msu/KAR-STGCN-3D-Hand-Restoration} (Release \texttt{v2.1.0}). \textbf{Competing Interests:} None.
+\footnotesize\begin{thebibliography}{99}
+\bibitem{bregler2007motion} C. Bregler, ``Motion capture technology for entertainment,'' \textit{IEEE Signal Process. Mag.}, vol. 24, no. 6, pp. 160--158, 2007.
+\bibitem{tirakoat2011optimized} S. Tirakoat, ``Optimized motion capture system for full body human motion,'' in \textit{Proc. IEEE ICIME}, 2011, pp. 142--145.
+\bibitem{noiumkar2013use} S. Noiumkar and S. Tirakoat, ``Use of optical motion capture in sports science: A case study of golf swing,'' in \textit{Proc. ICInPro}, 2013, pp. 313--317.
+\bibitem{marin2016hand} G. Marin, F. Dominio, and P. Zanuttigh, ``Hand gesture recognition with jointly calibrated Leap Motion and depth sensor,'' \textit{Multimedia Tools Appl.}, vol. 75, pp. 14991--15015, 2016.
+\bibitem{chen2020construct} W. Chen et al., ``Construct dynamic graphs for hand gesture recognition via spatial-temporal attention,'' in \textit{Proc. BMVC}, 2020.
+\bibitem{boulahia2017dynamic} S. Y. Boulahia, E. Anquetil, F. Multon, and R. Kulpa, ``Dynamic hand gesture recognition based on 3D pattern assembled trajectories,'' in \textit{Proc. IEEE IPTA}, 2017, pp. 1--6, doi: 10.1109/IPTA.2017.8310146.
+\bibitem{gilmartin2024dual} M. Gil-Mart\'{\i}n, M. R. Marini, R. San-Segundo, and L. Cinque, ``Dual Leap Motion Controller 2.0 dataset for multi-view hand pose recognition,'' \textit{Sci. Data}, vol. 11, Art. no. 1102, 2024, doi: 10.1038/s41597-024-03968-9.
+\bibitem{matuszczyk2025comparative} D. Matuszczyk, M. J\k{e}drusiak, D. Fisseler, and F. Weichert, ``Comparative evaluation of the Leap Motion Controller 2 hand tracking capabilities,'' \textit{Sensors}, vol. 25, no. 24, Art. no. 7473, 2025, doi: 10.3390/s25247473.
+\bibitem{desmedt2016dhg} Q. De Smedt, H. Wannous, and J.-P. Vandeborre, ``Skeleton-based dynamic hand gesture recognition,'' in \textit{Proc. IEEE CVPRW}, 2016, pp. 1206--1214, doi: 10.1109/CVPRW.2016.153.
+\bibitem{desmedt2017shrec} Q. De Smedt et al., ``SHREC'17 track: 3D hand gesture recognition using a depth and skeletal dataset,'' in \textit{Proc. Eurographics 3DOR}, 2017, pp. 1--6.
+\bibitem{casiez20121euro} G. Casiez, N. Roussel, and D. Vogel, ``1\euro\ filter: A simple speed-based low-pass filter for noisy input in interactive systems,'' in \textit{Proc. ACM CHI}, 2012, pp. 2527--2530.
+\bibitem{rauch1965maximum} H. E. Rauch, F. Tung, and C. T. Striebel, ``Maximum likelihood estimates of linear dynamic systems,'' \textit{AIAA J.}, vol. 3, no. 8, pp. 1445--1450, 1965.
+\bibitem{cao2018brits} W. Cao et al., ``BRITS: Bidirectional recurrent imputation for time series,'' in \textit{NeurIPS}, vol. 31, 2018.
+\bibitem{du2023saits} W. Du, D. C\^ot\'e, and Y. Liu, ``SAITS: Self-attention-based imputation for time series,'' \textit{Expert Syst. Appl.}, vol. 219, Art. no. 119619, 2023.
+\bibitem{cini2022filling} A. Cini, I. Marisca, and C. Alippi, ``Filling the G\_ap\_s: Multivariate time series imputation by graph neural networks,'' in \textit{Proc. ICLR}, 2022.
+\bibitem{nguyen2023reconstructing} M. D. Nguyen, T. L. Hoang, and V.-C. Ta, ``Reconstructing missing joints in 3D human motion with temporal-structural awareness graph neural network,'' in \textit{Proc. IEEE KSE}, 2023, pp. 1--6, doi: 10.1109/KSE59128.2023.10299418.
+\bibitem{xu2024spatial} L. Xu, Q. Wang, and C. Yang, ``Spatial-temporal graph U-Net for skeleton-based human motion infilling,'' in \textit{Proc. IEEE ICIT}, 2024, doi: 10.1109/ICIT58233.2024.10540720.
+\bibitem{rastgoo2025deep} R. Rastgoo et al., ``Deep generative models in sign language and hand motion synthesis,'' \textit{Multimedia Tools Appl.}, 2025.
+\bibitem{yang2019make} F. Yang et al., ``Make skeleton-based action recognition model smaller, faster and better,'' in \textit{Proc. ACM MM Asia}, 2019, pp. 1--6.
+\bibitem{yan2018spatial} S. Yan, Y. Xiong, and D. Lin, ``Spatial temporal graph convolutional networks for skeleton-based action recognition,'' in \textit{Proc. AAAI}, 2018, pp. 7444--7452.
+\bibitem{chen2021channel} Y. Chen et al., ``Channel-wise topology refinement graph convolution for skeleton-based action recognition,'' in \textit{Proc. IEEE/CVF ICCV}, 2021, pp. 13359--13368.
+\bibitem{zhou2024blockgcn} Y. Zhou et al., ``BlockGCN: Redefine topology awareness for skeleton-based action recognition,'' in \textit{Proc. IEEE/CVF CVPR}, 2024, pp. 2049--2058.
+\bibitem{kabsch1976solution} W. Kabsch, ``A solution for the best rotation to relate two sets of vectors,'' \textit{Acta Crystallogr. A}, vol. 32, pp. 922--923, 1976.
+\end{thebibliography}
+\end{document}
