@@ -1,8 +1,0 @@
-Dataset,N_Subjects,Sample_Mean_Diff,Bootstrap_CI95_Low,Bootstrap_CI95_High,Pct_Subjects_Improved
-SHREC2017_L3,28,-9.66,-10.71,-8.59,100.0
-SHREC2017_L4,28,-11.9,-13.14,-10.67,100.0
-FPHA_L3,6,-9.7,-11.58,-7.5,100.0
-FPHA_L4,6,-13.4,-16.11,-10.66,100.0
-LMDHG_P2_ZS,21,-7.74,-8.83,-6.66,100.0
-LMDHG_P3_FT,21,-7.76,-8.78,-6.72,100.0
-Dual_LMC2_ML2HP,21,-7.6,-8.37,-6.85,100.0

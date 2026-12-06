@@ -4,8 +4,8 @@ import json
 from pathlib import Path
 
 bundle = json.loads(Path("results_real_execution_v21/master_verified_jvci_bundle.json").read_text(encoding="utf-8"))
-hw = json.loads(Path("real_hardware_summary.json").read_text(encoding="utf-8"))
-tex = Path("KAR_STGCN_JVCI_Elsevier_Final.tex").read_text(encoding="utf-8")
+hw = json.loads(Path("results_real_execution_v21/real_hardware_summary.json").read_text(encoding="utf-8"))
+tex = Path("manuscript/KAR_STGCN_JVCI_Elsevier_Final.tex").read_text(encoding="utf-8")
 
 checks = []
 for r in bundle["table7_stats"]:
