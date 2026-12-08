@@ -6,8 +6,7 @@
 \usepackage{multirow}
 \usepackage{array}
 \usepackage{xcolor}
-\usepackage{placeins}
-\usepackage{xurl}
+\usepackage{url}
 \usepackage{hyperref}
 \usepackage{caption}
 \captionsetup{font=small,labelfont=bf,skip=4pt}
@@ -172,7 +171,6 @@ All neural models minimize the identical composite objective:
     \mathcal{L} = \mathcal{L}_{\mathrm{all}} + 4.0\,\mathcal{L}_{\mathrm{miss}} + 1.5\,\mathcal{L}_{\mathrm{vel}} + 0.6\,\mathcal{L}_{\mathrm{bone}} + 0.45\,\mathcal{L}_{\mathrm{cls}}.
     \label{eq:loss}
 \end{equation}
-\FloatBarrier
 
 \begin{table*}[!t]
 \centering
@@ -223,13 +221,13 @@ To avoid circularity with $\Pi_{\mathrm{kin}}$'s $120^\circ/165^\circ$ cones and
     \mathrm{Flicker}_{\mathrm{bone}} &= \frac{1}{20N}\sum_{i=1}^{N}\sum_{b=1}^{20}\sqrt{\frac{1}{T}\sum_{t=1}^{T}\big(\hat{\ell}_{i,t,b} - \mu_{i,b}\big)^2}, \label{eq:m_flicker}\\
     \mathrm{Jitter}_{\mathrm{acc}} &= \frac{f_s^2}{1000\,NTJ}\sum_{i,t,j}\big\|\hat{\mathbf{p}}_{i,t+1,j} - 2\hat{\mathbf{p}}_{i,t,j} + \hat{\mathbf{p}}_{i,t-1,j}\big\|_2 \;\;(\mathrm{m/s^2}). \label{eq:m_jitter}
 \end{align}
-\FloatBarrier
 
 \begin{table*}[!t]
 \centering
 \caption{Official SHREC'17 Split ($1,960$ Train / $840$ Test) Across Levels L1--L4 Under the Equal-Budget Fair-Input Protocol. \underline{Underlined}: best strictly causal method; \textbf{Bold}: best offline method.}
 \label{tab:shrec}
 \footnotesize
+\renewcommand{\arraystretch}{0.86}
 \resizebox{0.98\textwidth}{!}{%
 \begin{tabular}{llcccccc}
 \toprule
@@ -374,13 +372,13 @@ Tables~\ref{tab:shrec} and \ref{tab:s5_abl} and Fig.~\ref{fig:strip} reveal thre
     \item \textbf{Compound Dropouts (Level 4) — KAR-STGCN Leads Both Causal and Offline Regimes:} Under realistic compound dropouts (whole-hand bursts + partial finger drops + SDK freezes), strictly causal \textbf{KAR-STGCN Sys.B} (\underline{$34.47$} mm, $85.12\%$ F1, $82.26\%$ Acc-28) outperforms all five competing causal baselines: Causal CTR-GCN ($38.80$ mm), Causal SAITS ($41.73$ mm), Causal Hernandez ($42.51$ mm), Causal Kaufmann ($42.81$ mm), and Forward-Only Kalman ($50.01$ mm). In offline mode, \textbf{KAR-STGCN Sys.A} achieves the lowest 5-seed error ($\mathbf{19.41 \pm 0.11}$ mm), ahead of BlockGCN ($19.47 \pm 0.09$ mm), CTR-GCN ($19.78 \pm 0.05$ mm), SAITS ($19.99 \pm 0.15$ mm), Hernandez ($20.16 \pm 0.07$ mm), Kaufmann ($20.23 \pm 0.12$ mm), and RTS Kalman ($21.96$ mm).
     \item \textbf{Clean L1, Partial L2, and Whole-Hand L3 — Candid Comparison:} On Level 1 (Clean), all debugged models preserve $0.00$ mm coordinate fidelity with distinct backbone classification scores ($88.07\%\text{--}89.29\%$ F1; KAR-Sys.A achieves the highest 28-class accuracy at $86.67\%$, while Kaufmann/CTR-GCN attain $89.29\%/88.99\%$ F1 on L1/L2). On Level 2 (isolated finger self-occlusions with rich visible temporal-global context), \textbf{Fair SAITS} ($\mathbf{11.24 \pm 0.23}$ mm 5-seed; \underline{$14.12$} mm Causal) and Kaufmann ($12.14 \pm 0.13$ mm) outperform KAR-Sys.A ($12.80 \pm 0.12$ mm), while KAR-Sys.A outperforms graph peers CTR-GCN ($13.77 \pm 0.17$ mm) and BlockGCN ($14.22 \pm 0.44$ mm) and RTS Kalman ($23.64$ mm). On Level 3 ($100\%$ simultaneous 21-joint blackouts), zero spatial neighbors exist inside the burst, causing all offline neural models and RTS Kalman to converge within $19.12\text{--}19.45$ mm.
 \end{enumerate}
-\FloatBarrier
 
 \begin{table*}[!t]
 \centering
 \caption{Subject-Disjoint DHG-14/28 ($1,960/840$, Levels L1--L4) and Nested 5-Fold LMDHG ($N=21$, 653 Windows) Under the Fair-Input Protocol.}
 \label{tab:dhg_lmdhg}
 \footnotesize
+\renewcommand{\arraystretch}{0.86}
 \resizebox{0.97\textwidth}{!}{%
 \begin{tabular}{llccccc}
 \toprule
@@ -519,7 +517,6 @@ LMDHG\_L4 (N=21): KAR-Sys.A$+\Pi\_{\mathrm{kin}}$ vs RTS Kalman & $17.32 \pm 4.1
 Table~\ref{tab:dhg_lmdhg} corroborates these exact regime behaviors on DHG-14/28 and LMDHG. On DHG-14/28 Level 4, causal \textbf{KAR-STGCN Sys.B} (\underline{$25.66$} mm, $84.84\%$ F1) leads all six causal methods and offline \textbf{Sys.A} ($\mathbf{16.09}$ mm, $86.71\%$ F1) leads all offline methods, while Fair SAITS leads isolated Level 2 ($10.66$ mm vs.\ $11.91$ mm KAR-A and $13.06$ mm CTR-GCN). On real LMC1 trajectories in 5-fold \textbf{LMDHG}, internally rigid bone proportions allow $\Pi_{\mathrm{kin}}$ to improve Euclidean accuracy across every model: \textbf{Fair SAITS $+\,\Pi_{\mathrm{kin}}$} ($\mathbf{16.46}$ mm), \textbf{Hernandez} ($16.81$ mm), and \textbf{KAR-Sys.A $+\,\Pi_{\mathrm{kin}}$} ($17.05$ mm) all surpass Fair CTR-GCN ($18.20$ mm), BlockGCN ($18.65$ mm), and RTS Kalman ($20.15$ mm).
 
 Table~\ref{tab:stats} resolves unit-of-analysis statistical concerns by computing \textbf{Subject-Level Means across all subjects} ($N=28$ SHREC'17, $N=20$ DHG-14/28, $N=21$ LMDHG) over 14 non-selective comparisons with Holm--Bonferroni correction and $\pm 0.50$ mm Two One-Sided Tests (TOST) equivalence \cite{schuirmann1987comparison}. At the subject level, KAR-Sys.A significantly outperforms ($p_{\mathrm{Holm}} < 0.0001, |\Delta| > 0.50$ mm) Fair CTR-GCN and RTS Kalman across SHREC'17 L2/L4, DHG L2, and LMDHG L4, as well as Fair SAITS on SHREC'17 L4 ($\Delta = -0.62$ mm); Fair SAITS significantly outperforms KAR-Sys.A on L2 ($\Delta = +1.75$ mm); and KAR-Sys.A is \textbf{practically equivalent within $\pm 0.50$ mm} to RTS Kalman ($\Delta = -0.16$ mm, $p_{\mathrm{TOST}} < 0.0001$) and Hernandez ($\Delta = -0.17$ mm, $p_{\mathrm{TOST}} < 0.0001$) on L3 whole-hand blackouts.
-\FloatBarrier
 
 \begin{table*}[!t]
 \centering
@@ -568,6 +565,7 @@ Offline & KAR-STGCN Sys.A (Offline) & 20.87 & 27.15 & 17.86 & -- \\
 \caption{Zero-Shot Cross-Corruption OOD Generalization on SHREC'17 Official Test ($n=840$) Using Debugged L4 Checkpoints Under Blind Causal Detection.}
 \label{tab:ood}
 \footnotesize
+\renewcommand{\arraystretch}{0.86}
 \resizebox{0.96\textwidth}{!}{%
 \begin{tabular}{lccccc}
 \toprule
@@ -640,13 +638,13 @@ KAR-STGCN Sys.A (Offline) & 33.10 & 9.04 & 4.19 & 10.10 & 82.32 \\
 Table~\ref{tab:duallmc2} and Fig.~\ref{fig:pareto_dl}b evaluate cross-view single-sensor discrepancy on Dual-LMC2 without error-threshold selection bias. Raw horizontal LMC2 streams exhibit $20.87$ mm error across all 21 joints and $35.58$ mm on the vertical-sensor geometric self-occlusion subset ($13.82$ mm unoccluded); temporal smoothers (1-Euro, RTS) provide zero benefit ($36.11\text{--}39.51$ mm) because single-view LMC2 errors are smooth phantom postures. Under Subject-Disjoint 5-Fold CV (Protocol A), dilated temporal and self-attention architectures—\textbf{Hernandez} ($16.71$ mm All-21 / $\mathbf{19.65}$ mm GeomOcc), \textbf{Kaufmann} ($16.84 / 19.82$ mm), and \textbf{Fair SAITS} ($17.20 / 20.44$ mm, $82.72\%$ F1)—outperform local 1-hop bone graphs CTR-GCN ($19.14 / 21.23$ mm) and KAR-STGCN ($19.73 / 24.62$ mm), because KAR-STGCN's gated carrier bridge acts conservatively when $\hat{v}_{t,j}=1$. Under \textbf{Leave-Posture-Out CV} (Protocol B, holding out unseen postures), GeomOcc error increases by $+4.0\text{--}4.6$ mm across all models ($19.65 \to 24.12$ mm Hernandez; $20.44 \to 25.00$ mm SAITS; $24.62 \to 27.15$ mm KAR-A), quantifying static posture-prior memorization at $\sim 4.5$ mm while confirming an $8.4\text{--}11.5$ mm genuine geometric self-occlusion improvement on unseen postures.
 
 On zero-shot OOD corruptions (Table~\ref{tab:ood}), fixing baseline heads restores recognition across all models ($66.28\%\text{--}86.69\%$ F1). Multi-hop \textbf{Fair BlockGCN} and \textbf{CTR-GCN} achieve the lowest OOD point errors across short Markov bursts (OOD-1: $16.30$ mm vs.\ $20.13$ mm KAR-A), random i.i.d.\ Bernoulli drops (OOD-2: $13.18$ mm vs.\ $15.69$ mm KAR-A; PCHIP $13.14$ mm), ultra-long 16--30f bursts (OOD-3: $56.49$ mm vs.\ $57.55$ mm KAR-A, where KAR-A leads F1 at $70.36\%$), and non-zero spikes/micro-freezes (OOD-4: $30.89$ mm vs.\ $33.10$ mm KAR-A, where KAR-A leads F1 at $82.32\%$), showing that multi-hop graph edges better aggregate scattered uncorrupted joints during unstructured random flickers.
-\FloatBarrier
 
 \begin{table*}[!t]
 \centering
 \caption{Non-Circular Biomechanical Validity, 3D \texttt{.bvh} Character Animation Retargeting Metrology, and Frozen Clean Classifier Plug-in Utility on Official SHREC'17 L4 ($n=840$).}
 \label{tab:bvh_pareto}
 \footnotesize
+\renewcommand{\arraystretch}{0.86}
 \resizebox{0.98\textwidth}{!}{%
 \begin{tabular}{llccccccc}
 \toprule
@@ -709,7 +707,6 @@ Table~\ref{tab:bvh_pareto}, Fig.~\ref{fig:pareto_dl}a, and Fig.~\ref{fig:lat_bvh
     \item \textbf{Model-Agnostic $\Pi_{\mathrm{kin}}$ Pareto \& \texttt{.bvh} Flicker Elimination:} Even clean RealSense ground truth exhibits viewpoint-dependent bone variance ($\mathrm{Subj\text{-}BVR}=59.04\%$, $\mathrm{Flicker}=6.71$ mm, $\mathrm{Clin\text{-}AVR}=5.35\%$). Unprojected neural outputs track noisy depth centroids ($19.44\text{--}20.36$ mm MPJPE) at $8.11\text{--}8.21$ mm bone flicker. Applying $\Pi_{\mathrm{kin}}$ acts uniformly across RTS, SAITS, CTR-GCN, and KAR-STGCN: it suppresses \texttt{.bvh} bone-length rubberiness to \textbf{$6.83$ mm} (matching clean GT $6.71$ mm) and lowers non-circular $\mathrm{Subj\text{-}BVR}$ to \textbf{$45.01\%$} while trading $+2.3\text{--}2.6$ mm Euclidean point difference against unprojected depth annotations. Moreover, frozen clean-classifier plug-in evaluation shows that \emph{every} fair carrier-equipped neural model restores downstream recognition from $25.76\%$ to $74.62\%\text{--}75.50\%$ F1 ($78.75\%$ clean ceiling), confirming that front-end plug-in utility is a shared property of our guarded carrier pipeline.
     \item \textbf{True $\mathcal{O}(1)$ Single-Core CPU Streaming Beats $120$ Hz P99 Budgets:} By caching layer-wise convolutional ring states (Table~\ref{tab:latency}, Fig.~\ref{fig:lat_bvh}a), single-thread Intel Core i5-13420H CPU latency drops from $16.92$ ms ($\mathcal{O}(W)$ window re-evaluation) to \textbf{$2.821$ ms mean, $2.739$ ms P50, and $4.241$ ms strict P99 ($354.5$ Hz)}—satisfying both $90$ Hz VR ($11.11$ ms) and $120$ Hz optical sensor ($8.33$ ms) P99 tail budgets on a single CPU core without GPU acceleration. Because PCIe transfer and kernel-launch overhead dominate tiny $T=1$ tensors on discrete GPUs ($6.453$ ms mean, $14.418$ ms P99, $11.77$ MB active model VRAM / $26$ MB CUDA pool on RTX 2050), CPU-resident $\mathcal{O}(1)$ execution is faster and leaves the GPU entirely dedicated to 3D VR rendering.
 \end{itemize}
-\FloatBarrier
 
 \section{Discussion, Practical Selection Matrix, and Limitations}
 \label{sec:discussion}
@@ -726,7 +723,7 @@ Rather than claiming universal architectural dominance, our Fair-Input Benchmark
 \label{sec:conclusion}
 Through an equal-budget, bug-audited Fair-Input 3D Hand Restoration Benchmark across four datasets, we showed that singularity-free guarded palm normalization and wrist-decoupled $2\times 2$ state-space carrier tracking drive $>98\%$ of dropout recovery, while KAR-STGCN delivers targeted gains under compound causal and offline tracking dropouts and executes in true $\mathcal{O}(1)$ cached-state time ($2.821$ ms mean, $4.241$ ms P99, $354.5$ Hz) on a single laptop CPU thread for real-time \texttt{.bvh} character animation and visual communication.
 
-\FloatBarrier
+\clearpage
 \section*{CRediT Authorship Contribution Statement}
 \textbf{Siriporn Noiumkar:} Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Visualization, Writing -- original draft, Writing -- review \& editing, Funding acquisition.
 
@@ -745,8 +742,7 @@ The complete PyTorch/TorchScript source code (\texttt{kar\_stgcn\_core.py}, \tex
 \section*{Funding}
 This research project was financially supported by Mahasarakham University.
 
-\FloatBarrier
-\begin{thebibliography}{99}
+\begin{thebibliography}{99}\label{FirstBibPageAnchor}
 \footnotesize
 \bibitem{chen2018nonparametric} Y. Chen, H. Ma, D. Kong, and X. Yan, ``Nonparametric structure regularization machine for 3D hand pose estimation,'' \emph{J. Vis. Commun. Image Represent.}, vol. 55, pp. 381--390, 2018, doi: 10.1016/j.jvcir.2018.06.021.
 \bibitem{yang2019action} Z. Yang, Y. Li, J. Yang, and J. Luo, ``Action recognition with spatio-temporal visual attention on skeleton image sequences,'' \emph{J. Vis. Commun. Image Represent.}, vol. 59, pp. 628--636, 2019, doi: 10.1016/j.jvcir.2018.12.010.
