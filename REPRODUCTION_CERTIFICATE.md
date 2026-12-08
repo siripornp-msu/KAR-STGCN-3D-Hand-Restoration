@@ -1,20 +1,44 @@
-# KAR-STGCN v2.1.0  100% Real-Execution Reproduction Certificate
+# KAR-STGCN v4.0 — Cryptographic Reproduction & Zero-Discrepancy Certificate
+- **True O(1) 1-Thread CPU Latency**: `Mean = 2.821 ms | P50 = 2.739 ms | P99 = 4.241 ms (354.5 Hz)`
+- **True O(1) Batch Equivalence**: `2.554e-05 mm` | **Window Scaling W=600/W=60**: `1.01x`
 
-- **Hardware:** `NVIDIA GeForce RTX 2050` (PyTorch `2.6.0+cu124`, CUDA `12.4`)
-- **Model Complexity:** `422,072` parameters | `0.451 GFLOPs` | `1.727 MB` TorchScript | `22.43 MB` VRAM
-- **Three-Tier Latency (1,000 trials):** Tier-1 Fwd `1.342 ms` | Tier-2 Causal Stream `1.613 ms` | Tier-3 `.bvh` `1.663 ms`
-
-## Verified SHA-256 Checksums (All 11 Empirical CSV Logs)
-| File | SHA-256 |
-| :--- | :--- |
-| `dataset_manifest.csv` | `0824b1d10e46730ed5fe91427f56fba9c7c0206842775cf9d7a6643c00ff52cd` |
-| `deployment_benchmark.csv` | `4933d3ed9d9f18160c17a4a5935235006144e09707e3091ea9777c61035aa5b4` |
-| `per_subject_oof_metrics.csv` | `ffe479cbd3acde2d7926f6251e150e9374db531063dc8d612f49db0a84fb54f5` |
-| `real_main_benchmarks_summary.csv` | `fafada59dc1fba158e12700008c0eddd58a3376c4c7193315d7d2fa90acdb7c1` |
-| `real_table5_normalization.csv` | `10e786328a411b28bee6d8b65abac76c1f6aef27e6baf203b38fe14b19c26ead` |
-| `real_table6_ablations.csv` | `93f1fd30d7dac93cebdd5033d4f197b21bec21bcb1c3812aa2a7b35db3386259` |
-| `real_table6_burst_sweep.csv` | `43e53d2ef0d9a3a75b1ddf9b51d3181f45048f19290e5622298dbeaa5b00bd1d` |
-| `real_table7_hypothesis_tests.csv` | `5dbc0c936e73cfbe3daa3e78e2085d439f344934b60cf5eee7298e4c65f535a7` |
-| `real_table8_fingerwise.csv` | `a21b7fa8bc41f2d641b351a5921a2ed8c4e973e8242dd08447e136eb8aaa5c7c` |
-| `reference_quality_report.csv` | `271f484c51bf602348d244f0e6a05381e9c5ba2a0f6ba064e3f6d90c4f0b97d3` |
-| `subject_split_manifest.csv` | `1e84fed8c6bedb2c34357c9a8629cb9a4d5d6fe6603dc2903fac528e9c0d9704` |
+## SHA-256 Checksums
+- `COVER_LETTER_JVCIR_v3.pdf` : `71cea1bb2f364eaeece03938a50ad59083217854c6bfc358567b093edb936c61`
+- `COVER_LETTER_JVCIR_v3.tex` : `8cc3a6e1ea33a9c6e2edceb0440079ee0014d4d2ff34b66dce7c41ce3db801e9`
+- `figures\fig1_architecture_v4.pdf` : `e8df60ac914b55147509fa8023af39d79a33b9e88972cc7916a3bf066883e890`
+- `figures\fig2_multiframe_strip_v4.pdf` : `d432cde03b2b73cce1e5c17915042702149f846c31e2b50d23d69d2f5f5ff1a2`
+- `figures\fig3_pareto_and_duallmc2_v4.pdf` : `ac109b21a117935b0d20dc2bf453a5a1b05e55de035ee8ff7b414dc6ec810993`
+- `figures\fig4_latency_and_bvh_v4.pdf` : `965755a6fdae210f0ea1c8ac42a57828407c4cdf81f085c02125ca64ee04b33c`
+- `figures_v3\fig1_architecture_v3.pdf` : `e8df60ac914b55147509fa8023af39d79a33b9e88972cc7916a3bf066883e890`
+- `figures_v3\fig2_multiframe_temporal_strip_v3.pdf` : `d432cde03b2b73cce1e5c17915042702149f846c31e2b50d23d69d2f5f5ff1a2`
+- `figures_v3\fig3_ood_and_plugin_v3.pdf` : `59d3d6cf41314951d100532b938538071ed9a328730e576585daa6971fbcd481`
+- `figures_v3\fig4_multidevice_latency_and_ttd_v3.pdf` : `86573b74e545e22cb5c465c07685d03c74a3f79fa61df2ed9b17e41153f1b641`
+- `Graphical_Abstract_JVCIR.pdf` : `b7b5952751409faf52880efba8f13060d8b074eab4fc2ec1cbad91f414b52c4f`
+- `Graphical_Abstract_JVCIR.png` : `5cb75e9d3a962cf63cd4f1beeceaa36bd300f7b54f4cfe67c22dab8826ea87fc`
+- `HIGHLIGHTS_JVCIR_v3.md` : `f2fc056c3145c9c6bc02e3ed9b59e2371676e96cf2f159e36135053457179eb3`
+- `HIGHLIGHTS_JVCIR_v3.pdf` : `cc6fc802a179658d8623fff003742808a5c51a191f30a0d005793e66aa5d1b94`
+- `HIGHLIGHTS_JVCIR_v3.tex` : `527b2b72c25fe46159731a33800e1860066d626b57c1e90a0b6cc52e3fb22c2f`
+- `kar_stgcn_core.py` : `81b5d1cfefdaa7c627697969851fa154b5ee93c020103c02f46f953612014404`
+- `KAR_STGCN_JVCIR_Revised_v3.pdf` : `eca0ed095d57a95359c29d640ee8ab626d690406d019ddbf45ec5099620f2a2a`
+- `KAR_STGCN_JVCIR_Revised_v3.tex` : `849282cf6de10b9bb910c02c2ccfea8b9d5391b906062cbb2740f66a3112e92e`
+- `kar_stgcn_v4_refactored.py` : `c8127d5488db747e90a30774efd7bd635b61ae8e58a03223ff93f4f6a1887ed0`
+- `RESPONSE_TO_REVIEWERS_JVCIR_v3.md` : `2f1143ee37181a19d54a0aeead4717ffdb7e4b36a84229d4c86f541a09799ecd`
+- `RESPONSE_TO_REVIEWERS_JVCIR_v3.pdf` : `de0dafce11e6f118968d33044b044968c210034beaa8eb9a5b0bd178ec947cbe`
+- `RESPONSE_TO_REVIEWERS_JVCIR_v3.tex` : `de09cba4dc06326e3a328813271a93c251df6689f1cf45de3e58fc7d36b1f280`
+- `sample_shrec17_L4_fair_ctrgcn.bvh` : `da2174c522c3f0d087cdf207b41df00abe64bfef50de703d564b545bb3cc067a`
+- `sample_shrec17_L4_ground_truth.bvh` : `7b6a1bb0b10469dee89bba7ac961cad183b0d772b9707cbd8ee9c516ddf96bdb`
+- `sample_shrec17_L4_kar_stgcn_v3.bvh` : `fd13ed751197f71b9d845bc5e9b6854e45247ffb3c6a6a80003428f5eaa1db14`
+- `sample_shrec17_L4_rts_kalman.bvh` : `959f3223055d7f197f6f921c6dccace186eb33baea399124810a1a59eb9feb80`
+- `shrec17_L4_clean_gt.bvh` : `9db4dee22f14d98c6dac1ffaf115a8fc6405a86575510e6ade65d43ee451014e`
+- `shrec17_L4_fair_saits.bvh` : `6c8133ac5735e642ce1cde57acd71728001bf314168b15a91909c98354a696ef`
+- `shrec17_L4_kar_stgcn_pikin.bvh` : `a25abfcc1f17462fcab956b7fb63265abe52c01149d6c142f6396e185364d19d`
+- `shrec17_L4_rts_kalman.bvh` : `3698c91ad978f021a1b702a72e89c9bbacaa610ed4c723827f99373fb0e04a5f`
+- `supplementary_shrec17_L4_side_by_side.gif` : `fbd6c5ef3a56124042c3bb151515d2a189c4aed625880bae4c3821b3cdb992f0`
+- `v1_true_o1_multidevice_latency.csv` : `2abbc4e8550c9c234ec0c863183b43bfe5c9a3b6fb3e7984a3dbc9f44b1f0fd2`
+- `v2_all_models_5seed_audit.csv` : `cd136c6959d41aa99c3120d2415ef5ab48e85ac4ef642f2fad3aa52a32198a4b`
+- `v2_debugged_ood_matrix.csv` : `493f7dbdbf43bb1423887bb571ede36dfc4d63d85373149179eadd7154a42c91`
+- `v2_main_debugged_fair_benchmarks.csv` : `56c6d7839cef4ffbbb954f053eb3c452f39433ec410741c5e2d9c016e494a106`
+- `v2_single_source_ablation.csv` : `2d72a78cea9e08e58a5863743d3c321b4b684c7c181f48b6fd81753a40e87807`
+- `v2_subject_level_nonselective_stats.csv` : `0818548fbe6565aa708109c875bef699814ceccffea24d6918a43a53d8ea9927`
+- `v3_duallmc2_geom_and_leave_posture_out.csv` : `efd7f3e92d9216bc926b8b9dc6ab88b2612da11351cec2cb154b3e0fbf0a8be1`
+- `v3_noncircular_pareto_bvh_and_plugin.csv` : `d2036d0f692a8e00fb56aa517128356cd6d7ff125dfa75eb38ce488741a01b65`
