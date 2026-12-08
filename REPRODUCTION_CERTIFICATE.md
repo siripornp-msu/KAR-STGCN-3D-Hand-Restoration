@@ -1,12 +1,12 @@
-# KAR-STGCN v4.0 — Cryptographic Reproduction & Zero-Discrepancy Certificate
+# KAR-STGCN v4.1 — Cryptographic Reproduction & Zero-Discrepancy Certificate
 - **True O(1) 1-Thread CPU Latency**: `Mean = 2.821 ms | P50 = 2.739 ms | P99 = 4.241 ms (354.5 Hz)`
-- **True O(1) Batch Equivalence**: `2.554e-05 mm` | **Window Scaling W=600/W=60**: `1.01x`
+- **True O(1) All-60-Frames Equivalence**: `2.554e-05 mm` | **Window Scaling W=600/W=60**: `1.01x`
 
 ## SHA-256 Checksums
 - `COVER_LETTER_JVCIR_v3.pdf` : `71cea1bb2f364eaeece03938a50ad59083217854c6bfc358567b093edb936c61`
 - `COVER_LETTER_JVCIR_v3.tex` : `8cc3a6e1ea33a9c6e2edceb0440079ee0014d4d2ff34b66dce7c41ce3db801e9`
-- `figures\fig1_architecture_v4.pdf` : `e8df60ac914b55147509fa8023af39d79a33b9e88972cc7916a3bf066883e890`
-- `figures\fig2_multiframe_strip_v4.pdf` : `d432cde03b2b73cce1e5c17915042702149f846c31e2b50d23d69d2f5f5ff1a2`
+- `figures\fig1_architecture_v4.pdf` : `9030f200081a3fd3112845d68017e49fe0be35a9de33122f531a4221e4df824a`
+- `figures\fig2_multiframe_strip_v4.pdf` : `106e4f8ec1b17aa98c85a2c2d280959ef0b431f08e9e2c00a29b1b93875e969f`
 - `figures\fig3_pareto_and_duallmc2_v4.pdf` : `ac109b21a117935b0d20dc2bf453a5a1b05e55de035ee8ff7b414dc6ec810993`
 - `figures\fig4_latency_and_bvh_v4.pdf` : `965755a6fdae210f0ea1c8ac42a57828407c4cdf81f085c02125ca64ee04b33c`
 - `figures_v3\fig1_architecture_v3.pdf` : `e8df60ac914b55147509fa8023af39d79a33b9e88972cc7916a3bf066883e890`
@@ -20,7 +20,7 @@
 - `HIGHLIGHTS_JVCIR_v3.tex` : `527b2b72c25fe46159731a33800e1860066d626b57c1e90a0b6cc52e3fb22c2f`
 - `kar_stgcn_core.py` : `81b5d1cfefdaa7c627697969851fa154b5ee93c020103c02f46f953612014404`
 - `KAR_STGCN_JVCIR_Revised_v3.pdf` : `eca0ed095d57a95359c29d640ee8ab626d690406d019ddbf45ec5099620f2a2a`
-- `KAR_STGCN_JVCIR_Revised_v3.tex` : `849282cf6de10b9bb910c02c2ccfea8b9d5391b906062cbb2740f66a3112e92e`
+- `KAR_STGCN_JVCIR_Revised_v3.tex` : `fa371d3f4f9b1bbd0a353118839c0943d124112ed17c898fef30790de9dd58bd`
 - `kar_stgcn_v4_refactored.py` : `c8127d5488db747e90a30774efd7bd635b61ae8e58a03223ff93f4f6a1887ed0`
 - `RESPONSE_TO_REVIEWERS_JVCIR_v3.md` : `2f1143ee37181a19d54a0aeead4717ffdb7e4b36a84229d4c86f541a09799ecd`
 - `RESPONSE_TO_REVIEWERS_JVCIR_v3.pdf` : `de0dafce11e6f118968d33044b044968c210034beaa8eb9a5b0bd178ec947cbe`
