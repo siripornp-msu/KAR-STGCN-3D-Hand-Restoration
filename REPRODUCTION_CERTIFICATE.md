@@ -1,4 +1,4 @@
-# KAR-STGCN v4.1 — Cryptographic Reproduction & Zero-Discrepancy Certificate
+# KAR-STGCN v4.2 — Cryptographic Reproduction & Continuous Pagination Certificate
 - **True O(1) 1-Thread CPU Latency**: `Mean = 2.821 ms | P50 = 2.739 ms | P99 = 4.241 ms (354.5 Hz)`
 - **True O(1) All-60-Frames Equivalence**: `2.554e-05 mm` | **Window Scaling W=600/W=60**: `1.01x`
 
@@ -19,8 +19,8 @@
 - `HIGHLIGHTS_JVCIR_v3.pdf` : `cc6fc802a179658d8623fff003742808a5c51a191f30a0d005793e66aa5d1b94`
 - `HIGHLIGHTS_JVCIR_v3.tex` : `527b2b72c25fe46159731a33800e1860066d626b57c1e90a0b6cc52e3fb22c2f`
 - `kar_stgcn_core.py` : `81b5d1cfefdaa7c627697969851fa154b5ee93c020103c02f46f953612014404`
-- `KAR_STGCN_JVCIR_Revised_v3.pdf` : `bc339ffe32c3be9df0c1fd8070984be8baebf8b9b58fef4280cf097002dae3bc`
-- `KAR_STGCN_JVCIR_Revised_v3.tex` : `8a1082b6cc91dd96060b114fc0cd7c4234014c0ece5b0378bb727d57cd4a6437`
+- `KAR_STGCN_JVCIR_Revised_v3.pdf` : `47b11d4d782ca19147fe030bc6e69582001b07421868b4aeec8bbfb80001cea1`
+- `KAR_STGCN_JVCIR_Revised_v3.tex` : `7c94ce7d40a71d9d281dbb3d5af88a02861390be789a2ae8d45e0a570e9562ea`
 - `kar_stgcn_v4_refactored.py` : `c8127d5488db747e90a30774efd7bd635b61ae8e58a03223ff93f4f6a1887ed0`
 - `RESPONSE_TO_REVIEWERS_JVCIR_v3.md` : `2f1143ee37181a19d54a0aeead4717ffdb7e4b36a84229d4c86f541a09799ecd`
 - `RESPONSE_TO_REVIEWERS_JVCIR_v3.pdf` : `de0dafce11e6f118968d33044b044968c210034beaa8eb9a5b0bd178ec947cbe`
