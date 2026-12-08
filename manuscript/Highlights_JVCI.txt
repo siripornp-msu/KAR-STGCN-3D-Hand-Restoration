@@ -1,5 +1,5 @@
-﻿- Guarded L2 palm normalization prevents 6.08e8 mm reference-dropout singularities.
-- KAR-STGCN (0.42M params) unifies 3D hand pose restoration and gesture recognition.
-- Cuts occluded-joint error by 59.0%-73.7% across 4 real optical/depth benchmarks.
-- Streams causally at 1.61 ms (0-frame lookahead) on an entry-level RTX 2050 GPU.
-- Open-source KAR-Bench Studio exports biomechanical .bvh rigs for 3D animation.
+- Fair-input 3D hand restoration benchmark separates carrier vs. graph gains.
+- Guarded palm median and 2x2 wrist-decoupled carrier remove >98% dropout error.
+- KAR-STGCN leads causal & offline compound dropouts; ties RTS on 100% bursts.
+- True O(1) cached streaming runs in 2.82 ms (P99 4.24 ms) on 1 laptop CPU core.
+- Kinematic projection eliminates .bvh bone flicker across all neural restorers.
