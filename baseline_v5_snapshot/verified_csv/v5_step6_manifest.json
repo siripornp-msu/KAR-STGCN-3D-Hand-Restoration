@@ -1,0 +1,20 @@
+{
+  "step": "Step 6 Automated 3D Capsule Character Rig Video Demo & 300-DPI Vector Publication Figures",
+  "elapsed_sec": 14.53,
+  "selected_lmdhg_demo_seq": 261,
+  "selected_peak_frame": 46,
+  "mp4_status": "GIF_ONLY",
+  "sha256": {
+    "fig1_v5_symmetric_5seed_benchmarks.pdf": "2a377855fbf8b68aec4320f2d334f5a8fc9ecaf3498721534ab3a82dc0328889",
+    "fig1_v5_symmetric_5seed_benchmarks.png": "3697bcbbceabe1ac54243790ebe0e691197b8892d0ddb54361e941a53ee0b09f",
+    "fig2_v5_true_bvh_character_rig_qualitative.pdf": "16e0555ceac6ded2ada76a423b185c68a091e6eb54954b245523d95433beb344",
+    "fig2_v5_true_bvh_character_rig_qualitative.png": "cdfb5234208ced666ef46c7fe41293f994bef279bb01a6f9c69004ea7e2d469a",
+    "fig3_v5_duallmc2_shadow_and_pareto.pdf": "3f6eac6e9f7ddbe770c20d288027fb24488259b0c88d140f5b097f5d3047406e",
+    "fig3_v5_duallmc2_shadow_and_pareto.png": "b4a321b38b2c8acba2e9a4baf385c9c6cb9758dbdcd8a69c51da5c09d63c3ec9",
+    "fig4_v5_reconciled_o1_engine_io_latency.pdf": "15dd07f1d46f00575d38dc996593b7d23ff421751bea7248e14a22fcb4cddf53",
+    "fig4_v5_reconciled_o1_engine_io_latency.png": "7b9bdf2f08c6e4691c2243bb7ecfa51c2992ab2b704d592272292f848a5c56b2",
+    "graphical_abstract_v5.pdf": "e5fe33c0dfb1bc24966ec5d22c5c1a7c95cb45cbe1ef19ca4c4cb24cf698a50b",
+    "graphical_abstract_v5.png": "82481fb6b9d69e3048f932de0a496aec1ec13c09c62a1506685848de3591328c",
+    "supplementary_v5_lmdhg_L4_bvh_capsule_rig_60fps.gif": "8f3ac12fcae542efa5b44d0af73cf954458536e9b9aa3d7e5ac384e43e6f54d4"
+  }
+}

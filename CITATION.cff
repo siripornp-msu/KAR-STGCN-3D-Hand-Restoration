@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+title: "KAR-STGCN: 3D Hand Skeletal Restoration"
+version: 2.1.0
+authors:
+  - family-names: "Noiumkar"
+    given-names: "Siriporn"
+    orcid: "https://orcid.org/0009-0006-8444-7177"
+repository-code: "https://github.com/siripornp-msu/KAR-STGCN-3D-Hand-Restoration"
+license: MIT

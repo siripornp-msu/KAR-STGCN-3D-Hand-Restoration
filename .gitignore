@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+*.aux
+*.log
+*.out
+*.bak
+*.tmp
+results_reviewer_revision_v6/step5_oof_cache/
+results_reviewer_revision_v6/*.npz
+*.npz
+*.zip
+LMC2_Benchmark_Dataset/

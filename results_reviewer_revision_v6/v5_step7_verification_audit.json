@@ -1,0 +1,40 @@
+{
+  "step": "Step 7 Final Elsevier JVCIR v5 Manuscript, Point-by-Point Response & Zero-Discrepancy Audit",
+  "elapsed_sec": 6.49,
+  "abstract_word_count": 220,
+  "abstract_limit_pass": true,
+  "highlights_max_chars": 80,
+  "highlights_limit_pass": true,
+  "banned_phrase_hits": 0,
+  "csv_to_latex_discrepancies": 0,
+  "verified_scalar_checks": 10,
+  "pdf_compilation": {
+    "KAR_STGCN_JVCIR_Revised_v5.pdf": {
+      "compiled": true,
+      "bytes": 649138,
+      "pages": 9,
+      "undefined_refs_or_cites": 0
+    },
+    "RESPONSE_TO_REVIEWERS_JVCIR_v5.pdf": {
+      "compiled": true,
+      "bytes": 212079,
+      "pages": 2,
+      "undefined_refs_or_cites": 0
+    },
+    "HIGHLIGHTS_JVCIR_v5.pdf": {
+      "compiled": true,
+      "bytes": 33854,
+      "pages": 1,
+      "undefined_refs_or_cites": 0
+    },
+    "COVER_LETTER_JVCIR_v5.pdf": {
+      "compiled": true,
+      "bytes": 89323,
+      "pages": 1,
+      "undefined_refs_or_cites": 0
+    }
+  },
+  "submission_zip": "JVCIR_Submission_Package_v5.zip",
+  "submission_zip_bytes": 5833596,
+  "submission_zip_sha256": "3be81736e90ae010ce78c62e7b0dc8871e4896577c4a4bd95862ea59d5c408b1"
+}

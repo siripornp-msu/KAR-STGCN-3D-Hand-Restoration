@@ -1,0 +1,13 @@
+{
+  "title": "KAR-STGCN & KAR-Bench Studio v2.1.0: 3D Hand Skeletal Restoration and Gesture Recognition under Optical Tracking Dropouts",
+  "upload_type": "software",
+  "version": "6.0.0",
+  "creators": [
+    {
+      "name": "Noiumkar, Siriporn",
+      "affiliation": "Mahasarakham University, Thailand",
+      "orcid": "0009-0006-8444-7177"
+    }
+  ],
+  "license": "MIT"
+}
