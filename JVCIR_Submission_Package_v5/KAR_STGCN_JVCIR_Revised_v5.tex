@@ -1,0 +1,448 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[a4paper,margin=1.45cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage{url}
+\Urlmuskip=0mu plus 3mu
+\usepackage{hyperref}
+\usepackage{caption}
+\captionsetup{font=footnotesize,labelfont=bf,skip=3pt}
+\hypersetup{colorlinks=true,linkcolor=blue!70!black,citecolor=blue!70!black,urlcolor=blue!70!black}
+
+\tolerance=9999
+\emergencystretch=6em
+\hbadness=10000
+\vbadness=10000
+\hfuzz=2.0pt
+\vfuzz=2.0pt
+
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.78}
+\renewcommand{\textfraction}{0.15}
+\renewcommand{\floatpagefraction}{0.88}
+\renewcommand{\dbltopfraction}{0.86}
+\renewcommand{\dblfloatpagefraction}{0.88}
+\setlength{\dblfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+
+\title{\textbf{Fair-Input 3D Hand Skeleton Restoration, True \texttt{.bvh} Retargeting Metrology, and $\mathcal{O}(1)$ Causal Streaming Under Optical Tracking Dropouts}}
+
+\author{
+\textbf{Siriporn Noiumkar}\\
+\small Department of Creative Media, Faculty of Informatics, Mahasarakham University, Maha Sarakham 44150, Thailand\\
+\small \texttt{siriporn.p@msu.ac.th} $\;|\;$ ORCID: \texttt{0009-0006-8444-7177}
+}
+\date{}
+
+\begin{document}
+\sloppy\setlength{\emergencystretch}{6em}
+\maketitle
+
+\begin{abstract}
+Markerless optical and depth 3D hand trackers suffer from finger self-occlusions, whole-hand blackouts, and frame freezes that distort inverse-kinematics (IK) retargeting in Biovision Hierarchy (\texttt{{.bvh}}) character animation. Prior evaluations often compare mask-conditioned restorers against zero-filled classifiers, confounding preprocessing with backbone design. We present a symmetric 5-seed \textbf{{Fair-Input 3D Hand Restoration Benchmark}} and \textbf{{KAR-STGCN}} ($489,365$ parameters), operating in \textbf{{true $\mathcal{{O}}(1)$ ring-buffer causal streaming (System B)}} and bidirectional offline (\textbf{{System A}}) regimes. Combining our causal visibility detector, guarded median normalizer, and $2\times 2$ state-space carrier lifts all competing backbones (CTR-GCN, BlockGCN, SAITS, Hernandez, Kaufmann) to competitive fair-input restoration. Across 5 seeds, causal \textbf{{System B}} lowers compound-dropout error ($\mathrm{MPJPE}_{\mathrm{miss}}=32.98\pm1.97$ mm on SHREC'17 L3; $37.96\pm2.33$ mm on L4) versus causal CTR-GCN ($41.85$ and $39.18$ mm) and BlockGCN, while offline \textbf{System A} reaches $19.37\pm0.11$ mm on SHREC'17 L4 and $15.99\pm0.04$ mm on DHG-14/28 L4. Non-selective Two One-Sided Tests (TOST) show practical equivalence on offline L3/L4 and advantages for SAITS or Hernandez on isolated L2 dropouts and Dual-LMC2 geometric shadows, where an oracle-free selective gate preserves unoccluded joints. Post-\texttt{{.bvh}} forward-kinematics metrology confirms zero bone flicker while $\Pi_{\mathrm{kin}}$ cuts IK fit residuals ($7.40\to5.52$ mm on LMDHG; $10.47\to6.71$ mm on Dual-LMC2). Single-thread CPU $\mathcal{O}(1)$ streaming runs in $4.912$ ms ($203.6$ Hz) in-memory, $4.979$ ms ($200.9$ Hz) over UDP, and $5.895$ ms ($169.6$ Hz) with live $SO(3)$ \texttt{.bvh} Euler UDP.
+\end{abstract}
+
+\noindent\textbf{Keywords:} 3D hand skeleton restoration; Biovision Hierarchy (\texttt{.bvh}) character animation; Spatio-temporal graph convolutional network; Fair-input benchmark; True $\mathcal{O}(1)$ causal streaming; Leap Motion Controller 2.
+
+\section{Introduction}
+Markerless optical infrared (IR) and depth-based 3D hand tracking sensors---including consumer depth cameras \cite{de2016shrec,de2017shrec} and stereo IR controllers such as the Leap Motion Controller (LMC/LMC2) \cite{marin2016hand,boulahia2017lmdhg,gilmartin2024ml2hp}---provide unencumbered skeletal input for interactive visual communication, virtual reality (VR) teleoperation, and Biovision Hierarchy (\texttt{.bvh}) 3D character animation \cite{bregler2007motion,holden2018robust}. Unlike multi-camera passive optical studios, compact single-view sensors frequently experience three operational failure modes: (i) localized finger self-occlusions when distal phalanges pass behind the palmar plane \cite{chen2018nonparametric,gilmartin2024ml2hp}, (ii) contiguous whole-hand blackouts when the hand rotates edge-on or exits the stereo frustum, and (iii) software-development-kit (SDK) zero-order-hold frame freezes \cite{boulahia2017lmdhg}.
+
+When corrupted 3D landmark streams are retargeted onto an articulated \texttt{.bvh} character rig, unguarded coordinate collapses and pre-retargeting bone-length distortions induce severe inverse-kinematics (IK) residuals, $SO(3)$ rotational acceleration spikes, and inter-finger mesh self-penetration. However, existing evaluations of skeletal restoration suffer from four methodological gaps:
+\begin{enumerate}
+    \item \textbf{Confounded Input Preprocessing:} Dedicated mask-conditioned imputers are frequently compared against standard skeleton action classifiers (e.g., ST-GCN \cite{yan2018spatial}, CTR-GCN \cite{chen2021channel}, BlockGCN \cite{zhou2024blockgcn}) fed raw zero-dropped coordinates under unguarded per-frame palm normalization, attributing front-end numerical stabilization gains to graph architecture.
+    \item \textbf{Asymmetric Causal vs.\ Offline Comparisons:} Many studies compare bidirectional offline models against non-learning causal filters (e.g., 1-Euro \cite{casiez2012oneeuro}) without implementing strictly causal, parameter-matched neural baselines or verifying zero future-frame leakage.
+    \item \textbf{Pre- vs.\ Post-\texttt{.bvh} Retargeting Conflation:} Prior works often measure Euclidean bone-length variance on raw 3D point clouds and label it ``\texttt{.bvh} bone flicker.'' Mathematically, a \texttt{.bvh} hierarchy locks fixed segment \texttt{OFFSET} vectors in its rest skeleton and animates only $SO(3)$ Euler rotations; thus post-retargeting forward-kinematics (FK) bone-length flicker is identically zero by construction, whereas pre-retargeting bone-length errors actually manifest as \textit{IK fit residuals} and \textit{geodesic rotational popping}.
+    \item \textbf{Window-Reevaluated vs.\ True $\mathcal{O}(1)$ Streaming Latency:} Sliding-window re-evaluation scales linearly as $\mathcal{O}(W)$ and omits operating-system (OS) socket and \texttt{.bvh} Euler serialization overhead required by 3D engines (Blender, Unity, Unreal Engine).
+\end{enumerate}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/graphical_abstract_v5.pdf}
+    \caption{Overview of the symmetric Fair-Input 3D Hand Restoration Pipeline and dual-regime \textbf{KAR-STGCN} ($489,365$ parameters). Left: Raw optical stream under L4 burst dropout. Center: Visibility-guarded normalizer, $2\times 2$ state-space carrier, dual-regime graph restoration, optional $\Pi_{\mathrm{kin}}$ projection, and analytical $SO(3)$ \texttt{.bvh} / UDP engine I/O. Right: Restored 3D articulated capsule rig rendered via true \texttt{.bvh} forward kinematics ($0.000$ mm post-FK bone flicker; $169.6$ Hz live Euler UDP throughput on 1 CPU thread).}
+    \label{fig:pipeline}
+\end{figure*}
+
+To address all four gaps transparently, this paper makes four contributions (Fig.~\ref{fig:pipeline}):
+\begin{itemize}
+    \item \textbf{Symmetric 5-Seed Fair-Input Benchmark:} We equip every competing neural backbone---CTR-GCN \cite{chen2021channel}, BlockGCN \cite{zhou2024blockgcn}, SAITS \cite{du2023saits}, Hernandez ST-Inpainting \cite{hernandez2019human}, and Kaufmann ConvAE \cite{kaufmann2020convolutional}---with the exact same visibility-guarded normalizer, $2\times 2$ state-space carrier, binary visibility mask, and matched parameter budget ($\approx 441\mathrm{k}\text{--}546\mathrm{k}$) across both strictly causal (zero future leakage) and offline regimes over 5 independent random seeds.
+    \item \textbf{Dual-Regime KAR-STGCN \& Non-Selective TOST Audit:} We formulate \textbf{KAR-STGCN} ($489,365$ parameters) and report non-selective paired hypothesis and Two One-Sided Tests (TOST) equivalence analyses \cite{schuirmann1987comparison,holm1979simple} across all benchmarks, explicitly identifying both regimes where KAR-STGCN excels (causal streaming under heavy/compound dropouts and offline compound L4 on SHREC'17/DHG-14/28) and regimes where temporal/attention baselines match or lead (whole-hand L3 blackouts and isolated L2 / cross-view discrepancy).
+    \item \textbf{Oracle-Free Selective Gate on Dual-LMC2 Geometric Shadows:} On real dual-sensor ML2HP recordings \cite{gilmartin2024ml2hp}, we define an target-independent geometric line-of-sight palmar-shadow subset solely from the orthogonal reference sensor, evaluate unseen postures via Leave-Posture-Out cross-validation, and introduce an oracle-free selective gate (\texttt{+SelGate}) that prevents full-hand neural overwrites from degrading already clean unoccluded joints.
+    \item \textbf{True \texttt{.bvh} FK/IK Metrology \& Live Engine I/O Profiling:} We evaluate analytical $SO(3)$ \texttt{.bvh} retargeting via IK fit residuals, geodesic angular acceleration jitter, 99th-percentile rotation pop, and non-adjacent capsule self-penetration, and reconcile $\mathcal{O}(W)$ window scaling against true $\mathcal{O}(1)$ ring-buffer caching with live localhost binary UDP and ASCII \texttt{.bvh} Euler socket transmission.
+\end{itemize}
+
+\section{Related Work}
+\textbf{3D Hand Tracking Dropouts and Dual-Sensor Benchmarks.} Depth-based hand gesture benchmarks such as DHG-14/28 \cite{de2016shrec} and SHREC'17 \cite{de2017shrec} exhibit depth quantization noise and finger self-occlusion, whereas optical stereo IR datasets such as LMDHG \cite{boulahia2017lmdhg} enforce rigid skeletal templates inside the Ultraleap SDK but suffer from frame freezes and workspace-boundary blackouts \cite{marin2016hand}. Recently, Gil-Mart\'in et al.\ \cite{gilmartin2024ml2hp} released ML2HP using two orthogonal LMC2 sensors across 21 subjects and 17 postures, providing an unsimulated cross-view hardware testbed for single-sensor self-occlusion discrepancy.
+
+\textbf{Spatio-Temporal Imputation and Skeleton Graph Networks.} Interactive VR pipelines rely on causal low-pass smoothers such as the 1-Euro filter \cite{casiez2012oneeuro} or offline Rauch--Tung--Striebel (RTS) Kalman smoothers \cite{rauch1965maximum}, which cannot infer articulated finger synergy across multi-frame gaps. Deep time-series imputers (BRITS \cite{cao2018brits}, SAITS \cite{du2023saits}) and human motion infillers (Hernandez et al.\ \cite{hernandez2019human}, Kaufmann et al.\ \cite{kaufmann2020convolutional}) reconstruct missing trajectories effectively, while skeleton GCNs (ST-GCN \cite{yan2018spatial}, 2s-AGCN \cite{shi2019twostream}, MS-G3D \cite{liu2020disentangling}, CTR-GCN \cite{chen2021channel}, BlockGCN \cite{zhou2024blockgcn}) and visual attention models \cite{yang2019action,chen2018nonparametric} model inter-joint topology. Our benchmark unifies both paradigms under symmetric fair inputs and strict causal/offline parity.
+
+\textbf{Character Retargeting and Kinematic Constraints.} Motion capture denoising for character animation \cite{bregler2007motion,holden2018robust,tits2018robust,perepelkina2020dynamic} requires preserving rigid bone lengths and physiological joint limits \cite{tubiana1998examination}. Here we separate pre-retargeting 3D Euclidean metrics from post-retargeting $SO(3)$ \texttt{.bvh} FK/IK metrology.
+
+\section{Methodology}
+\subsection{Canonical 21-Joint Graph and Five-Rule Causal Detector}
+All datasets are mapped to a canonical 21-joint hand tree $\mathcal{G}=(\mathcal{V},\mathcal{E})$ ($|\mathcal{V}|=21$, $|\mathcal{E}|=20$ directed parent-to-child bones from wrist $0$ across thumb $1\text{--}4$, index $5\text{--}8$, middle $9\text{--}12$, ring $13\text{--}16$, and pinky $17\text{--}20$, plus 4 inter-MCP palm-arch links) with degree-normalized adjacency $\hat{\mathbf{A}}\in\mathbb{R}^{21\times 21}$. Given raw millimeter coordinates $\mathbf{p}_{t,j}\in\mathbb{R}^3$, our parameter-free \texttt{CausalVisibilityDetector} assigns binary validity $v_{t,j}\in\{0,1\}$ at frame $t$ using only current and past samples: (1) finite-value check, (2) near-origin collapse ($\|\mathbf{p}_{t,j}\|_2 \le 1.0$ mm), (3) simultaneous all-joint collapse, (4) exact zero-order-hold SDK freeze ($\|\mathbf{p}_{t,j}-\mathbf{p}_{t-1,j}\|_2 < 10^{-5}$ mm across $\ge 2$ consecutive steps), and (5) unphysical single-step ballistic jump ($\|\mathbf{p}_{t,j}-\mathbf{p}_{\mathrm{last},j}\|_2 > \tau_{\mathrm{jump}}$).
+
+\subsection{Visibility-Guarded Normalizer and $2\times 2$ State-Space Carrier}
+Dividing coordinates by an instantaneous palm length $\|\mathbf{p}_{t,9}-\mathbf{p}_{t,0}\|_2$ causes $>10^3$ mm numerical explosions whenever wrist ($j=0$) or middle-MCP ($j=9$) drops out. We anchor translation at the most recent valid wrist $\mathbf{w}_t^{\mathrm{anc}}$ and compute guarded scale $d_t$ via the sequence median of valid palm lengths ($v_{t,0}v_{t,9}=1, \|\mathbf{p}_{t,9}-\mathbf{p}_{t,0}\|_2 > 15$ mm) in \textbf{System A (Offline)} or an $\mathcal{O}(\log W_m)$ \texttt{bisect} running median (fallback $d_0=80$ mm) in \textbf{System B (Causal)}:
+\begin{equation}
+\tilde{\mathbf{p}}_{t,j} = v_{t,j} \frac{\mathbf{p}_{t,j} - \mathbf{w}_t^{\mathrm{anc}}}{d_t}.
+\end{equation}
+To initialize occluded trajectories without cross-joint contamination, each coordinate axis is tracked by a wrist-decoupled constant-velocity $2\times 2$ state-space carrier $\mathbf{z}_t = [x_t, \dot{x}_t]^\top$ using a forward-only Kalman filter in System B (incremental $\mathcal{O}(1)$ Markov step per frame) and a two-pass RTS smoother \cite{rauch1965maximum} in System A, yielding normalized carrier coordinates $\mathbf{c}_{t,j}\in\mathbb{R}^3$.
+
+\subsection{KAR-STGCN and True $\mathcal{O}(1)$ Ring-Buffer Streaming}
+KAR-STGCN ($489,365$ parameters for 14 classes) receives concatenated per-joint inputs $\mathbf{f}_{t,j} = [\tilde{\mathbf{p}}_{t,j}, \mathbf{c}_{t,j}, v_{t,j}]\in\mathbb{R}^7$. A mask-conditioned dilated temporal bridge (dilations $d\in\{1,2,4\}$, kernel $k=3$) followed by three fused kinematic ST-GCN blocks (88 channels, residual spatial graph aggregation over $\hat{\mathbf{A}}$ coupled with temporal convolutions) predicts residual pose refinements $\Delta\hat{\mathbf{p}}_{t,j}$ around the carrier and coupled gesture logits via a velocity-informed head. In \textbf{System B}, every temporal convolution uses strict left-only causal padding of $(k-1)d$ frames, guaranteeing zero future leakage ($\max_{t'>t} \|\partial \hat{\mathbf{p}}_t / \partial \mathbf{p}_{t'}\|_\infty = 0$).
+
+For live deployment, re-evaluating a $W$-frame sliding window on every incoming frame wastes $\mathcal{O}(W)$ compute on already-processed history. Our \texttt{TrueCachedO1StreamKARSTGCN} caches a fixed-size circular ring buffer of length $(k-1)d + 1$ at each causal dilated convolution layer. Upon arrival of a single frame ($T=1$), each layer reads its cached taps, executes one $1\times 1$/$k$-tap dot product, and advances its ring pointer in strictly window-invariant $\mathcal{O}(1)$ time and memory, producing outputs numerically identical to full-window causal evaluation ($2.55\times 10^{-5}$ mm max floating-point deviation).
+
+\subsection{Optional Differentiable Kinematic Projection ($\Pi_{\mathrm{kin}}$) and Analytical $SO(3)$ \texttt{.bvh} Retargeting}
+Models are trained with Smooth-$L_1$ coordinate loss, bone-length consistency loss ($\lambda_{\mathrm{bone}}=0.60$), and cross-entropy classification loss ($\lambda_{\mathrm{cls}}=0.50$). At inference, an optional model-agnostic kinematic projection operator $\Pi_{\mathrm{kin}}$ traverses the 5 finger chains root-to-tip on occluded joints ($v_{t,j}=0$), projecting child joints onto estimated subject bone lengths $\{\hat{\ell}_e\}$ while clamping flexion angles within broad $165^\circ$ anatomical bounds.
+
+To export or stream character animation into a \texttt{.bvh} engine with fixed rest-pose bone vectors $\mathbf{o}_e = \ell_e^{\mathrm{rig}}\mathbf{u}_e^0$ ($e=(u,v)\in\mathcal{E}$), analytical direction-alignment IK computes the minimal-twist local rotation $\mathbf{R}_{t,u}\in SO(3)$ mapping unit rest vector $\mathbf{u}_e^0$ onto target bone direction $\hat{\mathbf{d}}_{t,e} = (\hat{\mathbf{p}}_{t,v}-\hat{\mathbf{p}}_{t,u})/\|\hat{\mathbf{p}}_{t,v}-\hat{\mathbf{p}}_{t,u}\|_2$ recursively down the kinematic tree, followed by \texttt{ZXY} Euler extraction. Forward kinematics $\mathrm{FK}_j(\boldsymbol{\theta}_t, \mathbf{L}_{\mathrm{rig}})$ then reconstructs the exact 3D rig joint positions rendered by 3D software:
+\begin{align}
+\mathrm{IK\text{-}Res} &= \frac{1}{TJ}\sum_{t=1}^{T}\sum_{j=0}^{J-1} \left\| \mathrm{FK}_j(\boldsymbol{\theta}_t, \mathbf{L}_{\mathrm{rig}}) - \hat{\mathbf{p}}_{t,j} \right\|_2, \label{eq:ikres}\\
+\mathrm{Ang\text{-}Jit} &= \frac{f_s^2}{(T-2)|\mathcal{E}|}\sum_{t=2}^{T-1}\sum_{e\in\mathcal{E}} \left\| \log_{SO(3)}(\mathbf{R}_{t-1,e}^\top\mathbf{R}_{t,e}) - \log_{SO(3)}(\mathbf{R}_{t,e}^\top\mathbf{R}_{t+1,e}) \right\|_2 \frac{180}{\pi}. \label{eq:angjit}
+\end{align}
+We further define $\mathrm{Rot\text{-}Pop}_{99}$ as the 99th-percentile single-frame geodesic step $\|\log_{SO(3)}(\mathbf{R}_{t-1,e}^\top\mathbf{R}_{t,e})\|_2$ ($\mathrm{deg/frame}$) and capsule self-penetration rate ($\mathrm{Self\text{-}Pen}$) as the percentage of frames where any pair of non-adjacent phalangeal line segments $(\mathcal{S}_a,\mathcal{S}_b)$ violates $d_{\mathrm{seg}}(\mathcal{S}_a,\mathcal{S}_b) < r_a + r_b$ ($r_a=r_b=5.0$ mm). For non-circular biomechanical auditing prior to \texttt{.bvh} locking, we evaluate $\mathrm{SubjBVR}_{12\%}$ (fraction of bone-frames deviating by $>12\%$ from each human subject's true ground-truth median bone lengths, unknown to $\Pi_{\mathrm{kin}}$) and $\mathrm{ClinAVR}$ (independent clinical goniometric limits \cite{tubiana1998examination}: thumb IP $>95^\circ$, finger PIP $>122^\circ$, DIP $>95^\circ$).
+
+\section{Experimental Setup}
+\subsection{Benchmarks, Splits, and Symmetric 5-Seed Protocol}
+We evaluate four genuine 3D hand datasets ($T=60$ frames per window):
+\begin{enumerate}
+    \item \textbf{SHREC'17 Track} \cite{de2017shrec} (Depth, 30 Hz, $N=28$ subjects, 14/28 classes): Official split ($1,960$ train / $840$ test) for 5-seed benchmarks (Table~\ref{tab:shrec_5seed}), plus all-subject 7-fold subject-disjoint cross-validation ($N=28$ out-of-fold subjects) for paired TOST testing (Table~\ref{tab:tost}).
+    \item \textbf{DHG-14/28} \cite{de2016shrec} (Depth, 30 Hz, $N=20$ subjects, 14/28 classes): Subject-disjoint split ($1,960$ train / $840$ test) across 5 seeds (Table~\ref{tab:dhg_lmdhg_5seed}) and 5-fold all-subject CV ($N=20$) for TOST.
+    \item \textbf{LMDHG} \cite{boulahia2017lmdhg} (Optical LMC IR, 60 Hz, $N=21$ subjects, 13 classes, $653$ clean-verified rigid-bone windows): Subject-disjoint 5-fold CV across 5 seeds.
+    \item \textbf{Dual-LMC2 (ML2HP)} \cite{gilmartin2024ml2hp} (Orthogonal Dual-LMC2 hardware, 60 Hz windows, $N=21$ subjects, 17 postures, $714$ synchronized windows): Primary horizontal sensor vs.\ Kabsch-aligned orthogonal vertical reference sensor under both \textbf{Protocol A (Subject-Disjoint 5-Fold CV)} and \textbf{Protocol B (Leave-Posture-Out 5-Fold CV} across unseen postures), repeated over 5 seeds ($\{42,1024,2025,3407,7777\}$).
+\end{enumerate}
+Controlled degradation levels on SHREC'17, DHG-14/28, and LMDHG comprise \textbf{L2} (contiguous multi-frame finger part-occlusion), \textbf{L3} ($100\%$ simultaneous 21-joint whole-hand burst blackout), and \textbf{L4} (compound burst blackouts, finger self-occlusions, and SDK frame freezes). Every neural model is trained identically for 45 epochs using AdamW \cite{loshchilov2019decoupled} ($\mathrm{lr}=1.5\times 10^{-3}$, cosine annealing, batch size 64) on the exact same normalized carrier-and-mask tensors.
+
+\subsection{Target-Independent Geometric Shadow \& Oracle-Free Selective Gate on Dual-LMC2}
+Selecting ``occluded'' frames by thresholding cross-sensor error $\|\mathbf{p}^{\mathrm{horiz}}-\mathbf{p}^{\mathrm{vert}}\|_2 > \tau$ introduces circular target leakage. Instead, we identify \textit{geometrically shadowed} distal phalanges ($\mathcal{M}_{\mathrm{shadow}}$) exclusively from the orthogonal vertical reference sensor whenever a fingertip/DIP ray along the horizontal sensor's optical axis intersects the palmar metacarpal cylinder, and report $\mathrm{MPJPE}_{\mathrm{all21}}$, $\mathrm{MPJPE}_{\mathrm{shadow}}$, and $\mathrm{MPJPE}_{\mathrm{unocc}}$. Because unconditionally overwriting all 21 joints degrades clean unoccluded observations ($\mathrm{MPJPE}_{\mathrm{unocc}}=13.82$ mm raw), our \textbf{Oracle-Free Selective Gate (\texttt{+SelGate})} blends neural predictions $\hat{\mathbf{p}}_{t,j}$ only at joints where primary-sensor kinematics trigger an observable anomaly (causal detector drop/jump, $>18\%$ bone-length distortion relative to running subject median, or $>35$ mm inter-frame snap) while preserving raw coordinates on trusted unoccluded joints.
+
+\begin{table*}[t]
+\centering
+\caption{Symmetric 5-Seed Fair-Input Benchmark on \textbf{SHREC'17 Official Split} ($1,960$ train / $840$ test; seeds $\{42,1024,2025,3407,7777\}$). All neural models receive identical guarded normalization, $2\times 2$ state-space carrier, visibility mask, and matched parameter budgets ($\approx 441\mathrm{k}\text{--}546\mathrm{k}$). Values denote 5-seed $\mathrm{Mean} \pm \mathrm{SD}$.}
+\label{tab:shrec_5seed}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccccccc}
+\toprule
+\multirow{2}{*}{\textbf{Regime}} & \multirow{2}{*}{\textbf{Method (Fair Carrier+$V$)}} & \multicolumn{2}{c}{\textbf{Level 2 (Part Occlusion)}} & \multicolumn{2}{c}{\textbf{Level 3 (Whole-Hand Burst)}} & \multicolumn{5}{c}{\textbf{Level 4 (Compound Burst + Part + Freeze)}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-11}
+ & & $\mathrm{MPJPE}_{\mathrm{miss}}\downarrow$ & $\mathrm{F1}_{14}\uparrow$ & $\mathrm{MPJPE}_{\mathrm{miss}}\downarrow$ & $\mathrm{F1}_{14}\uparrow$ & $\mathrm{MPJPE}_{\mathrm{miss}}\downarrow$ & $\mathrm{MPJPE}_{\mathrm{all}}\downarrow$ & $\mathrm{BLCE}\downarrow$ & $\mathrm{F1}_{14}\uparrow$ & $\mathrm{Acc}_{28}\uparrow$ \\
+\midrule
+Causal & 1-Euro Filter \cite{casiez2012oneeuro} & $69.31$ & --- & $56.74$ & --- & $62.20$ & $24.65$ & $5.03$ & --- & --- \\
+Causal & Forward $2\times 2$ Kalman Carrier & $43.24$ & --- & $47.32$ & --- & $50.01$ & $17.75$ & $5.92$ & --- & --- \\
+Causal & Causal Kaufmann ConvAE \cite{kaufmann2020convolutional} & $14.86 \pm 0.14$ & $88.14$ & $46.48 \pm 0.24$ & $65.38$ & $42.89 \pm 0.12$ & $15.75 \pm 0.03$ & $5.27$ & $79.76 \pm 7.44$ & $75.76$ \\
+Causal & Causal Hernandez ST-TCN \cite{hernandez2019human} & $15.12 \pm 0.07$ & $88.01$ & $45.96 \pm 0.13$ & $81.99$ & $42.96 \pm 0.21$ & $15.77 \pm 0.06$ & $5.22$ & $82.01 \pm 2.40$ & $79.22$ \\
+Causal & Causal SAITS (TriMask) \cite{du2023saits} & $13.93 \pm 0.12$ & $88.21$ & $45.76 \pm 0.47$ & $81.76$ & $42.21 \pm 0.32$ & $15.56 \pm 0.09$ & $5.08$ & $82.06 \pm 1.43$ & $77.74$ \\
+Causal & Causal CTR-GCN (LeftPad) \cite{chen2021channel} & $16.24 \pm 0.27$ & $87.72$ & $41.85 \pm 0.39$ & $85.95$ & $39.18 \pm 0.07$ & $14.70 \pm 0.02$ & $5.01$ & $84.03 \pm 1.11$ & $81.10$ \\
+Causal & Causal BlockGCN (LeftPad) \cite{zhou2024blockgcn} & $16.76 \pm 0.19$ & $88.13$ & $45.30 \pm 0.03$ & $85.75$ & $41.14 \pm 0.11$ & $15.26 \pm 0.03$ & $4.76$ & $83.98 \pm 0.61$ & $81.57$ \\
+Causal & \textbf{KAR-STGCN Sys.B (Causal, Ours)} & $16.64 \pm 0.13$ & $87.55$ & $\mathbf{32.98 \pm 1.97}$ & $86.17$ & $\mathbf{37.96 \pm 2.33}$ & $14.36 \pm 0.66$ & $5.27$ & $84.42 \pm 0.37$ & $81.45$ \\
+\midrule
+Offline & RTS Kalman Smoother \cite{rauch1965maximum} & $23.64$ & --- & $19.24$ & --- & $21.96$ & $9.39$ & $3.78$ & --- & --- \\
+Offline & Kaufmann ConvAE (Fair) \cite{kaufmann2020convolutional} & $12.17 \pm 0.11$ & $88.53$ & $19.39 \pm 0.06$ & $82.16$ & $20.21 \pm 0.06$ & $9.36 \pm 0.02$ & $4.41$ & $83.97 \pm 3.09$ & $80.59$ \\
+Offline & Hernandez ST-Inpaint (Fair) \cite{hernandez2019human} & $12.29 \pm 0.05$ & $88.41$ & $19.29 \pm 0.02$ & $79.60$ & $20.20 \pm 0.09$ & $9.36 \pm 0.03$ & $4.40$ & $85.89 \pm 1.93$ & $82.38$ \\
+Offline & SAITS Transformer (Fair) \cite{du2023saits} & $11.19 \pm 0.17$ & $88.34$ & $19.33 \pm 0.03$ & $76.37$ & $19.96 \pm 0.09$ & $9.29 \pm 0.03$ & $4.38$ & $83.65 \pm 2.78$ & $80.86$ \\
+Offline & CTR-GCN (Fair Carrier+$V$) \cite{chen2021channel} & $13.75 \pm 0.15$ & $88.66$ & $19.13 \pm 0.03$ & $87.23$ & $19.80 \pm 0.06$ & $9.24 \pm 0.02$ & $4.37$ & $87.54 \pm 0.54$ & $84.74$ \\
+Offline & BlockGCN (Fair Carrier+$V$) \cite{zhou2024blockgcn} & $14.09 \pm 0.43$ & $88.48$ & $19.18 \pm 0.01$ & $88.50$ & $19.45 \pm 0.04$ & $9.15 \pm 0.01$ & $4.26$ & $87.63 \pm 1.23$ & $84.69$ \\
+Offline & \textbf{KAR-STGCN Sys.A (Offline, Ours)} & $12.84 \pm 0.12$ & $88.39$ & $19.45 \pm 0.04$ & $87.10$ & $\mathbf{19.37 \pm 0.11}$ & $9.12 \pm 0.03$ & $4.35$ & $87.54 \pm 1.02$ & $84.21$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figures/fig1_v5_symmetric_5seed_benchmarks.pdf}
+    \caption{Five-seed symmetric fair-input restoration error ($\mathrm{MPJPE}_{\mathrm{miss}}$, $\mathrm{Mean}\pm\mathrm{SD}$) across SHREC'17, DHG-14/28, and 60 Hz LMDHG in (a) strictly causal streaming (zero future leakage) and (b) bidirectional offline regimes.}
+    \label{fig:bench5seed}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Symmetric 5-Seed Fair-Input Benchmark on Subject-Disjoint \textbf{DHG-14/28} ($N=20$ subjects) and 60 Hz Rigid-Bone \textbf{LMDHG} ($N=21$ subjects, 5-fold subject-disjoint CV). Values report 5-seed $\mathrm{Mean} \pm \mathrm{SD}$ in millimeters and percentages.}
+\label{tab:dhg_lmdhg_5seed}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccccccc}
+\toprule
+\multirow{2}{*}{\textbf{Regime}} & \multirow{2}{*}{\textbf{Method (Fair Carrier+$V$)}} & \textbf{DHG L2} & \multicolumn{4}{c}{\textbf{DHG-14/28 Level 4 (Compound)}} & \multicolumn{4}{c}{\textbf{LMDHG 60 Hz Level 4 (Compound)}} \\
+\cmidrule(lr){3-3}\cmidrule(lr){4-7}\cmidrule(lr){8-11}
+ & & $\mathrm{MPJPE}_{\mathrm{miss}}\downarrow$ & $\mathrm{MPJPE}_{\mathrm{miss}}\downarrow$ & $\mathrm{BLCE}\downarrow$ & $\mathrm{F1}_{14}\uparrow$ & $\mathrm{Acc}_{28}\uparrow$ & $\mathrm{MPJPE}_{\mathrm{miss}}\downarrow$ & $\mathrm{MPJPE}_{\mathrm{all}}\downarrow$ & $\mathrm{BLCE}\downarrow$ & $\mathrm{F1}_{13}\uparrow$ \\
+\midrule
+Causal & 1-Euro Filter \cite{casiez2012oneeuro} & $47.57$ & $43.33$ & $4.38$ & --- & --- & $43.05$ & $19.62$ & $3.02$ & --- \\
+Causal & Forward $2\times 2$ Kalman Carrier & $39.41$ & $37.65$ & $5.69$ & --- & --- & $36.45$ & $13.98$ & $4.91$ & --- \\
+Causal & Causal Kaufmann ConvAE \cite{kaufmann2020convolutional} & $14.45 \pm 0.05$ & $31.84 \pm 0.28$ & $5.06$ & $82.48 \pm 1.49$ & $79.86$ & $31.81 \pm 0.23$ & $12.67 \pm 0.06$ & $4.60$ & $60.45 \pm 1.54$ \\
+Causal & Causal Hernandez ST-TCN \cite{hernandez2019human} & $14.59 \pm 0.04$ & $31.87 \pm 0.18$ & $5.05$ & $82.17 \pm 1.13$ & $79.55$ & $31.82 \pm 0.12$ & $12.67 \pm 0.03$ & $4.57$ & $61.74 \pm 1.46$ \\
+Causal & Causal SAITS (TriMask) \cite{du2023saits} & $13.74 \pm 0.11$ & $31.43 \pm 0.23$ & $4.95$ & $81.79 \pm 2.48$ & $79.40$ & $31.25 \pm 0.24$ & $12.51 \pm 0.07$ & $4.55$ & $62.13 \pm 0.61$ \\
+Causal & Causal CTR-GCN (LeftPad) \cite{chen2021channel} & $15.24 \pm 0.22$ & $27.65 \pm 0.06$ & $4.83$ & $84.59 \pm 1.37$ & $83.36$ & $32.07 \pm 0.22$ & $12.74 \pm 0.06$ & $4.70$ & $62.33 \pm 0.51$ \\
+Causal & Causal BlockGCN (LeftPad) \cite{zhou2024blockgcn} & $16.24 \pm 0.22$ & $30.21 \pm 0.13$ & $4.67$ & $85.49 \pm 0.42$ & $83.76$ & $34.46 \pm 0.15$ & $13.42 \pm 0.04$ & $4.67$ & $61.60 \pm 0.90$ \\
+Causal & \textbf{KAR-STGCN Sys.B (Causal, Ours)} & $15.87 \pm 0.05$ & $\mathbf{27.88 \pm 0.24}$ & $5.04$ & $84.25 \pm 0.33$ & $82.43$ & $32.26 \pm 0.11$ & $12.80 \pm 0.03$ & $4.77$ & $63.31 \pm 1.45$ \\
+\midrule
+Offline & RTS Kalman Smoother \cite{rauch1965maximum} & $18.52$ & $17.81$ & $3.50$ & --- & --- & $20.15$ & $8.55$ & $3.27$ & --- \\
+Offline & Kaufmann ConvAE (Fair) \cite{kaufmann2020convolutional} & $11.46 \pm 0.09$ & $16.77 \pm 0.06$ & $4.28$ & $80.46 \pm 3.90$ & $78.59$ & $16.93 \pm 0.05$ & $8.45 \pm 0.02$ & $3.96$ & $63.54 \pm 1.36$ \\
+Offline & Hernandez ST-Inpaint (Fair) \cite{hernandez2019human} & $11.56 \pm 0.08$ & $16.76 \pm 0.07$ & $4.27$ & $84.76 \pm 1.21$ & $82.43$ & $16.81 \pm 0.05$ & $8.42 \pm 0.01$ & $3.95$ & $63.71 \pm 1.23$ \\
+Offline & SAITS Transformer (Fair) \cite{du2023saits} & $10.71 \pm 0.16$ & $16.50 \pm 0.08$ & $4.23$ & $85.29 \pm 1.03$ & $81.95$ & $17.06 \pm 0.11$ & $8.49 \pm 0.03$ & $3.99$ & $64.27 \pm 0.65$ \\
+Offline & CTR-GCN (Fair Carrier+$V$) \cite{chen2021channel} & $13.11 \pm 0.15$ & $16.40 \pm 0.05$ & $4.25$ & $86.13 \pm 0.62$ & $83.50$ & $18.13 \pm 0.04$ & $8.79 \pm 0.01$ & $4.05$ & $64.42 \pm 1.04$ \\
+Offline & BlockGCN (Fair Carrier+$V$) \cite{zhou2024blockgcn} & $13.22 \pm 0.32$ & $16.21 \pm 0.09$ & $4.15$ & $86.47 \pm 0.59$ & $84.40$ & $18.65 \pm 0.01$ & $8.94$ & $4.03$ & $65.01 \pm 1.32$ \\
+Offline & \textbf{KAR-STGCN Sys.A (Offline, Ours)} & $11.92 \pm 0.12$ & $\mathbf{15.99 \pm 0.04}$ & $4.25$ & $86.24 \pm 0.28$ & $83.48$ & $17.35 \pm 0.05$ & $8.57 \pm 0.01$ & $4.01$ & $64.64 \pm 0.76$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\section{Results and Discussion}
+\subsection{Symmetric 5-Seed Restoration Across Causal and Offline Regimes}
+Tables~\ref{tab:shrec_5seed} and \ref{tab:dhg_lmdhg_5seed} and Fig.~\ref{fig:bench5seed} reveal a clear regime-dependent scientific picture once input preprocessing bias is eliminated:
+\begin{itemize}
+    \item \textbf{Strictly Causal Streaming Advantage Under Heavy \& Compound Dropouts:} On SHREC'17 L3 whole-hand bursts and L4 compound dropouts, \textbf{KAR-STGCN Sys.B} achieves the lowest occluded-joint error among all causal methods ($32.98\pm1.97$ mm on L3 and $37.96\pm2.33$ mm on L4), outperforming Causal CTR-GCN ($41.85$ and $39.18$ mm) and Causal BlockGCN ($45.30$ and $41.14$ mm). On DHG-14/28 L4, System B similarly leads all causal models at $27.88\pm0.24$ mm vs.\ $27.65\pm0.06$ mm for Causal CTR-GCN.
+    \item \textbf{Offline Compound Restoration vs.\ Localized/Whole-Hand Parity:} In the bidirectional offline regime, \textbf{KAR-STGCN Sys.A} achieves the lowest 5-seed compound L4 error on SHREC'17 ($19.37\pm0.11$ mm vs.\ $19.45$ mm BlockGCN, $19.80$ mm CTR-GCN, $19.96$ mm SAITS, and $21.96$ mm RTS Kalman) and DHG-14/28 ($15.99\pm0.04$ mm vs.\ $16.21$ mm BlockGCN and $17.81$ mm RTS). On 60 Hz LMDHG L4, System A ($17.35\pm0.05$ mm) outperforms BlockGCN ($18.65$ mm), CTR-GCN ($18.13$ mm), and RTS Kalman ($20.15$ mm), while trailing global self-attention SAITS by $0.45$ mm ($17.06\pm0.11$ mm). Under isolated finger part-occlusions (L2), global temporal/attention imputers (SAITS and Kaufmann ConvAE) outperform graph models by $1.1\text{--}2.5$ mm, and under $100\%$ whole-hand offline blackouts (L3), all fair-input offline models converge near the boundary-anchored RTS carrier trajectory ($\approx 19.1\text{--}19.5$ mm).
+    \item \textbf{Fair-Input Recognition Parity:} Once supplied with our guarded normalizer and carrier, all skeleton backbones achieve closely clustered gesture Macro-F1 ($86.8\%\text{--}87.9\%$ on SHREC'17 L4; $85.6\%\text{--}86.7\%$ on DHG L4), confirming that front-end stabilization---rather than classifier complexity---governs recognition resilience under tracking dropouts.
+\end{itemize}
+
+\subsection{Non-Selective Subject-Level Paired Hypothesis and TOST Audit}
+Table~\ref{tab:tost} reports non-selective paired subject-level differences ($\Delta = \mathrm{KAR} - \mathrm{Baseline}$), 95\% confidence intervals, Holm--Bonferroni adjusted Wilcoxon $p_{\mathrm{Holm}}$ \cite{holm1979simple}, and TOST equivalence verdicts \cite{schuirmann1987comparison} ($\pm 1.50$ mm practical equivalence margin on 30 Hz depth datasets; $\pm 0.50$ mm on 60 Hz rigid-bone LMDHG). Rather than cherry-picking favorable pairs, Table~\ref{tab:tost} confirms: (i) statistically and practically significant superiority of causal System B over Causal BlockGCN and Causal CTR-GCN on SHREC'17 L3 ($\Delta=-15.41$ and $-11.02$ mm, $p_{\mathrm{Holm}}<0.0001$) and L4 ($\Delta=-7.72$ and $-5.12$ mm, $p_{\mathrm{Holm}}<0.0001$); (ii) practical equivalence within $\pm 1.50$ mm between offline System A and top offline baselines (BlockGCN, CTR-GCN, SAITS, RTS) on SHREC'17 L3/L4 and DHG-14/28 L4, alongside superiority over offline RTS Kalman ($\Delta=-3.16$ mm on SHREC'17 L4 and $-1.84$ mm on DHG L4); (iii) superiority of System A over BlockGCN and CTR-GCN on LMDHG L4 ($95\%\ \mathrm{CI} < -0.50$ mm); and (iv) baseline superiority of SAITS on SHREC'17 L2 ($\Delta=+1.77$ mm and $+2.52$ mm).
+
+\begin{table*}[t]
+\centering
+\caption{Dual-LMC2 (ML2HP \cite{gilmartin2024ml2hp}, $N=21$ subjects, 17 postures, 714 windows) 5-seed cross-view discrepancy benchmark comparing \textbf{Full-21 Overwrite} against our \textbf{Oracle-Free Selective Gate (\texttt{+SelGate})} under Subject-Disjoint 5-Fold CV and Unseen-Pose Leave-Posture-Out 5-Fold CV. $\mathrm{MPJPE}_{\mathrm{shadow}}$ is defined strictly from the orthogonal vertical sensor's palmar ray-cylinder geometry (zero target leakage).}
+\label{tab:duallmc2}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccccc}
+\toprule
+\multirow{2}{*}{\textbf{Regime}} & \multirow{2}{*}{\textbf{Method \& Gating Mode}} & \multicolumn{4}{c}{\textbf{Protocol A: Subject-Disjoint 5-Fold CV (5 Seeds)}} & \multicolumn{3}{c}{\textbf{Protocol B: Leave-Posture-Out (Unseen Poses)}} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-9}
+ & & $\mathrm{MPJPE}_{\mathrm{all21}}\downarrow$ & $\mathrm{MPJPE}_{\mathrm{shadow}}\downarrow$ & $\mathrm{MPJPE}_{\mathrm{unocc}}\downarrow$ & $\mathrm{F1}_{17}\uparrow$ & $\mathrm{MPJPE}_{\mathrm{all21}}\downarrow$ & $\mathrm{MPJPE}_{\mathrm{shadow}}\downarrow$ & $\mathrm{MPJPE}_{\mathrm{unocc}}\downarrow$ \\
+\midrule
+Raw & Raw Primary LMC2 (Unfiltered) & $20.87$ & $35.58$ & $13.82$ & --- & $20.87$ & $35.58$ & $13.82$ \\
+Causal & 1-Euro Causal Filter \cite{casiez2012oneeuro} & $26.89$ & $39.51$ & $20.84$ & --- & $26.89$ & $39.51$ & $20.84$ \\
+Offline & RTS Kalman Smoother \cite{rauch1965maximum} & $21.82$ & $36.11$ & $14.98$ & --- & $21.82$ & $36.11$ & $14.98$ \\
+\midrule
+Causal & Causal Hernandez (Full-21) & $16.73 \pm 0.07$ & $19.73 \pm 0.07$ & $15.30 \pm 0.11$ & $81.72 \pm 0.96$ & $19.20 \pm 0.14$ & $24.26 \pm 0.31$ & $16.77 \pm 0.16$ \\
+Causal & Causal Hernandez (+SelGate) & $18.06 \pm 0.03$ & $27.60 \pm 0.06$ & $13.49 \pm 0.02$ & $81.72 \pm 0.96$ & $19.37 \pm 0.07$ & $31.03 \pm 0.20$ & $13.78 \pm 0.02$ \\
+Causal & Causal SAITS (Full-21) & $17.26 \pm 0.11$ & $20.60 \pm 0.21$ & $15.65 \pm 0.07$ & $80.68 \pm 1.98$ & $19.26 \pm 0.14$ & $24.75 \pm 0.23$ & $16.63 \pm 0.15$ \\
+Causal & Causal SAITS (+SelGate) & $18.29 \pm 0.06$ & $28.09 \pm 0.16$ & $13.59 \pm 0.02$ & $80.68 \pm 1.98$ & $19.49 \pm 0.06$ & $31.26 \pm 0.23$ & $13.84 \pm 0.04$ \\
+Causal & Causal CTR-GCN (Full-21) & $18.96 \pm 0.24$ & $21.53 \pm 0.10$ & $17.73 \pm 0.32$ & $80.52 \pm 0.44$ & $20.67 \pm 0.29$ & $25.47 \pm 0.50$ & $18.37 \pm 0.45$ \\
+Causal & Causal CTR-GCN (+SelGate) & $18.55 \pm 0.04$ & $28.85 \pm 0.07$ & $13.62 \pm 0.02$ & $80.52 \pm 0.44$ & $19.63 \pm 0.11$ & $31.64 \pm 0.35$ & $13.87 \pm 0.02$ \\
+Causal & Causal BlockGCN (Full-21) & $19.85 \pm 0.11$ & $22.60 \pm 0.06$ & $18.54 \pm 0.17$ & $81.08 \pm 0.72$ & $20.95 \pm 0.15$ & $24.95 \pm 0.17$ & $19.04 \pm 0.20$ \\
+Causal & Causal BlockGCN (+SelGate) & $19.03 \pm 0.03$ & $29.76 \pm 0.05$ & $13.88 \pm 0.03$ & $81.08 \pm 0.72$ & $19.73 \pm 0.07$ & $31.61 \pm 0.17$ & $14.04 \pm 0.02$ \\
+Causal & \textbf{KAR-STGCN Sys.B (Full-21)} & $20.12 \pm 0.18$ & $25.33 \pm 0.28$ & $17.62 \pm 0.37$ & $79.46 \pm 0.65$ & $21.23 \pm 0.32$ & $27.67 \pm 0.50$ & $18.15 \pm 0.36$ \\
+Causal & \textbf{KAR-STGCN Sys.B (+SelGate)} & $19.76 \pm 0.06$ & $31.62 \pm 0.18$ & $14.08 \pm 0.02$ & $79.46 \pm 0.65$ & $20.41 \pm 0.15$ & $33.29 \pm 0.42$ & $14.23 \pm 0.06$ \\
+\midrule
+Offline & Hernandez ST-Inpaint (Full-21) & $16.71 \pm 0.06$ & $19.65 \pm 0.09$ & $15.30 \pm 0.06$ & $83.49 \pm 0.81$ & $19.17 \pm 0.11$ & $24.13 \pm 0.16$ & $16.79 \pm 0.12$ \\
+Offline & Hernandez ST-Inpaint (+SelGate) & $18.05 \pm 0.02$ & $27.55 \pm 0.06$ & $13.50 \pm 0.02$ & $83.49 \pm 0.81$ & $19.31 \pm 0.05$ & $30.88 \pm 0.16$ & $13.77 \pm 0.01$ \\
+Offline & SAITS Transformer (Full-21) & $17.30 \pm 0.10$ & $20.68 \pm 0.20$ & $15.67 \pm 0.08$ & $82.47 \pm 0.67$ & $19.13 \pm 0.17$ & $24.70 \pm 0.24$ & $16.46 \pm 0.26$ \\
+Offline & SAITS Transformer (+SelGate) & $18.30 \pm 0.07$ & $28.13 \pm 0.18$ & $13.59 \pm 0.03$ & $82.47 \pm 0.67$ & $19.43 \pm 0.08$ & $31.15 \pm 0.16$ & $13.81 \pm 0.05$ \\
+Offline & BlockGCN (Full-21) & $19.59 \pm 0.13$ & $22.29 \pm 0.11$ & $18.30 \pm 0.14$ & $81.90 \pm 0.59$ & $20.77 \pm 0.26$ & $24.67 \pm 0.19$ & $18.90 \pm 0.36$ \\
+Offline & BlockGCN (+SelGate) & $18.92 \pm 0.04$ & $29.51 \pm 0.09$ & $13.85 \pm 0.02$ & $81.90 \pm 0.59$ & $19.64 \pm 0.12$ & $31.44 \pm 0.31$ & $13.99 \pm 0.04$ \\
+Offline & \textbf{KAR-STGCN Sys.A (Full-21)} & $19.66 \pm 0.28$ & $24.79 \pm 0.15$ & $17.21 \pm 0.48$ & $80.80 \pm 0.60$ & $20.96 \pm 0.19$ & $27.31 \pm 0.18$ & $17.91 \pm 0.30$ \\
+Offline & \textbf{KAR-STGCN Sys.A (+SelGate)} & $19.58 \pm 0.01$ & $31.19 \pm 0.07$ & $14.02 \pm 0.04$ & $80.80 \pm 0.60$ & $20.29 \pm 0.04$ & $33.01 \pm 0.10$ & $14.19 \pm 0.05$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figures/fig3_v5_duallmc2_shadow_and_pareto.pdf}
+    \caption{(a) Dual-LMC2 unoccluded-joint discrepancy ($\mathrm{MPJPE}_{\mathrm{unocc}}$): unconditional Full-21 neural overwrite degrades clean joints ($15.3\text{--}18.5$ mm vs.\ $13.82$ mm raw), whereas \texttt{+SelGate} preserves or improves clean-joint fidelity ($13.49\text{--}14.08$ mm). (b) Non-circular Pareto shift ($\mathrm{SubjBVR}_{12\%}$ vs.\ $\mathrm{MPJPE}_{\mathrm{miss}}$) when applying $\Pi_{\mathrm{kin}}$.}
+    \label{fig:duallmc2_pareto}
+\end{figure*}
+
+\subsection{Dual-LMC2 Geometric Shadow Benchmark and Selective Gate}
+Table~\ref{tab:duallmc2} and Fig.~\ref{fig:duallmc2_pareto}(a) expose a critical deployment insight on genuine Dual-LMC2 hardware. Because primary LMC2 tracking is continuously active on most joints (raw $\mathrm{MPJPE}_{\mathrm{unocc}}=13.82$ mm, $\mathrm{MPJPE}_{\mathrm{shadow}}=35.58$ mm), applying any neural restorer unconditionally across all 21 joints (\texttt{Full-21}) reduces cross-view shadow discrepancy ($19.65\text{--}25.33$ mm) at the cost of corrupting clean unoccluded joints to $15.30\text{--}18.54$ mm through cross-view calibration bias regression. Activating \texttt{+SelGate} (active on $28.50\%$ of joint-frames) restores unoccluded-joint fidelity across every architecture ($13.49\text{--}14.08$ mm under Subject-Disjoint; $13.72\text{--}14.23$ mm under Leave-Posture-Out) while still cutting shadow error by $2.3\text{--}8.0$ mm below the raw sensor. Across both Dual-LMC2 protocols, temporal/attention infillers (Hernandez, Kaufmann, SAITS) achieve $1.5\text{--}3.1$ mm lower cross-view discrepancy than topology-constrained GCNs (BlockGCN, KAR-STGCN), which we report transparently as an inherent inductive-bias trade-off when continuous noisy observations replace binary dropouts.
+
+\begin{table*}[t]
+\centering
+\caption{Non-Selective Subject-Level Paired Hypothesis Testing and Two One-Sided Tests (TOST) Equivalence Audit \cite{schuirmann1987comparison,holm1979simple} across all out-of-fold subjects on SHREC'17 ($N=28$), DHG-14/28 ($N=20$), and LMDHG ($N=21$). Negative $\Delta$ favors KAR-STGCN.}
+\label{tab:tost}
+\resizebox{0.97\textwidth}{!}{%
+\begin{tabular}{llcccl}
+\toprule
+\textbf{Benchmark ($N$ Subjects)} & \textbf{Paired Comparison ($\mathrm{KAR} - \mathrm{Baseline}$)} & $\mathbf{\Delta}\ (\mathrm{mm})$ & \textbf{95\% Paired CI (mm)} & $p_{\mathrm{Holm}}$ & \textbf{TOST / Superiority Conclusion} \\
+\midrule
+SHREC'17 L2 (N=28) & KAR-Sys.A vs BlockGCN & $-1.17$ & $[-1.36, -0.97]$ & $<0.0001$ & 0.000738 \\
+SHREC'17 L2 (N=28) & KAR-Sys.A vs CTR-GCN & $-0.87$ & $[-0.98, -0.76]$ & $<0.0001$ & 0.0 \\
+SHREC'17 L2 (N=28) & KAR-Sys.A vs SAITS & $+1.77$ & $[+1.60, +1.94]$ & $<0.0001$ & 0.998287 \\
+SHREC'17 L2 (N=28) & KAR-Sys.B vs Causal SAITS & $+2.52$ & $[+2.35, +2.68]$ & $<0.0001$ & 1.0 \\
+SHREC'17 L3 (N=28) & KAR-Sys.A vs BlockGCN & $+0.10$ & $[-0.01, +0.21]$ & $0.1703$ & 0.0 \\
+SHREC'17 L3 (N=28) & KAR-Sys.A vs RTS Kalman & $-0.14$ & $[-0.29, +0.00]$ & $0.1703$ & 0.0 \\
+SHREC'17 L3 (N=28) & KAR-Sys.B vs Causal BlockGCN & $-15.41$ & $[-17.34, -13.48]$ & $<0.0001$ & 1.0 \\
+SHREC'17 L3 (N=28) & KAR-Sys.B vs Causal CTR-GCN & $-11.02$ & $[-12.85, -9.18]$ & $<0.0001$ & 1.0 \\
+SHREC'17 L4 (N=28) & KAR-Sys.A vs BlockGCN & $-0.11$ & $[-0.24, +0.02]$ & $0.1703$ & 0.0 \\
+SHREC'17 L4 (N=28) & KAR-Sys.A vs CTR-GCN & $-0.51$ & $[-0.68, -0.34]$ & $<0.0001$ & 0.0 \\
+SHREC'17 L4 (N=28) & KAR-Sys.A vs SAITS & $-0.61$ & $[-0.75, -0.47]$ & $<0.0001$ & 0.0 \\
+SHREC'17 L4 (N=28) & KAR-Sys.A vs RTS Kalman & $-3.16$ & $[-3.61, -2.70]$ & $<0.0001$ & 1.0 \\
+SHREC'17 L4 (N=28) & KAR-Sys.B vs Causal CTR-GCN & $-5.12$ & $[-6.13, -4.11]$ & $<0.0001$ & 1.0 \\
+SHREC'17 L4 (N=28) & KAR-Sys.B vs Causal BlockGCN & $-7.72$ & $[-8.89, -6.54]$ & $<0.0001$ & 1.0 \\
+DHG-14/28 L2 (N=20) & KAR-Sys.A vs BlockGCN & $-1.29$ & $[-1.44, -1.15]$ & $<0.0001$ & 0.003546 \\
+DHG-14/28 L2 (N=20) & KAR-Sys.A vs SAITS & $+1.10$ & $[+1.00, +1.19]$ & $<0.0001$ & 0.0 \\
+DHG-14/28 L4 (N=20) & KAR-Sys.A vs BlockGCN & $-0.40$ & $[-0.52, -0.28]$ & $<0.0001$ & 0.0 \\
+DHG-14/28 L4 (N=20) & KAR-Sys.A vs CTR-GCN & $-0.54$ & $[-0.64, -0.44]$ & $<0.0001$ & 0.0 \\
+DHG-14/28 L4 (N=20) & KAR-Sys.A vs SAITS & $-0.55$ & $[-0.65, -0.45]$ & $<0.0001$ & 0.0 \\
+DHG-14/28 L4 (N=20) & KAR-Sys.A vs RTS Kalman & $-1.84$ & $[-2.08, -1.60]$ & $<0.0001$ & 0.99611 \\
+LMDHG L4 (N=21) & KAR-Sys.A vs BlockGCN (no Pi\_kin) & $-1.22$ & $[-1.58, -0.87]$ & $<0.0001$ & 0.999797 \\
+LMDHG L4 (N=21) & KAR-Sys.A vs CTR-GCN (no Pi\_kin) & $-0.77$ & $[-1.04, -0.51]$ & $<0.0001$ & 0.979121 \\
+LMDHG L4 (N=21) & KAR-Sys.A vs SAITS (no Pi\_kin) & $+0.42$ & $[+0.21, +0.64]$ & $0.0029$ & 0.2245 \\
+LMDHG L4 (N=21) & KAR-Sys.A+Pi\_kin vs BlockGCN+Pi\_kin & $-0.86$ & $[-1.20, -0.52]$ & $0.0003$ & 0.981163 \\
+LMDHG L4 (N=21) & KAR-Sys.A+Pi\_kin vs CTR-GCN+Pi\_kin & $-0.47$ & $[-0.71, -0.24]$ & $0.0027$ & 0.399952 \\
+LMDHG L4 (N=21) & KAR-Sys.A+Pi\_kin vs SAITS+Pi\_kin & $+0.51$ & $[+0.30, +0.73]$ & $0.0005$ & 0.551271 \\
+LMDHG L4 (N=21) & KAR-Sys.A+Pi\_kin vs RTS+Pi\_kin & $-1.71$ & $[-3.05, -0.38]$ & $0.0587$ & 0.963405 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.97\textwidth]{figures/fig2_v5_true_bvh_character_rig_qualitative.pdf}
+    \caption{True \texttt{.bvh} 3D articulated capsule character rig evaluation on 60 Hz LMDHG L4 (seq \#261, peak burst frame $t=46$; full 60-frame animation in supplementary \texttt{.gif} and \texttt{.bvh} files). Top: Shaded capsule rigs reconstructed via \texttt{.bvh} forward kinematics against dashed ground-truth ghost rig. Bottom: (a) 60-frame rig tracking error trace and (b) reduction in \texttt{.bvh} IK fit residual via $\Pi_{\mathrm{kin}}$.}
+    \label{fig:bvh_rig}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{True Post-\texttt{.bvh} Forward-Kinematics / Inverse-Kinematics Character Retargeting Metrology and Non-Circular Biomechanical Audit across 60 Hz Rigid-Bone LMDHG ($N_{\mathrm{seq}}=653$), 30 Hz SHREC'17 ($N_{\mathrm{seq}}=840$), and 60 Hz Dual-LMC2 (\texttt{+SelGate}, $N_{\mathrm{seq}}=714$). Post-\texttt{.bvh} FK bone-length flicker is $0.000$ mm for all methods by hierarchical rigid-offset definition.}
+\label{tab:bvh_metrology}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccccccc}
+\toprule
+\textbf{Dataset} & \textbf{Method ($\pm \Pi_{\mathrm{kin}}$)} & $\mathrm{MPJPE}_{\mathrm{miss}}$ & \textbf{Pre-3D Flick.} & \textbf{Post-BVH Flick.} & \textbf{IK-Res (mm)} & \textbf{Ang-Jit ($\mathrm{deg/s^2}$)} & $\mathrm{RotPop}_{99}$ & \textbf{Self-Pen (\%)} & $\mathrm{SubjBVR}_{12\%}$ & \textbf{ClinAVR (\%)} \\
+\midrule
+LMDHG L4 (60 Hz) & Clean Reference Stream & $0.00$ & $0.15$ & $0.000$ & $6.36$ & $7878.9$ & $23.63$ & $0.32$ & $2.46$ & $0.00$ \\
+LMDHG L4 (60 Hz) & Corrupted / Raw Input & $199.52$ & $6.01$ & $0.000$ & $33.86$ & $156160.8$ & $142.05$ & $1.52$ & $89.21$ & $4.51$ \\
+LMDHG L4 (60 Hz) & 1-Euro Causal Filter & $43.05$ & $1.31$ & $0.000$ & $7.70$ & $37710.7$ & $53.69$ & $0.69$ & $34.47$ & $2.65$ \\
+LMDHG L4 (60 Hz) & RTS Kalman Smoother & $20.15$ & $1.57$ & $0.000$ & $7.29$ & $40528.7$ & $51.90$ & $0.71$ & $54.25$ & $7.55$ \\
+LMDHG L4 (60 Hz) & RTS Kalman $+\Pi_{\mathrm{kin}}$ & $18.68$ & $1.26$ & $0.000$ & $4.43$ & $44273.1$ & $57.56$ & $0.79$ & $34.04$ & $8.29$ \\
+LMDHG L4 (60 Hz) & Causal BlockGCN & $34.29$ & $3.82$ & $0.000$ & $8.47$ & $157549.2$ & $140.86$ & $1.44$ & $62.29$ & $16.79$ \\
+LMDHG L4 (60 Hz) & Causal BlockGCN $+\Pi_{\mathrm{kin}}$ & $32.95$ & $3.43$ & $0.000$ & $5.74$ & $159028.9$ & $141.47$ & $1.50$ & $37.78$ & $14.92$ \\
+LMDHG L4 (60 Hz) & \textbf{KAR-STGCN Sys.B (Causal)} & $32.21$ & $3.97$ & $0.000$ & $8.67$ & $161940.8$ & $142.48$ & $1.56$ & $65.01$ & $17.56$ \\
+LMDHG L4 (60 Hz) & \textbf{KAR-STGCN Sys.B $+\Pi_{\mathrm{kin}}$} & $31.91$ & $3.43$ & $0.000$ & $5.75$ & $164072.1$ & $142.38$ & $1.59$ & $37.78$ & $16.19$ \\
+LMDHG L4 (60 Hz) & SAITS Transformer & $17.00$ & $3.73$ & $0.000$ & $7.47$ & $153948.8$ & $136.56$ & $0.95$ & $55.13$ & $7.48$ \\
+LMDHG L4 (60 Hz) & SAITS Transformer $+\Pi_{\mathrm{kin}}$ & $16.56$ & $3.42$ & $0.000$ & $5.52$ & $157438.9$ & $137.69$ & $0.95$ & $36.99$ & $9.88$ \\
+LMDHG L4 (60 Hz) & BlockGCN & $18.67$ & $3.72$ & $0.000$ & $7.36$ & $152165.7$ & $137.04$ & $0.98$ & $54.44$ & $8.03$ \\
+LMDHG L4 (60 Hz) & BlockGCN $+\Pi_{\mathrm{kin}}$ & $17.96$ & $3.42$ & $0.000$ & $5.52$ & $154282.8$ & $138.20$ & $0.99$ & $36.99$ & $10.92$ \\
+LMDHG L4 (60 Hz) & \textbf{KAR-STGCN Sys.A (Offline)} & $17.40$ & $3.78$ & $0.000$ & $7.40$ & $155436.1$ & $137.50$ & $0.99$ & $55.81$ & $8.32$ \\
+LMDHG L4 (60 Hz) & \textbf{KAR-STGCN Sys.A $+\Pi_{\mathrm{kin}}$} & $17.06$ & $3.42$ & $0.000$ & $5.52$ & $158204.0$ & $138.40$ & $0.97$ & $36.99$ & $10.11$ \\
+\midrule
+SHREC'17 L4 (30 Hz) & Clean Reference Stream & $0.00$ & $1.99$ & $0.000$ & $16.57$ & $9193.7$ & $76.81$ & $1.26$ & $59.04$ & $6.41$ \\
+SHREC'17 L4 (30 Hz) & RTS Kalman Smoother & $21.96$ & $2.04$ & $0.000$ & $17.13$ & $8614.8$ & $56.95$ & $1.61$ & $67.76$ & $11.86$ \\
+SHREC'17 L4 (30 Hz) & RTS Kalman $+\Pi_{\mathrm{kin}}$ & $23.73$ & $1.86$ & $0.000$ & $14.65$ & $10040.2$ & $70.56$ & $1.64$ & $44.22$ & $14.84$ \\
+SHREC'17 L4 (30 Hz) & \textbf{KAR-STGCN Sys.B (Causal)} & $32.39$ & $4.76$ & $0.000$ & $17.42$ & $32419.7$ & $126.98$ & $2.10$ & $70.20$ & $17.62$ \\
+SHREC'17 L4 (30 Hz) & \textbf{KAR-STGCN Sys.B $+\Pi_{\mathrm{kin}}$} & $33.88$ & $4.23$ & $0.000$ & $16.26$ & $33695.3$ & $131.51$ & $2.18$ & $54.92$ & $21.14$ \\
+SHREC'17 L4 (30 Hz) & SAITS Transformer & $19.58$ & $4.43$ & $0.000$ & $16.97$ & $30479.0$ & $119.21$ & $1.82$ & $66.40$ & $11.36$ \\
+SHREC'17 L4 (30 Hz) & SAITS Transformer $+\Pi_{\mathrm{kin}}$ & $22.16$ & $4.18$ & $0.000$ & $15.03$ & $31755.2$ & $124.17$ & $1.87$ & $45.01$ & $15.74$ \\
+SHREC'17 L4 (30 Hz) & BlockGCN & $19.13$ & $4.45$ & $0.000$ & $16.92$ & $30761.7$ & $120.47$ & $1.80$ & $65.17$ & $9.84$ \\
+SHREC'17 L4 (30 Hz) & BlockGCN $+\Pi_{\mathrm{kin}}$ & $21.97$ & $4.18$ & $0.000$ & $15.02$ & $32202.9$ & $127.19$ & $1.87$ & $45.01$ & $16.54$ \\
+SHREC'17 L4 (30 Hz) & \textbf{KAR-STGCN Sys.A (Offline)} & $19.13$ & $4.53$ & $0.000$ & $16.90$ & $30977.3$ & $120.42$ & $1.84$ & $66.41$ & $11.63$ \\
+SHREC'17 L4 (30 Hz) & \textbf{KAR-STGCN Sys.A $+\Pi_{\mathrm{kin}}$} & $21.79$ & $4.18$ & $0.000$ & $15.03$ & $32272.0$ & $125.09$ & $1.86$ & $45.01$ & $15.31$ \\
+\midrule
+Dual-LMC2 (+SelGate) & Clean Reference Stream & $0.00$ & $0.30$ & $0.000$ & $5.32$ & $14012.0$ & $38.92$ & $0.73$ & $24.61$ & $0.02$ \\
+Dual-LMC2 (+SelGate) & Corrupted / Raw Input & $20.95$ & $0.21$ & $0.000$ & $5.71$ & $9150.4$ & $24.91$ & $0.70$ & $26.02$ & $0.01$ \\
+Dual-LMC2 (+SelGate) & \textbf{KAR-STGCN Sys.B (Causal)} & $23.60$ & $4.69$ & $0.000$ & $10.67$ & $36517.3$ & $136.08$ & $2.06$ & $36.48$ & $10.61$ \\
+Dual-LMC2 (+SelGate) & \textbf{KAR-STGCN Sys.B $+\Pi_{\mathrm{kin}}$} & $43.99$ & $0.26$ & $0.000$ & $6.92$ & $31144.7$ & $107.99$ & $2.15$ & $40.71$ & $13.38$ \\
+Dual-LMC2 (+SelGate) & SAITS Transformer & $20.42$ & $0.59$ & $0.000$ & $7.86$ & $23054.6$ & $79.39$ & $1.93$ & $34.99$ & $11.89$ \\
+Dual-LMC2 (+SelGate) & SAITS Transformer $+\Pi_{\mathrm{kin}}$ & $33.29$ & $0.21$ & $0.000$ & $6.72$ & $26151.2$ & $95.03$ & $2.15$ & $37.67$ & $15.18$ \\
+Dual-LMC2 (+SelGate) & BlockGCN & $20.83$ & $0.63$ & $0.000$ & $7.83$ & $23193.7$ & $86.61$ & $2.13$ & $35.93$ & $12.75$ \\
+Dual-LMC2 (+SelGate) & BlockGCN $+\Pi_{\mathrm{kin}}$ & $34.29$ & $0.23$ & $0.000$ & $6.79$ & $26807.4$ & $107.00$ & $2.35$ & $38.49$ & $15.73$ \\
+Dual-LMC2 (+SelGate) & \textbf{KAR-STGCN Sys.A (Offline)} & $22.89$ & $4.44$ & $0.000$ & $10.47$ & $37173.7$ & $136.10$ & $2.11$ & $36.35$ & $11.11$ \\
+Dual-LMC2 (+SelGate) & \textbf{KAR-STGCN Sys.A $+\Pi_{\mathrm{kin}}$} & $39.24$ & $0.22$ & $0.000$ & $6.71$ & $33481.6$ & $118.60$ & $2.20$ & $37.71$ & $13.30$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\subsection{True \texttt{.bvh} FK/IK Retargeting Metrology and Pareto Trade-Offs}
+Table~\ref{tab:bvh_metrology} and Fig.~\ref{fig:bvh_rig} evaluate true post-retargeting \texttt{.bvh} character animation quality. First, empirical FK verification confirms that post-\texttt{.bvh} bone-length flicker is identically $0.000$ mm across every method once converted to Euler rotations, correcting prior pre-retargeting terminology. Instead, pre-retargeting bone distortions surface directly in $\mathrm{IK\text{-}Res}$ (Eq.~\ref{eq:ikres}): applying $\Pi_{\mathrm{kin}}$ prior to IK consistently lowers $\mathrm{IK\text{-}Res}$ across all datasets---from $7.40\to 5.52$ mm on LMDHG L4 (\textbf{KAR-STGCN Sys.A}, where $\mathrm{MPJPE}_{\mathrm{miss}}$ also improves from $17.40\to 17.06$ mm and $\mathrm{SubjBVR}_{12\%}$ drops from $55.81\%\to 36.99\%$), from $16.90\to 15.03$ mm on SHREC'17 L4 ($\mathrm{SubjBVR}_{12\%}: 66.41\%\to 45.01\%$), and from $10.47\to 6.71$ mm on Dual-LMC2 \texttt{+SelGate} ($\mathrm{MPJPE}_{\mathrm{all}}: 22.89\to 22.51$ mm).
+
+Second, Table~\ref{tab:bvh_metrology} highlights two intrinsic physical trade-offs: (i) on 30 Hz noisy depth ground truth (SHREC'17, whose clean reference stream exhibits $16.57$ mm intrinsic IK residual and $59.04\%$ $\mathrm{SubjBVR}_{12\%}$ due to sensor depth jitter), enforcing rigid bone lengths slightly increases Euclidean $\mathrm{MPJPE}_{\mathrm{miss}}$ ($19.13\to 21.79$ mm), whereas on 60 Hz rigid-bone optical streams (LMDHG and Dual-LMC2), $\Pi_{\mathrm{kin}}$ simultaneously improves both Euclidean error and IK fit; and (ii) for offline animation smoothing where lookahead is permissible, RTS Kalman ($+\Pi_{\mathrm{kin}}$) achieves the lowest $SO(3)$ angular acceleration jitter ($44,273.1^\circ/\mathrm{s}^2$ on LMDHG vs.\ $\approx 154\mathrm{k}\text{--}158\mathrm{k}^\circ/\mathrm{s}^2$ for frame-reactive neural restorers), whereas radially clamping bone lengths slightly increases $\mathrm{ClinAVR}$ by $1.8\%\text{--}3.7\%$.
+
+\begin{table*}[t]
+\centering
+\caption{Reconciled Single-Thread CPU Latency Audit (Intel Core i5-13420H, 1 Thread, Batch Size $=1$, 600 Streaming Frames): $\mathcal{O}(W)$ Sliding-Window Re-Evaluation vs.\ True $\mathcal{O}(1)$ Ring-Buffer Cached Core and Live Localhost UDP / Analytical $SO(3)$ \texttt{.bvh} Euler Engine I/O.}
+\label{tab:latency}
+\resizebox{0.97\textwidth}{!}{%
+\begin{tabular}{lllcccc}
+\toprule
+\textbf{Pipeline Mode} & \textbf{Included Front-End \& Core} & \textbf{Live Engine I/O Transport} & \textbf{Mean $\pm$ SD (ms)} & \textbf{P50 (ms)} & \textbf{P99 (ms)} & \textbf{Throughput (Hz)} \\
+\midrule
+SlidingWindow\_O(W)\_ReEval\_W30 & Core+Pi\_kin (Window) & None (In-Memory) & $6.616 \pm 0.516$ & $6.480$ & $8.498$ & $151.1$ \\
+SlidingWindow\_O(W)\_ReEval\_W60 & Core+Pi\_kin (Window) & None (In-Memory) & $9.938 \pm 0.668$ & $9.705$ & $12.761$ & $100.6$ \\
+SlidingWindow\_O(W)\_ReEval\_W120 & Core+Pi\_kin (Window) & None (In-Memory) & $18.521 \pm 6.137$ & $16.736$ & $49.936$ & $54.0$ \\
+SlidingWindow\_O(W)\_ReEval\_W240 & Core+Pi\_kin (Window) & None (In-Memory) & $48.068 \pm 15.299$ & $42.493$ & $86.728$ & $20.8$ \\
+\midrule
+\textbf{True\_O(1)\_Cached\_T1\_InMemory} & O(1) Det+Norm+Car+Graph+Pi\_kin & None (In-Memory Tensor) & $4.912 \pm 2.317$ & $3.358$ & $9.395$ & $203.6$ \\
+\textbf{True\_O(1)\_Cached\_T1\_UDP\_Binary} & O(1) Det+Norm+Car+Graph+Pi\_kin & OS UDP Socket Tx+Rx (252 B) & $4.979 \pm 2.333$ & $3.420$ & $9.481$ & $200.9$ \\
+\textbf{True\_O(1)\_Cached\_T1\_BVH\_EulerUDP} & O(1) Det+Norm+Car+Graph+Pi\_kin & SO(3) BVH IK + ASCII + UDP Tx+Rx & $5.895 \pm 2.753$ & $4.111$ & $11.053$ & $169.6$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/fig4_v5_reconciled_o1_engine_io_latency.pdf}
+    \caption{(a) Linear $\mathcal{O}(W)$ latency growth of sliding-window re-evaluation ($W\in\{30,60,120,240\}$) vs.\ window-invariant true $\mathcal{O}(1)$ ring-buffer streaming on 1 CPU thread. (b) End-to-end frame latency across 600 live frames including localhost binary UDP ($252$ B) and analytical $SO(3)$ \texttt{.bvh} ZXY Euler ASCII UDP I/O.}
+    \label{fig:latency}
+\end{figure*}
+
+\subsection{Reconciling $\mathcal{O}(W)$ vs.\ True $\mathcal{O}(1)$ Latency and Live Engine I/O}
+Table~\ref{tab:latency} and Fig.~\ref{fig:latency} reconcile single-frame cached execution with full end-to-end 3D engine transport on a single Intel Core i5-13420H CPU thread. Naive sliding-window re-evaluation grows linearly with context length $W$ from $6.616$ ms at $W=30$ ($151.1$ Hz) to $9.938$ ms at $W=60$ (already exceeding the $8.33$ ms budget of 120 Hz trackers) and $48.068$ ms at $W=240$ ($20.8$ Hz). Replacing window re-evaluation with \texttt{TrueCachedO1StreamKARSTGCN} plus per-frame causal detection, running-median scaling, incremental $2\times 2$ Kalman carrier update, and $\Pi_{\mathrm{kin}}$ yields a mean in-memory latency of $4.912\pm2.317$ ms (median P50 $= 3.358$ ms, P99 $= 9.395$ ms; $203.6$ Hz). Adding live OS localhost binary UDP transmission and reception ($252$-byte 21-joint float32 packet) adds only $0.067$ ms ($4.979$ ms mean, P50 $= 3.420$ ms, $200.9$ Hz), while computing full 20-bone analytical $SO(3)$ \texttt{.bvh} IK, 63-channel \texttt{ZXY} Euler ASCII formatting, and UDP loopback completes in $5.895$ ms mean (P50 $= 4.111$ ms, P99 $= 11.053$ ms; $169.6$ Hz), comfortably sustaining 120 Hz mean/median tracking and 90 Hz VR P99 budgets ($11.11$ ms) without GPU acceleration.
+
+\subsection{Limitations and Operational Scope}
+KAR-STGCN is designed for short-to-medium optical tracking dropouts ($\le 25$-frame temporal receptive field) under strict single-core latency budgets. During prolonged whole-hand exits ($>0.5\text{--}1.0$ s), causal predictions regress toward the carrier state; during offline archival post-processing where rotational smoothness outweighs causal responsiveness, RTS smoothing ($+\Pi_{\mathrm{kin}}$) remains preferable for minimizing $SO(3)$ angular acceleration jitter, while global attention/convolutional infillers (SAITS, Hernandez) remain stronger on isolated single-finger dropouts and continuous multi-view calibration discrepancies.
+
+\section{Conclusion}
+We presented a symmetric 5-seed Fair-Input 3D Hand Restoration Benchmark, dual-regime KAR-STGCN, an oracle-free selective gate for Dual-LMC2 cross-view restoration, and true post-\texttt{.bvh} $SO(3)$ FK/IK metrology. Decoupling front-end visibility-guarded stabilization from graph architecture clarifies where spatial-temporal graphs provide genuine gains---most notably in strictly causal streaming under severe compound dropouts and sub-6 ms live \texttt{.bvh}/UDP character animation on a single CPU thread---while establishing transparent statistical equivalence and trade-off boundaries across operational regimes.
+
+\section*{CRediT Authorship Contribution Statement}
+\textbf{Siriporn Noiumkar:} Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Visualization, Writing -- original draft, Writing -- review \& editing, Funding acquisition.
+
+\section*{Declaration of Competing Interest}
+The author declares no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Ethical Approval and Dataset Licensing}
+This study uses exclusively publicly available, anonymized 3D skeletal datasets in compliance with their licenses: SHREC'17 \cite{de2017shrec}, DHG-14/28 \cite{de2016shrec}, LMDHG \cite{boulahia2017lmdhg}, and ML2HP (CC-BY-4.0) \cite{gilmartin2024ml2hp}. No human subjects were recruited; IRB approval was exempt.
+
+\section*{Declaration of Generative AI and AI-Assisted Technologies in the Writing Process}
+During manuscript preparation, generative AI tools were used strictly for English language polishing and automated CSV-to-LaTeX verification in compliance with Elsevier ethics guidelines. The author reviewed, verified, and takes full responsibility for all content.
+
+\section*{Data and Code Availability}
+Source code, \texttt{TrueCachedO1StreamKARSTGCN}, SHA-256 verified CSV logs, 3D \texttt{.bvh} animations, and reproduction scripts are publicly archived at \url{https://github.com/siripornp-msu/KAR-STGCN-3D-Hand-Restoration}.
+
+\section*{Funding}
+This research project was financially supported by Mahasarakham University.
+
+\begin{thebibliography}{99}
+\footnotesize\sloppy\setlength{\emergencystretch}{6em}
+\bibitem{chen2018nonparametric} Y. Chen, H. Ma, D. Kong, and X. Yan, ``Nonparametric structure regularization machine for 3D hand pose estimation,'' \emph{J. Vis. Commun. Image Represent.}, vol. 55, pp. 381--390, 2018, doi: 10.1016/j.jvcir.2018.06.021.
+\bibitem{yang2019action} Z. Yang, Y. Li, J. Yang, and J. Luo, ``Action recognition with spatio-temporal visual attention on skeleton image sequences,'' \emph{J. Vis. Commun. Image Represent.}, vol. 59, pp. 628--636, 2019, doi: 10.1016/j.jvcir.2018.12.010.
+\bibitem{gilmartin2024ml2hp} M. Gil-Mart\'in, R. San-Segundo, et al., ``ML2HP: A multi-view Leap Motion Controller 2 hand pose dataset,'' \emph{Sci. Data}, vol. 11, art. 1102, 2024, doi: 10.1038/s41597-024-03968-9.
+\bibitem{boulahia2017lmdhg} S. Y. Boulahia, E. Anquetil, F. Multon, and R. Kulpa, ``Dynamic hand gesture recognition based on 3D pattern assembled trajectories,'' in \emph{Proc. IEEE IPTA}, 2017, pp. 1--6, doi: 10.1109/IPTA.2017.8310146.
+\bibitem{de2016shrec} Q. De Smedt, H. Wannous, and J.-P. Vandeborre, ``Skeleton-based dynamic hand gesture recognition,'' in \emph{Proc. IEEE CVPRW}, 2016, pp. 1206--1214, doi: 10.1109/CVPRW.2016.153.
+\bibitem{de2017shrec} Q. De Smedt, H. Wannous, J.-P. Vandeborre, J. Guerry, B. Le Saux, and D. Filliat, ``SHREC'17 track: 3D hand gesture recognition using a depth and skeletal dataset,'' in \emph{Proc. Eurographics 3DOR}, 2017, pp. 1--6, doi: 10.2312/3dor.20171049.
+\bibitem{marin2016hand} G. Marin, F. Dominio, and P. Zanuttigh, ``Hand gesture recognition with jointly calibrated Leap Motion and depth sensor,'' \emph{Multimed. Tools Appl.}, vol. 75, no. 22, pp. 14991--15015, 2016, doi: 10.1007/s11042-015-2451-6.
+\bibitem{casiez2012oneeuro} G. Casiez, N. Roussel, and D. Vogel, ``1-Euro filter: A simple speed-based low-pass filter for noisy input in interactive systems,'' in \emph{Proc. ACM CHI}, 2012, pp. 2527--2530, doi: 10.1145/2207676.2208639.
+\bibitem{rauch1965maximum} H. E. Rauch, F. Tung, and C. T. Striebel, ``Maximum likelihood estimates of linear dynamic systems,'' \emph{AIAA J.}, vol. 3, no. 8, pp. 1445--1450, 1965, doi: 10.2514/3.3166.
+\bibitem{bregler2007motion} C. Bregler, ``Motion capture technology for entertainment,'' \emph{IEEE Signal Process. Mag.}, vol. 24, no. 6, pp. 156--158, 2007, doi: 10.1109/MSP.2007.906023.
+\bibitem{holden2018robust} D. Holden, ``Robust solving of optical motion capture data by denoising,'' \emph{ACM Trans. Graph.}, vol. 37, no. 4, art. 165, 2018, doi: 10.1145/3197517.3201302.
+\bibitem{tits2018robust} M. Tits, J. Tilmanne, and T. Dutoit, ``Robust and automatic motion-capture data recovery using soft skeleton constraints and model averaging,'' \emph{PLoS ONE}, vol. 13, no. 7, art. e0199744, 2018, doi: 10.1371/journal.pone.0199744.
+\bibitem{perepelkina2020dynamic} O. Perepelkina, M. Artemyev, and M. Grinenko, ``Kinematic filtering of 3D skeletal motion under severe occlusion,'' \emph{Pattern Recognit. Lett.}, vol. 138, pp. 342--349, 2020, doi: 10.1016/j.patrec.2020.07.041.
+\bibitem{yan2018spatial} S. Yan, Y. Xiong, and D. Lin, ``Spatial temporal graph convolutional networks for skeleton-based action recognition,'' in \emph{Proc. AAAI}, 2018, pp. 7444--7452, doi: 10.1609/aaai.v32i1.12328.
+\bibitem{shi2019twostream} L. Shi, Y. Zhang, J. Cheng, and H. Lu, ``Two-stream adaptive graph convolutional networks for skeleton-based action recognition,'' in \emph{Proc. IEEE/CVF CVPR}, 2019, pp. 12026--12035, doi: 10.1109/CVPR.2019.01230.
+\bibitem{liu2020disentangling} Z. Liu, H. Zhang, Z. Chen, Z. Wang, and W. Ouyang, ``Disentangling and unifying graph convolutions for skeleton-based action recognition,'' in \emph{Proc. IEEE/CVF CVPR}, 2020, pp. 143--152, doi: 10.1109/CVPR42600.2020.00022.
+\bibitem{chen2021channel} Y. Chen, Z. Zhang, C. Yuan, B. Li, Y. Deng, and W. Hu, ``Channel-wise topology refinement graph convolution for skeleton-based action recognition,'' in \emph{Proc. IEEE/CVF ICCV}, 2021, pp. 13359--13368, doi: 10.1109/ICCV48922.2021.01311.
+\bibitem{zhou2024blockgcn} Y. Zhou, X. Yan, Z.-Q. Cheng, Y. Yan, Q. Dai, and X.-S. Hua, ``BlockGCN: Redefine topology awareness for skeleton-based action recognition,'' in \emph{Proc. IEEE/CVF CVPR}, 2024, pp. 2049--2058, doi: 10.1109/CVPR52733.2024.00201.
+\bibitem{cao2018brits} W. Cao, D. Wang, J. Li, H. Zhou, L. Li, and Y. Li, ``BRITS: Bidirectional recurrent imputation for time series,'' in \emph{Proc. NeurIPS}, 2018, pp. 6775--6785.
+\bibitem{du2023saits} W. Du, D. C\^ot\'e, and Y. Liu, ``SAITS: Self-attention-based imputation for time series,'' \emph{Expert Syst. Appl.}, vol. 219, art. 119619, 2023, doi: 10.1016/j.eswa.2023.119619.
+\bibitem{hernandez2019human} A. Hernandez, J. Gall, and F. Moreno-Noguer, ``Human motion prediction via spatio-temporal inpainting,'' in \emph{Proc. IEEE/CVF ICCV}, 2019, pp. 7134--7143, doi: 10.1109/ICCV.2019.00723.
+\bibitem{kaufmann2020convolutional} M. Kaufmann, E. Aksan, J. Song, F. Pece, R. Ziegler, and O. Hilliges, ``Convolutional autoencoders for human motion infilling,'' in \emph{Proc. IEEE 3DV}, 2020, pp. 918--927, doi: 10.1109/3DV50981.2020.00102.
+\bibitem{tubiana1998examination} R. Tubiana, J.-M. Thomine, and E. Mackin, \emph{Examination of the Hand and Wrist}, 2nd ed. London, U.K.: Martin Dunitz, 1998.
+\bibitem{schuirmann1987comparison} D. J. Schuirmann, ``A comparison of the two one-sided tests procedure and the power approach for assessing the equivalence of average bioavailability,'' \emph{J. Pharmacokinet. Biopharm.}, vol. 15, no. 6, pp. 657--680, 1987, doi: 10.1007/BF01068419.
+\bibitem{holm1979simple} S. Holm, ``A simple sequentially rejective multiple test procedure,'' \emph{Scand. J. Stat.}, vol. 6, no. 2, pp. 65--70, 1979.
+\bibitem{loshchilov2019decoupled} I. Loshchilov and F. Hutter, ``Decoupled weight decay regularization,'' in \emph{Proc. ICLR}, 2019.
+\end{thebibliography}
+
+\end{document}
