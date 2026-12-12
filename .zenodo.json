@@ -1,5 +1,5 @@
 {
-  "title": "KAR-STGCN & KAR-Bench Studio v2.1.0: 3D Hand Skeletal Restoration and Gesture Recognition under Optical Tracking Dropouts",
+  "title": "KAR-STGCN: 3D Hand Skeletal Restoration, Causal O(1) Streaming, and Regime-Matched SO(3) Retargeting (JVCIR v7 Submission Artifacts)",
   "upload_type": "software",
   "version": "6.0.0",
   "creators": [
