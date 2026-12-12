@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-12T16:40:41.636056+00:00",
+  "generated_at_utc": "2026-12-12T16:44:04.854002+00:00",
   "principle": "Zero Estimation / 100% Real Execution",
   "file_count": 36,
   "files": [
@@ -20,8 +20,8 @@
     },
     {
       "file": "JVCIR_Submission_Package_Final\\01_Cover_Letter_JVCIR.tex",
-      "size_bytes": 2673,
-      "sha256": "41047adaca3491eba4fe0a11e9a5907fa35334e2b8ed98a56e0ebaf05d9e2481"
+      "size_bytes": 2762,
+      "sha256": "2f24961f21008f81f313b08003d2e81f2bbfc9c445e530da2134da92b09ed57c"
     },
     {
       "file": "JVCIR_Submission_Package_Final\\02_Response_to_Reviewers_JVCIR.pdf",
@@ -100,8 +100,8 @@
     },
     {
       "file": "JVCIR_Submission_Package_Final\\08_REPRODUCTION_AND_SHA256_CERTIFICATE.md",
-      "size_bytes": 5024,
-      "sha256": "50fc432d33d1d3b9b5cd2ac43eea620d1d3a01a0286fbc2d08a3aaba93f934f2"
+      "size_bytes": 5121,
+      "sha256": "bd35e02ea579f35d8d451b818cbd10fefed8ebd3eaea9bb0e0005ecdd2b87a72"
     },
     {
       "file": "JVCIR_Submission_Package_Final\\figures\\fig1_system_overview.pdf",

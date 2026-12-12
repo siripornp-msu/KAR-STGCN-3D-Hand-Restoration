@@ -37,3 +37,5 @@
 | `figures/fig4_multiseq_skinned_hand_meshes.pdf` | 227.51 | `a8f021a9a6a4910ada2a92583cd3e82d944ab971cc63b73a47a3d201178bb34c` |
 | `figures/fig5_fair_so3_pareto_and_o1_scaling.pdf` | 42.91 | `2ef8b175f38aaf8e14f4485771567f8b10349e0d27877e3fa92599802821f510` |
 | `verified_macros.tex` | 3.04 | `17ac9c17b09dae9f81f7018d9e08aa2c8f167e9080cfb2e1c37694ab1eaedc0d` |
+
+- **Zenodo Archive DOI:** `10.5281/zenodo.25130494` (https://doi.org/10.5281/zenodo.25130494)
