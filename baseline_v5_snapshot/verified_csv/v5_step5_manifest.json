@@ -1,9 +1,0 @@
-{
-  "step": "Step 5 True BVH Retargeting Metrology, Non-Selective Subject TOST & Engine I/O Latency",
-  "elapsed_sec": 23.87,
-  "sha256": {
-    "v5_step5_nonselective_paired_tost_table6.csv": "594d36505ccbab93b3e914122c491efaca4ab5eb90158863810865b0b98a6886",
-    "v5_step5_true_bvh_retargeting_metrology.csv": "4571309037b87f8c3d401775b8e1b7a8d0e1b73bcc5d257a35421fb4c1be7c54",
-    "v5_step5_reconciled_o1_and_engine_io_latency.csv": "7461c04baaf7d459e11af428707a85ba2b4579f57f3e456937dfbfaf02e291b3"
-  }
-}

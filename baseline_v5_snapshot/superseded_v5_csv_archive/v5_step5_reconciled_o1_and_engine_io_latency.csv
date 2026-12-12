@@ -1,8 +1,0 @@
-Pipeline_Stage_or_Mode,Hardware,Includes_FrontEnd,Includes_Engine_IO,Mean_ms,SD_ms,P50_ms,P99_ms,Throughput_Hz
-SlidingWindow_O(W)_ReEval_W30,CPU_1Thread (Intel Core i5-13420H),Core+Pi_kin (Window),None (In-Memory),6.616,0.516,6.48,8.498,151.1
-SlidingWindow_O(W)_ReEval_W60,CPU_1Thread (Intel Core i5-13420H),Core+Pi_kin (Window),None (In-Memory),9.938,0.668,9.705,12.761,100.6
-SlidingWindow_O(W)_ReEval_W120,CPU_1Thread (Intel Core i5-13420H),Core+Pi_kin (Window),None (In-Memory),18.521,6.137,16.736,49.936,54.0
-SlidingWindow_O(W)_ReEval_W240,CPU_1Thread (Intel Core i5-13420H),Core+Pi_kin (Window),None (In-Memory),48.068,15.299,42.493,86.728,20.8
-True_O(1)_Cached_T1_InMemory,CPU_1Thread (Intel Core i5-13420H),O(1) Det+Norm+Car+Graph+Pi_kin,None (In-Memory Tensor),4.912,2.317,3.358,9.395,203.6
-True_O(1)_Cached_T1_UDP_Binary,CPU_1Thread (Intel Core i5-13420H),O(1) Det+Norm+Car+Graph+Pi_kin,OS UDP Socket Tx+Rx (252 B),4.979,2.333,3.42,9.481,200.9
-True_O(1)_Cached_T1_BVH_EulerUDP,CPU_1Thread (Intel Core i5-13420H),O(1) Det+Norm+Car+Graph+Pi_kin,SO(3) BVH IK + ASCII + UDP Tx+Rx,5.895,2.753,4.111,11.053,169.6
