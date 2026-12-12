@@ -1,12 +1,12 @@
 {
-  "generated_at_utc": "2026-12-12T16:21:39.642230+00:00",
+  "generated_at_utc": "2026-12-12T16:40:41.636056+00:00",
   "principle": "Zero Estimation / 100% Real Execution",
   "file_count": 36,
   "files": [
     {
       "file": ".zenodo.json",
-      "size_bytes": 398,
-      "sha256": "423d53d1fe61a674c8238fdc5e98fcd753ac5ae4308d81f3b050ddc87006a6d3"
+      "size_bytes": 435,
+      "sha256": "24fa5ef6036256117c4fb0d88e87441ac83b1ab1752fe24356c436079f2fecdd"
     },
     {
       "file": "05_Manuscript_KAR_STGCN_JVCIR.pdf",

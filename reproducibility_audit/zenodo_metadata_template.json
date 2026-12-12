@@ -9,5 +9,7 @@
     }
   ],
   "license": "MIT",
-  "notes": "Generated from verified real-execution artifacts (Zero Estimation). Populate 'doi' / 'prereserve_doi' only after Zenodo deposit."
+  "notes": "Generated from verified real-execution artifacts (Zero Estimation). Populate 'doi' / 'prereserve_doi' only after Zenodo deposit.",
+  "doi": "10.5281/zenodo.25130494",
+  "url": "https://doi.org/10.5281/zenodo.25130494"
 }

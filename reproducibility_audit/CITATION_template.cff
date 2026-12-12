@@ -8,3 +8,5 @@ authors:
     affiliation: "Mahasarakham University, Thailand"
 license: MIT
 # Add repository-code and doi after GitHub push and Zenodo deposit creation.
+doi: 10.5281/zenodo.25130494
+url: https://doi.org/10.5281/zenodo.25130494
