@@ -1,7 +1,7 @@
 {
-  "generated_at_utc": "2026-12-12T16:44:04.854002+00:00",
+  "generated_at_utc": "2026-12-12T17:20:40.440163+00:00",
   "principle": "Zero Estimation / 100% Real Execution",
-  "file_count": 36,
+  "file_count": 37,
   "files": [
     {
       "file": ".zenodo.json",
@@ -10,23 +10,23 @@
     },
     {
       "file": "05_Manuscript_KAR_STGCN_JVCIR.pdf",
-      "size_bytes": 998537,
-      "sha256": "3e07f6f78db45da35806dc377e020a4fa4ebb0459e0337a71466b7798a95af40"
+      "size_bytes": 999580,
+      "sha256": "7734be2ccb3cdd70f2e1348134c2274714b1e6b391b008debfd74f126e829c1b"
     },
     {
       "file": "JVCIR_Submission_Package_Final\\01_Cover_Letter_JVCIR.pdf",
-      "size_bytes": 93751,
-      "sha256": "0acb44f5a68fc6a379ae48b3a8bd1b9a67010f713956520e7d058a650103ee4f"
+      "size_bytes": 98132,
+      "sha256": "65b612d38c48761b17f8f6d42c257a8b22e0f905001d2901c99329b3770f2a82"
     },
     {
       "file": "JVCIR_Submission_Package_Final\\01_Cover_Letter_JVCIR.tex",
-      "size_bytes": 2762,
-      "sha256": "2f24961f21008f81f313b08003d2e81f2bbfc9c445e530da2134da92b09ed57c"
+      "size_bytes": 2974,
+      "sha256": "5db7731357d95023ce1fc3b0b112b2a20cd36b170dd87f1760a78349dffbb37e"
     },
     {
       "file": "JVCIR_Submission_Package_Final\\02_Response_to_Reviewers_JVCIR.pdf",
       "size_bytes": 201631,
-      "sha256": "67d217900138500c5a50ef0888ae14326e9d7ac06b304d64f81bf49441ed2ad6"
+      "sha256": "8b2dc0b8910490258af0a5f35fb35ef4924a55fc3add8ee5b7f72b36d3b2aff2"
     },
     {
       "file": "JVCIR_Submission_Package_Final\\02_Response_to_Reviewers_JVCIR.tex",
@@ -36,7 +36,7 @@
     {
       "file": "JVCIR_Submission_Package_Final\\03_Highlights_JVCIR.pdf",
       "size_bytes": 33032,
-      "sha256": "f35688c3a08809362b51c99ef2909eedae97c4b74962cfc33efb4f29f25e5fcb"
+      "sha256": "c881d46e2e46f3ac077107da87555079ecd5b4621d542c4c8b7509e4389f52b9"
     },
     {
       "file": "JVCIR_Submission_Package_Final\\03_Highlights_JVCIR.tex",
@@ -50,18 +50,18 @@
     },
     {
       "file": "JVCIR_Submission_Package_Final\\05_Manuscript_KAR_STGCN_JVCIR.pdf",
-      "size_bytes": 998537,
-      "sha256": "3e07f6f78db45da35806dc377e020a4fa4ebb0459e0337a71466b7798a95af40"
+      "size_bytes": 999580,
+      "sha256": "7734be2ccb3cdd70f2e1348134c2274714b1e6b391b008debfd74f126e829c1b"
     },
     {
       "file": "JVCIR_Submission_Package_Final\\05_Manuscript_KAR_STGCN_JVCIR.tex",
-      "size_bytes": 93983,
-      "sha256": "43b2f64f87292a25af559b0fe7e3aefca6656d86bb22fa3f2d95672292d9609d"
+      "size_bytes": 94106,
+      "sha256": "0c1d379870b2a41d0e2c65a3d7f7c0897c1e82e97c2554b34b108efa7f5a9b50"
     },
     {
       "file": "JVCIR_Submission_Package_Final\\06_Supplementary_Material_JVCIR.pdf",
       "size_bytes": 153445,
-      "sha256": "dcddc9811ed7a2b421b5b505fdb8f1617844a941eeec2cb1d0339eecfdd985e6"
+      "sha256": "a7925142326f49c030205953083b00d2bb2b39792b9267c6ae69d4b3a600f42a"
     },
     {
       "file": "JVCIR_Submission_Package_Final\\06_Supplementary_Material_JVCIR.tex",
@@ -101,7 +101,7 @@
     {
       "file": "JVCIR_Submission_Package_Final\\08_REPRODUCTION_AND_SHA256_CERTIFICATE.md",
       "size_bytes": 5121,
-      "sha256": "bd35e02ea579f35d8d451b818cbd10fefed8ebd3eaea9bb0e0005ecdd2b87a72"
+      "sha256": "c518d7c8e9e08ccb9cff75ce9c275beb43ea89790930a1fb1c4e7ae605510601"
     },
     {
       "file": "JVCIR_Submission_Package_Final\\figures\\fig1_system_overview.pdf",
@@ -177,6 +177,11 @@
       "file": "manuscript\\RESPONSE_TO_REVIEWERS_JVCIR_v6.tex",
       "size_bytes": 7737,
       "sha256": "13a783e696baa8da190fec38864d1df115d56823ff5ebfb442821fa025e19f54"
+    },
+    {
+      "file": "README.md",
+      "size_bytes": 1960,
+      "sha256": "05d54f063178eebe39e1a12057a62f0cf68d4e9e9ec5c3a0a6831cd56f5fbbc9"
     },
     {
       "file": "verified_macros_v7.tex",

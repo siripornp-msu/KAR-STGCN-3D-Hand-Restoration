@@ -1,21 +1,21 @@
 # Elsevier JVCIR Submission Package — Ordered Checklist & SHA-256 Integrity Certificate
-- **Generated**: 2026-12-12 22:21:25
+- **Generated**: 2026-12-13 22:21:25
 - **Author**: Siriporn Noiumkar (Mahasarakham University, Thailand | ORCID: `0009-0006-8444-7177`)
 - **Figure 1 Visual Standard**: Author's Signature 5-Stage Header-Ribbon Style (`#1B365D` Deep Navy + 21-Joint Skeletons + Mask/Carrier/Adjacency Insets)
 
 | Ordered Relative Path | Size (KB) | SHA-256 |
 | :--- | ---: | :--- |
-| `01_Cover_Letter_JVCIR.pdf` | 91.55 | `0acb44f5a68fc6a379ae48b3a8bd1b9a67010f713956520e7d058a650103ee4f` |
+| `01_Cover_Letter_JVCIR.pdf` | 91.55 | `65b612d38c48761b17f8f6d42c257a8b22e0f905001d2901c99329b3770f2a82` |
 | `01_Cover_Letter_JVCIR.tex` | 2.61 | `41047adaca3491eba4fe0a11e9a5907fa35334e2b8ed98a56e0ebaf05d9e2481` |
-| `02_Response_to_Reviewers_JVCIR.pdf` | 196.91 | `67d217900138500c5a50ef0888ae14326e9d7ac06b304d64f81bf49441ed2ad6` |
+| `02_Response_to_Reviewers_JVCIR.pdf` | 196.91 | `8b2dc0b8910490258af0a5f35fb35ef4924a55fc3add8ee5b7f72b36d3b2aff2` |
 | `02_Response_to_Reviewers_JVCIR.tex` | 7.38 | `328b4b95f594e0e19444327ddc129c302f0101f7bc4b16cf83b0fdd422934a29` |
-| `03_Highlights_JVCIR.pdf` | 32.26 | `f35688c3a08809362b51c99ef2909eedae97c4b74962cfc33efb4f29f25e5fcb` |
+| `03_Highlights_JVCIR.pdf` | 32.26 | `c881d46e2e46f3ac077107da87555079ecd5b4621d542c4c8b7509e4389f52b9` |
 | `03_Highlights_JVCIR.tex` | 0.58 | `c77ee7acca58c545c30cd70fae5fec0ad3dc33c44a3d0d51724a67d09174e3d7` |
 | `04_Graphical_Abstract_JVCIR.pdf` | 56.20 | `45d618352902cb221cc8330914842602daa19ee51ad061494a28e451e8011e7d` |
 | `04_Graphical_Abstract_JVCIR.png` | 351.58 | `4da149ca70233894cb4c7600431874d4aa3e06d8781db4787f355f908e72a49e` |
-| `05_Manuscript_KAR_STGCN_JVCIR.pdf` | 975.13 | `3e07f6f78db45da35806dc377e020a4fa4ebb0459e0337a71466b7798a95af40` |
-| `05_Manuscript_KAR_STGCN_JVCIR.tex` | 91.78 | `43b2f64f87292a25af559b0fe7e3aefca6656d86bb22fa3f2d95672292d9609d` |
-| `06_Supplementary_Material_JVCIR.pdf` | 149.85 | `dcddc9811ed7a2b421b5b505fdb8f1617844a941eeec2cb1d0339eecfdd985e6` |
+| `05_Manuscript_KAR_STGCN_JVCIR.pdf` | 975.13 | `7734be2ccb3cdd70f2e1348134c2274714b1e6b391b008debfd74f126e829c1b` |
+| `05_Manuscript_KAR_STGCN_JVCIR.tex` | 91.78 | `0c1d379870b2a41d0e2c65a3d7f7c0897c1e82e97c2554b34b108efa7f5a9b50` |
+| `06_Supplementary_Material_JVCIR.pdf` | 149.85 | `a7925142326f49c030205953083b00d2bb2b39792b9267c6ae69d4b3a600f42a` |
 | `06_Supplementary_Material_JVCIR.tex` | 31.42 | `7ece837408aa99c38f3be82b3db38aa6be5df179052523937ac0c894a0483a4f` |
 | `07_Supplementary_Media_and_Verified_CSVs/bvh_character_rigs/lmdhg_clean_gt.bvh` | 24.23 | `4fd79fb66a8391af1d6d0b2a9e7a4680ae0561267f4c7c409bddc6e2a817f7be` |
 | `07_Supplementary_Media_and_Verified_CSVs/bvh_character_rigs/lmdhg_L4_blockgcn_pikin.bvh` | 24.49 | `c1fd120eaac2c61137df3e4708083cf01f84070322cf5d74bc1be3763d0abc8c` |
