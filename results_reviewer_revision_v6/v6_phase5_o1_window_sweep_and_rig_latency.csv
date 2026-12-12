@@ -1,0 +1,18 @@
+Execution_Mode,Window_Size_W,Device,CPU_Threads,Engine_IO,N_Measured_Steps,Mean_ms,SD_ms,P50_ms,P95_ms,P99_ms,Throughput_Hz,Pass_60Hz_P99_le16_67ms,Pass_90Hz_P99_le11_11ms,Pass_120Hz_P99_le8_33ms
+SlidingWindow_O(W)_FullReEval,30,CPU_1Thread_Locked,1,InMemory_SO3_FK,150,6.457,1.239,6.089,9.053,10.514,154.9,YES,YES,NO
+True_O(1)_Cached_RingBuffer,30,CPU_1Thread_Locked,1,InMemory_SO3_FK,450,2.495,0.331,2.406,3.078,4.035,400.9,YES,YES,YES
+SlidingWindow_O(W)_FullReEval,60,CPU_1Thread_Locked,1,InMemory_SO3_FK,150,9.54,1.184,9.172,12.158,13.9,104.8,YES,NO,NO
+True_O(1)_Cached_RingBuffer,60,CPU_1Thread_Locked,1,InMemory_SO3_FK,450,2.418,0.414,2.309,2.897,4.103,413.6,YES,YES,YES
+SlidingWindow_O(W)_FullReEval,120,CPU_1Thread_Locked,1,InMemory_SO3_FK,150,16.817,1.058,16.711,18.931,20.491,59.5,NO,NO,NO
+True_O(1)_Cached_RingBuffer,120,CPU_1Thread_Locked,1,InMemory_SO3_FK,450,2.428,0.339,2.328,3.194,3.846,411.8,YES,YES,YES
+SlidingWindow_O(W)_FullReEval,240,CPU_1Thread_Locked,1,InMemory_SO3_FK,150,31.724,1.993,31.134,34.892,40.254,31.5,NO,NO,NO
+True_O(1)_Cached_RingBuffer,240,CPU_1Thread_Locked,1,InMemory_SO3_FK,450,2.34,0.252,2.274,2.597,3.74,427.4,YES,YES,YES
+SlidingWindow_O(W)_FullReEval,600,CPU_1Thread_Locked,1,InMemory_SO3_FK,80,78.321,3.37,77.548,84.007,90.347,12.8,NO,NO,NO
+True_O(1)_Cached_RingBuffer,600,CPU_1Thread_Locked,1,InMemory_SO3_FK,450,2.33,0.235,2.251,2.799,3.434,429.1,YES,YES,YES
+SlidingWindow_O(W)_GPU,60,NVIDIA GeForce RTX 2050,1,CUDA_Sync,150,1.293,0.308,1.172,1.969,2.488,773.5,YES,YES,YES
+True_O(1)_Cached_GPU,60,NVIDIA GeForce RTX 2050,1,CUDA_Sync,450,1.45,0.349,1.315,2.298,2.723,689.5,YES,YES,YES
+SlidingWindow_O(W)_GPU,240,NVIDIA GeForce RTX 2050,1,CUDA_Sync,150,3.318,0.046,3.302,3.399,3.487,301.4,YES,YES,YES
+True_O(1)_Cached_GPU,240,NVIDIA GeForce RTX 2050,1,CUDA_Sync,450,1.507,0.346,1.338,2.224,2.779,663.7,YES,YES,YES
+SlidingWindow_O(W)_GPU,600,NVIDIA GeForce RTX 2050,1,CUDA_Sync,150,8.075,0.15,8.024,8.453,8.637,123.8,YES,YES,NO
+True_O(1)_Cached_GPU,600,NVIDIA GeForce RTX 2050,1,CUDA_Sync,450,1.49,0.389,1.326,2.639,2.755,670.9,YES,YES,YES
+True_O(1)_EndToEnd_Live3DRig_UDP_ACK,60,CPU_1Thread_Locked,1,UDP_812B_TxRx+21Joint_FK_ArmatureUpdate,550,2.638,0.264,2.56,3.113,3.675,379.1,YES,YES,YES

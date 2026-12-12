@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software or verification suite, please cite it using the metadata below."
+title: "KAR-STGCN: 3D Hand Trajectory Restoration"
+authors:
+  - family-names: "Noiumkar"
+    given-names: "Siriporn"
+    orcid: "https://orcid.org/0009-0006-8444-7177"
+    affiliation: "Mahasarakham University, Thailand"
+license: MIT
+# Add repository-code and doi after GitHub push and Zenodo deposit creation.

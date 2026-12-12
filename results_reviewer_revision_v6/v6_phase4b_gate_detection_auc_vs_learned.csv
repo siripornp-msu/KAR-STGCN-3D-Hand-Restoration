@@ -1,0 +1,7 @@
+Gate_Detector,Backbone,ROC_AUC,Val_Threshold,Precision_pct,Recall_Sensitivity_pct,Specificity_UnoccPreserv_pct,Det_F1_pct,All21_MPJPE_mm,SevereShadow_MPJPE_mm,CleanVisible_MPJPE_mm,BLCE_mm
+Kinematic Anomaly Score Gate (Val-Calibrated),KAR-STGCN Sys.B (Causal),0.5785,0.133,31.01,91.26,16.42,46.29,20.57,48.87,5.5,3.12
+Kinematic Anomaly Score Gate (Val-Calibrated),KAR-STGCN Sys.A (Offline),0.5785,0.133,31.01,91.26,16.42,46.29,20.39,48.7,5.35,3.07
+Kinematic Anomaly Score Gate (Val-Calibrated),SAITS Transformer (Fair),0.5785,0.133,31.01,91.26,16.42,46.29,19.07,41.45,6.36,3.28
+Learned 6-Feat BCE Logistic Gate (5-Fold OOF),KAR-STGCN Sys.B (Causal),0.7192,0.425,41.84,80.66,53.85,55.1,20.45,48.41,5.49,3.1
+Learned 6-Feat BCE Logistic Gate (5-Fold OOF),KAR-STGCN Sys.A (Offline),0.7192,0.425,41.84,80.66,53.85,55.1,20.24,47.18,5.76,3.26
+Learned 6-Feat BCE Logistic Gate (5-Fold OOF),SAITS Transformer (Fair),0.7192,0.425,41.84,80.66,53.85,55.1,18.94,40.05,6.65,3.42

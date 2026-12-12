@@ -1,0 +1,13 @@
+{
+  "phase": "V6_Phase3_Internal_KAR_Ablation_Complete",
+  "elapsed_seconds": 8844.85,
+  "csv_file": "v6_phase3_internal_kar_ablation.csv",
+  "sha256": "944010cc412b0839da6007e4a54562df167203d266253f9a524e269eda6f81e1",
+  "total_ablation_configs": 35,
+  "seeds_per_config": [
+    42,
+    1024,
+    2025
+  ],
+  "total_trained_models": 105
+}

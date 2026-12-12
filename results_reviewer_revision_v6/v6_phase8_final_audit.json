@@ -1,0 +1,67 @@
+{
+  "phase": "V6_Phase8_Final_Submission_Audit",
+  "timestamp": "2026-12-12 13:17:58",
+  "abstract_word_count": 184,
+  "highlights_char_lengths": [
+    80,
+    76,
+    78,
+    79,
+    78
+  ],
+  "banned_phrase_hits": 0,
+  "anchor_sync_passed": "11/11",
+  "pdf_compilations": {
+    "KAR_STGCN_JVCIR_Revised_v6.tex": {
+      "file": "KAR_STGCN_JVCIR_Revised_v6.pdf",
+      "exists": true,
+      "size_kb": 700.49,
+      "pages": 8,
+      "fatal_errors": 0,
+      "fatal_details": [],
+      "undefined_citations": 0,
+      "undefined_references": 0,
+      "overfull_gt10pt": 0
+    },
+    "RESPONSE_TO_REVIEWERS_JVCIR_v6.tex": {
+      "file": "RESPONSE_TO_REVIEWERS_JVCIR_v6.pdf",
+      "exists": true,
+      "size_kb": 202.25,
+      "pages": 2,
+      "fatal_errors": 0,
+      "fatal_details": [],
+      "undefined_citations": 0,
+      "undefined_references": 0,
+      "overfull_gt10pt": 0
+    },
+    "HIGHLIGHTS_JVCIR_v6.tex": {
+      "file": "HIGHLIGHTS_JVCIR_v6.pdf",
+      "exists": true,
+      "size_kb": 41.94,
+      "pages": 1,
+      "fatal_errors": 0,
+      "fatal_details": [],
+      "undefined_citations": 0,
+      "undefined_references": 0,
+      "overfull_gt10pt": 0
+    },
+    "COVER_LETTER_JVCIR_v6.tex": {
+      "file": "COVER_LETTER_JVCIR_v6.pdf",
+      "exists": true,
+      "size_kb": 101.23,
+      "pages": 1,
+      "fatal_errors": 0,
+      "fatal_details": [],
+      "undefined_citations": 0,
+      "undefined_references": 0,
+      "overfull_gt10pt": 0
+    }
+  },
+  "certificate_hash_mismatches": 0,
+  "zip_bundle_path": "E:\\TeachPree\\Research_Academic_Services\\KAR_STGCN_Revision_V6\\KAR_STGCN_JVCIR_Revision_v6_Submission_Bundle.zip",
+  "zip_file_count": 62,
+  "zip_size_mb": 7.908,
+  "zip_crc_ok": true,
+  "zip_sha256": "14d31cc47a80f0b9137e6386bc2a352b92575f3217612768f48bf4c1c2d10d83",
+  "elapsed_sec": 4.7
+}

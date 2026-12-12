@@ -1,0 +1,13 @@
+{
+  "title": "KAR-STGCN: 3D Hand Trajectory Restoration, O(1) Causal Streaming, and Regime-Matched SO(3) Retargeting",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Noiumkar, Siriporn",
+      "affiliation": "Mahasarakham University, Thailand",
+      "orcid": "0009-0006-8444-7177"
+    }
+  ],
+  "license": "MIT",
+  "notes": "Generated from verified real-execution artifacts (Zero Estimation). Populate 'doi' / 'prereserve_doi' only after Zenodo deposit."
+}

@@ -1,0 +1,11 @@
+{
+  "status": "PHASE_2A_COMPLETE",
+  "v5m_functions": [
+    "classify_paired_tost_and_superiority",
+    "compute_oracle_free_shadow_gate",
+    "compute_true_bvh_metrics",
+    "retarget_to_bvh_fk_and_rotations",
+    "segment_to_segment_distance_batch",
+    "so3_log_vec"
+  ]
+}

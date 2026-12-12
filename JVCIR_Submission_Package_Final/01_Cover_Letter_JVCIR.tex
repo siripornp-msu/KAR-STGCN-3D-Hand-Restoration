@@ -1,0 +1,22 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\input{verified_macros.tex}
+\sloppy
+\begin{document}
+\noindent\today\\[1.2em]
+\noindent\textbf{Editorial Office}\\
+\textit{Journal of Visual Communication and Image Representation (JVCIR)}\\
+Elsevier\\[1.2em]
+\noindent Dear Editor-in-Chief and Associate Editor,\\[0.8em]
+I am pleased to submit my revised manuscript, \textbf{``Fair-Input 3D Hand Trajectory Restoration: Parameter-Free State-Space Stabilization, $\mathcal{O}(1)$ Causal Streaming, and Regime-Matched $SO(3)$ Character Retargeting,''} together with a point-by-point Response to Reviewers, a complete Supplementary Material compendium (containing all $\TostTotalPairs{}$ paired TOST comparisons, all 54 Dual-LMC2 5-seed rows, and all 50 post-\texttt{.bvh} metrology rows), and SHA-256 verified reproduction artifacts.
+
+In this revision, every quantitative value across the Abstract, main text, 10 tables, and 5 newly regenerated vector figures is compiled programmatically from a single verified macro source (\texttt{verified\_macros\_v7.tex}) to guarantee zero prose-to-table discrepancy. Key improvements include: (1)~freezing a single canonical architecture ($\ParamPoseBackbone{}$ pose-backbone / $\ParamDualHeadTotal{}$ dual-head parameters) for 5-seed internal mechanism ablations under identical training conditions and reframing our claims transparently around fair-input carrier stabilization, velocity/context-modulated causal $\mathcal{O}(1)$ streaming, and model-agnostic $SO(3)$ retargeting; (2)~eliminating visible-jitter mask contamination in subject-level TOST so Table~5 aligns 100\% with Tables~2 and~4 under a-priori sensor-uncertainty margins; (3)~enforcing strict regime-matched causal one-sided vs.\ offline zero-phase $SO(3)$ filtering equally across RTS and all neural baselines; (4)~evaluating Dual-LMC2 exclusively on pure ray-cylinder geometric shadow subsets ($\mathrm{ROC\mbox{-}AUC}=\DlGateRocAuc{}$) relative to the $\DlRegFloorMm{}$~mm registration floor; and (5)~reporting unified window-invariant $\mathcal{O}(1)$ latency ($\LatOOneMin{}\text{--}\LatOOneMax{}$~ms across $W\in\{30,\dots,600\}$; $\LatUdpMean{}$~ms / $\LatUdpHz{}$~Hz live UDP 21-joint FK rig) on measured hardware only.
+
+This manuscript is original, approved by the sole author, and not under consideration elsewhere.\\[1.2em]
+Sincerely,\\[1.4em]
+\textbf{Siriporn Noiumkar}\\
+Department of Creative Media, Faculty of Informatics\\
+Mahasarakham University, Maha Sarakham 44150, Thailand\\
+Email: \texttt{siriporn.p@msu.ac.th} $\;|\;$ ORCID: \texttt{0009-0006-8444-7177}
+\end{document}

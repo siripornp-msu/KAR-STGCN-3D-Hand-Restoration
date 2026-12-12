@@ -1,0 +1,12 @@
+{
+  "canonical_14cls_params": 489365,
+  "canonical_pose_backbone_params": 284039,
+  "canonical_dualhead_params": 507761,
+  "streaming_equiv_max_diff_mm": 0.0,
+  "gimbal_locks_600frames": 0,
+  "det_R_min": 1.0,
+  "det_R_max": 1.0,
+  "active_vram_mb": 37.5,
+  "cuda_pool_vram_mb": 52.0,
+  "csv_sha256": "54e94acd6621d2237d8e1863f66c6ae611219701aa9db5dea8aca2cdc8c370f9"
+}

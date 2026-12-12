@@ -1,0 +1,36 @@
+Benchmark_Level,Regime,Variant,Total_Params,Pose_Backbone_Params,Cls_Head_Params,Bridge_RF_Frames,Total_RF_Frames,MPJPE_miss_Mean,MPJPE_miss_SD,Visible_Joint_Drift_mm,MPJPE_all_Mean,MacroF1_14_Mean,MacroF1_14_SD,Neural_AngJitter_deg_s2
+SHREC17_L3_WholeBurst,Causal,"C0: Full KAR-STGCN Sys.B (L=4, C=88, RF=25, beta_j, alpha=0.00)",507593,283871,223722,25,41,39.07,2.62,5.108,11.28,85.72,1.06,33835.8
+SHREC17_L3_WholeBurst,Causal,C1: w/o Dilated Temporal Bridge B_temp (Carrier -> ST-GCN),396293,172571,223722,1,17,37.46,0.17,5.108,10.99,85.93,0.42,33637.3
+SHREC17_L3_WholeBurst,Causal,C2: w/o Per-Joint Bridge Mixing Gate beta_j (Fixed Unit Addition),507572,283850,223722,25,41,38.34,0.67,5.108,11.15,85.53,0.97,33854.7
+SHREC17_L3_WholeBurst,Causal,C3: Graph — Fixed Tree-Only Adjacency (w/o Palm-Arch & a_res),505829,282107,223722,25,41,40.28,2.3,5.108,11.5,86.06,1.17,33887.2
+SHREC17_L3_WholeBurst,Causal,C4: Graph — Identity I_21 (No Spatial Graph Message Passing),505829,282107,223722,25,41,38.26,3.1,5.108,11.14,86.35,0.54,33855.6
+SHREC17_L3_WholeBurst,Causal,C5: Graph — Unconstrained Free Dense 21x21 Matrix,506270,282548,223722,25,41,39.32,2.85,5.108,11.33,86.0,0.68,33706.6
+SHREC17_L3_WholeBurst,Causal,C6: Visibility Gate alpha_vis = 0.15 (Soft Visible Blending),507593,283871,223722,25,41,38.13,2.92,5.878,11.74,85.97,1.09,32621.0
+SHREC17_L3_WholeBurst,Causal,C7: Visibility Gate alpha_vis = 1.00 (Ungated Residual Overwrite),507593,283871,223722,25,41,38.79,1.03,6.564,12.42,85.32,0.32,18052.1
+SHREC17_L3_WholeBurst,Causal,C8: Depth L = 2 ST-GCN Blocks (C=88),423685,199963,223722,25,33,40.77,3.4,5.108,11.59,86.1,0.35,33759.2
+SHREC17_L3_WholeBurst,Causal,C9: Depth L = 3 ST-GCN Blocks (C=88),465639,241917,223722,25,37,38.22,1.83,5.108,11.13,86.03,0.57,33831.8
+SHREC17_L3_WholeBurst,Causal,"C10: Wider Channel Width C = 96, L = 4 Blocks",540137,315903,224234,25,41,39.18,2.67,5.108,11.3,85.79,0.86,33833.6
+SHREC17_L3_WholeBurst,Causal,"C11: Short Bridge Receptive Field RF_b = 9 (k=5, d=1,1)",458201,234479,223722,9,25,38.81,1.01,5.108,11.24,85.39,0.09,34013.9
+SHREC17_L3_WholeBurst,Causal,"C12: Extended Bridge Receptive Field RF_b = 33 (k=9, d=1,3)",507593,283871,223722,33,49,40.48,2.41,5.108,11.54,85.0,0.5,33779.4
+SHREC17_L3_WholeBurst,Causal,C13: Loss — w/o Bone-Length Consistency (lambda_bone = 0),507593,283871,223722,25,41,39.16,3.01,5.108,11.3,86.21,1.63,33822.6
+SHREC17_L3_WholeBurst,Causal,"C14: Loss — w/o Velocity & Jerk Loss (lambda_vel=0, lambda_acc=0)",507593,283871,223722,25,41,39.1,3.06,5.108,11.29,85.35,1.53,33881.7
+SHREC17_L4_Compound,Causal,"C0: Full KAR-STGCN Sys.B (L=4, C=88, RF=25, beta_j, alpha=0.00)",507593,283871,223722,25,41,38.76,1.66,5.103,14.58,84.39,0.89,31556.0
+SHREC17_L4_Compound,Causal,C1: w/o Dilated Temporal Bridge B_temp (Carrier -> ST-GCN),396293,172571,223722,1,17,37.96,0.13,5.103,14.36,84.04,0.37,31394.9
+SHREC17_L4_Compound,Causal,C2: w/o Per-Joint Bridge Mixing Gate beta_j (Fixed Unit Addition),507572,283850,223722,25,41,39.72,1.77,5.103,14.86,84.23,0.95,31522.5
+SHREC17_L4_Compound,Causal,C3: Graph — Fixed Tree-Only Adjacency (w/o Palm-Arch & a_res),505829,282107,223722,25,41,41.97,1.93,5.103,15.49,85.16,0.19,31533.1
+SHREC17_L4_Compound,Causal,C4: Graph — Identity I_21 (No Spatial Graph Message Passing),505829,282107,223722,25,41,39.71,0.27,5.103,14.85,85.36,0.7,31216.8
+SHREC17_L4_Compound,Causal,C5: Graph — Unconstrained Free Dense 21x21 Matrix,506270,282548,223722,25,41,41.04,1.62,5.103,15.23,84.48,0.56,30895.1
+SHREC17_L4_Compound,Causal,C6: Visibility Gate alpha_vis = 0.15 (Soft Visible Blending),507593,283871,223722,25,41,37.52,0.77,5.958,14.85,84.81,1.05,29806.7
+SHREC17_L4_Compound,Causal,C7: Visibility Gate alpha_vis = 1.00 (Ungated Residual Overwrite),507593,283871,223722,25,41,40.16,1.08,7.057,16.38,83.92,0.93,18467.9
+SHREC17_L4_Compound,Causal,C8: Depth L = 2 ST-GCN Blocks (C=88),423685,199963,223722,25,33,39.79,1.48,5.103,14.87,84.86,0.68,31495.5
+SHREC17_L4_Compound,Causal,C9: Depth L = 3 ST-GCN Blocks (C=88),465639,241917,223722,25,37,39.34,0.86,5.103,14.75,84.79,0.8,31509.1
+SHREC17_L4_Compound,Causal,"C10: Wider Channel Width C = 96, L = 4 Blocks",540137,315903,224234,25,41,39.03,1.47,5.103,14.66,83.32,0.89,31576.7
+SHREC17_L4_Compound,Causal,"C11: Short Bridge Receptive Field RF_b = 9 (k=5, d=1,1)",458201,234479,223722,9,25,38.83,1.79,5.103,14.61,83.95,0.89,31656.5
+SHREC17_L4_Compound,Causal,"C12: Extended Bridge Receptive Field RF_b = 33 (k=9, d=1,3)",507593,283871,223722,33,49,38.68,0.84,5.103,14.56,84.1,0.15,31513.0
+SHREC17_L4_Compound,Causal,C13: Loss — w/o Bone-Length Consistency (lambda_bone = 0),507593,283871,223722,25,41,38.51,0.96,5.103,14.52,84.39,0.23,31608.2
+SHREC17_L4_Compound,Causal,"C14: Loss — w/o Velocity & Jerk Loss (lambda_vel=0, lambda_acc=0)",507593,283871,223722,25,41,39.34,1.44,5.103,14.75,83.53,0.59,31755.9
+SHREC17_L4_Compound,Offline,"A0: Full KAR-STGCN Sys.A (L=4, C=88, RF=25, beta_j, alpha=0.00)",507593,283871,223722,25,41,20.57,0.05,5.103,9.46,88.06,0.44,29837.9
+SHREC17_L4_Compound,Offline,A1: Sys.A w/o Dilated Temporal Bridge B_temp,396293,172571,223722,1,17,20.47,0.04,5.103,9.43,87.41,0.65,29808.7
+SHREC17_L4_Compound,Offline,A2: Sys.A Identity Graph I_21 (No Spatial Graph),505829,282107,223722,25,41,21.06,0.38,5.103,9.6,87.36,0.31,29251.0
+SHREC17_L4_Compound,Offline,A3: Sys.A Soft Visibility Gate alpha_vis = 0.15,507593,283871,223722,25,41,20.43,0.05,3.865,8.53,87.68,0.63,12105.3
+SHREC17_L4_Compound,Offline,A4: Sys.A Depth L = 3 ST-GCN Blocks (C=88),465639,241917,223722,25,37,20.51,0.02,5.103,9.44,88.21,1.07,29950.0

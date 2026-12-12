@@ -1,0 +1,9 @@
+Dataset,Regime,Method,Neural_MPJPE_miss_Mean,Neural_MPJPE_miss_SD,MacroF1_14_Mean,MacroF1_14_SD,PreFilter_AngJitter_Mean,V6_SoftPi_SO3_MPJPE_miss_Mean,V6_SoftPi_SO3_AngJitter_Mean
+SHREC17_Official_L4,Causal,Causal CTR-GCN,39.39,0.28,84.26,0.72,31621.8,39.24,29811.9
+SHREC17_Official_L4,Causal,Causal BlockGCN,41.09,0.08,84.14,0.56,31822.0,41.42,29994.4
+SHREC17_Official_L4,Causal,Causal SAITS,42.1,0.22,83.21,0.67,31665.1,41.7,29861.9
+SHREC17_Official_L4,Causal,KAR-STGCN Sys.B (Causal),36.61,2.22,84.07,0.56,32415.8,36.64,30239.0
+SHREC17_Official_L4,Offline,CTR-GCN,19.75,0.08,87.62,0.66,30247.5,20.04,28299.9
+SHREC17_Official_L4,Offline,BlockGCN,19.33,0.13,87.94,1.46,30453.7,19.75,28392.7
+SHREC17_Official_L4,Offline,SAITS Transformer,19.85,0.07,86.34,1.97,30231.4,20.07,28279.1
+SHREC17_Official_L4,Offline,KAR-STGCN Sys.A (Offline),19.22,0.07,87.5,0.96,30762.9,19.48,28443.2

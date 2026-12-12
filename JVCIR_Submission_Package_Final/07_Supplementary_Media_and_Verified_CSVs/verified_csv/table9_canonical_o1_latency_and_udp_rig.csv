@@ -1,0 +1,19 @@
+Execution_Mode,Window_Size_W,Device,Engine_IO,Mean_ms,SD_ms,P50_ms,P95_ms,P99_ms,Throughput_Hz,Pass_120Hz_P99_le8_33ms
+SlidingWindow_O(W)_FullReEval,30,Intel i5-13420H (1-Thr),In-Memory TorchScript,5.67,0.506,5.505,6.581,8.182,176.4,YES
+True_O(1)_Cached_RingBuffer,30,Intel i5-13420H (1-Thr),In-Memory TorchScript (T=1),2.286,0.235,2.219,2.679,3.576,437.5,YES
+SlidingWindow_O(W)_FullReEval,60,Intel i5-13420H (1-Thr),In-Memory TorchScript,9.154,0.948,8.815,11.285,12.826,109.2,NO
+True_O(1)_Cached_RingBuffer,60,Intel i5-13420H (1-Thr),In-Memory TorchScript (T=1),2.342,0.349,2.227,2.958,3.951,427.0,YES
+SlidingWindow_O(W)_FullReEval,120,Intel i5-13420H (1-Thr),In-Memory TorchScript,15.621,0.908,15.28,17.312,18.721,64.0,NO
+True_O(1)_Cached_RingBuffer,120,Intel i5-13420H (1-Thr),In-Memory TorchScript (T=1),2.335,0.282,2.249,2.86,3.329,428.2,YES
+SlidingWindow_O(W)_FullReEval,240,Intel i5-13420H (1-Thr),In-Memory TorchScript,28.257,0.918,28.047,30.053,30.594,35.4,NO
+True_O(1)_Cached_RingBuffer,240,Intel i5-13420H (1-Thr),In-Memory TorchScript (T=1),2.311,0.214,2.248,2.657,3.124,432.7,YES
+SlidingWindow_O(W)_FullReEval,600,Intel i5-13420H (1-Thr),In-Memory TorchScript,71.676,2.011,71.364,75.314,76.393,14.0,NO
+True_O(1)_Cached_RingBuffer,600,Intel i5-13420H (1-Thr),In-Memory TorchScript (T=1),2.375,0.304,2.287,2.909,3.994,421.0,YES
+SlidingWindow_O(W)_GPU,60,NVIDIA GeForce RTX 2050,CUDA TorchScript,3.596,1.244,3.083,7.402,8.101,278.1,YES
+True_O(1)_Cached_GPU,60,NVIDIA GeForce RTX 2050,CUDA TorchScript (T=1),4.305,1.587,3.65,8.931,9.38,232.3,NO
+SlidingWindow_O(W)_GPU,240,NVIDIA GeForce RTX 2050,CUDA TorchScript,4.261,0.752,4.047,6.545,7.098,234.7,YES
+True_O(1)_Cached_GPU,240,NVIDIA GeForce RTX 2050,CUDA TorchScript (T=1),4.07,1.156,3.633,6.09,9.254,245.7,NO
+SlidingWindow_O(W)_GPU,600,NVIDIA GeForce RTX 2050,CUDA TorchScript,7.583,0.31,7.483,8.336,8.809,131.9,NO
+True_O(1)_Cached_GPU,600,NVIDIA GeForce RTX 2050,CUDA TorchScript (T=1),4.191,1.32,3.706,7.519,9.32,238.6,NO
+True_O(1)_E2E_FrontEnd_InMemory,60,Intel i5-13420H (1-Thr),FrontEnd+Carrier+O(1)Net,2.858,0.379,2.753,3.356,4.605,349.8,YES
+True_O(1)_E2E_Live3DRig_UDP_ACK,60,Intel i5-13420H (1-Thr),FrontEnd+O(1)+CausalSO3+UDP_FK,4.093,0.468,3.96,4.699,6.058,244.3,YES

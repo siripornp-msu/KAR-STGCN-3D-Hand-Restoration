@@ -1,0 +1,248 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,margin=1.1cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor}
+\sloppy
+\begin{document}
+\begin{center}
+{\Large \textbf{Supplementary Material: Complete Non-Selective Statistical \& Metrology Matrices}}\\[0.3em]
+{\normalsize Manuscript: \textit{Fair-Input 3D Hand Trajectory Restoration: Parameter-Free State-Space Stabilization, $\mathcal{O}(1)$ Causal Streaming, and Regime-Matched $SO(3)$ Character Retargeting}}\\[0.2em]
+{\small Author: \textbf{Siriporn Noiumkar} (Mahasarakham University, Thailand)}
+\end{center}
+
+\section*{Supplementary Table S1: Complete 78-Pair Non-Selective Subject-Level Paired TOST Matrix}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{rlrllrrrcccl}
+\toprule
+\# & Benchmark & $N$ & Regime & Comparison & 5-Seed $\Delta$ & OOF $\Delta$ & 95\% CI (mm) & $p_{\mathrm{Holm}}$ & $p_{\mathrm{TOST},\delta}$ & $p_{\mathrm{TOST}\pm 0.5}$ & Statistical Verdict (at $\delta_{\mathrm{sens}}$) \\
+\midrule
+1 & SHREC'17 L2 & 28 & Causal & KAR-Sys.B vs Causal CTR-GCN & +0.40 & +0.53 & [+0.32,+0.74] & 0.0003 & 0.0000 & 0.6281 & Equivalent within $\pm$1.50 mm \\
+2 & SHREC'17 L2 & 28 & Causal & KAR-Sys.B vs Causal BlockGCN & -0.12 & -0.27 & [-0.49,-0.06] & 0.1019 & 0.0000 & 0.0187 & Equivalent within $\pm$1.50 mm \\
+3 & SHREC'17 L2 & 28 & Causal & KAR-Sys.B vs Causal SAITS & +2.71 & +2.52 & [+2.35,+2.68] & $<$0.0001 & 1.0000 & 1.0000 & Baseline Superior (95\% CI $>$ +1.50 mm) \\
+4 & SHREC'17 L2 & 28 & Causal & KAR-Sys.B vs Forward 2x2 Kalman & -26.60 & -29.18 & [-31.44,-26.92] & $<$0.0001 & 1.0000 & 1.0000 & KAR Superior (95\% CI $<$ -1.50 mm) \\
+5 & SHREC'17 L2 & 28 & Offline & KAR-Sys.A vs Fair BlockGCN & -1.25 & -1.17 & [-1.36,-0.97] & $<$0.0001 & 0.0007 & 1.0000 & Equivalent within $\pm$1.50 mm \\
+6 & SHREC'17 L2 & 28 & Offline & KAR-Sys.A vs Fair CTR-GCN & -0.91 & -0.87 & [-0.98,-0.76] & $<$0.0001 & 0.0000 & 1.0000 & Equivalent within $\pm$1.50 mm \\
+7 & SHREC'17 L2 & 28 & Offline & KAR-Sys.A vs Fair SAITS & +1.65 & +1.77 & [+1.60,+1.94] & $<$0.0001 & 0.9983 & 1.0000 & Baseline Superior (95\% CI $>$ +1.50 mm) \\
+8 & SHREC'17 L2 & 28 & Offline & KAR-Sys.A vs Fair Hernandez & +0.55 & +0.54 & [+0.46,+0.63] & $<$0.0001 & 0.0000 & 0.8485 & Equivalent within $\pm$1.50 mm \\
+9 & SHREC'17 L2 & 28 & Offline & KAR-Sys.A vs RTS Kalman Smoother & -10.80 & -12.54 & [-13.87,-11.22] & $<$0.0001 & 1.0000 & 1.0000 & KAR Superior (95\% CI $<$ -1.50 mm) \\
+10 & SHREC'17 L2 & 28 & Offline+PiKin & KAR-Sys.A+Pi\_kin vs BlockGCN+Pi\_kin & -1.08 & -0.95 & [-1.09,-0.81] & $<$0.0001 & 0.0000 & 1.0000 & Equivalent within $\pm$1.50 mm \\
+11 & SHREC'17 L2 & 28 & Offline+PiKin & KAR-Sys.A+Pi\_kin vs CTR-GCN+Pi\_kin & -0.57 & -0.57 & [-0.65,-0.48] & $<$0.0001 & 0.0000 & 0.9469 & Equivalent within $\pm$1.50 mm \\
+12 & SHREC'17 L2 & 28 & Offline+PiKin & KAR-Sys.A+Pi\_kin vs SAITS+Pi\_kin & +1.00 & +1.17 & [+1.06,+1.27] & $<$0.0001 & 0.0000 & 1.0000 & Equivalent within $\pm$1.50 mm \\
+13 & SHREC'17 L2 & 28 & Offline+PiKin & KAR-Sys.A+Pi\_kin vs RTS+Pi\_kin & -5.98 & -6.95 & [-7.67,-6.24] & $<$0.0001 & 1.0000 & 1.0000 & KAR Superior (95\% CI $<$ -1.50 mm) \\
+14 & SHREC'17 L3 & 28 & Causal & KAR-Sys.B vs Causal CTR-GCN & -8.87 & -11.02 & [-12.85,-9.18] & $<$0.0001 & 1.0000 & 1.0000 & KAR Superior (95\% CI $<$ -1.50 mm) \\
+15 & SHREC'17 L3 & 28 & Causal & KAR-Sys.B vs Causal BlockGCN & -12.32 & -15.41 & [-17.34,-13.48] & $<$0.0001 & 1.0000 & 1.0000 & KAR Superior (95\% CI $<$ -1.50 mm) \\
+16 & SHREC'17 L3 & 28 & Causal & KAR-Sys.B vs Causal SAITS & -12.78 & -16.14 & [-17.99,-14.29] & $<$0.0001 & 1.0000 & 1.0000 & KAR Superior (95\% CI $<$ -1.50 mm) \\
+17 & SHREC'17 L3 & 28 & Causal & KAR-Sys.B vs Forward 2x2 Kalman & -14.34 & -18.06 & [-20.29,-15.83] & $<$0.0001 & 1.0000 & 1.0000 & KAR Superior (95\% CI $<$ -1.50 mm) \\
+18 & SHREC'17 L3 & 28 & Offline & KAR-Sys.A vs Fair BlockGCN & +0.27 & +0.10 & [-0.01,+0.21] & 0.3633 & 0.0000 & 0.0000 & Equivalent within $\pm$1.50 mm \\
+19 & SHREC'17 L3 & 28 & Offline & KAR-Sys.A vs Fair CTR-GCN & +0.32 & +0.17 & [+0.05,+0.30] & 0.0784 & 0.0000 & 0.0000 & Equivalent within $\pm$1.50 mm \\
+20 & SHREC'17 L3 & 28 & Offline & KAR-Sys.A vs Fair SAITS & +0.12 & -0.19 & [-0.32,-0.07] & 0.0381 & 0.0000 & 0.0000 & Equivalent within $\pm$1.50 mm \\
+21 & SHREC'17 L3 & 28 & Offline & KAR-Sys.A vs Fair Hernandez & +0.16 & -0.16 & [-0.27,-0.05] & 0.0513 & 0.0000 & 0.0000 & Equivalent within $\pm$1.50 mm \\
+22 & SHREC'17 L3 & 28 & Offline & KAR-Sys.A vs RTS Kalman Smoother & +0.21 & -0.14 & [-0.29,+0.00] & 0.3406 & 0.0000 & 0.0000 & Equivalent within $\pm$1.50 mm \\
+23 & SHREC'17 L3 & 28 & Offline+PiKin & KAR-Sys.A+Pi\_kin vs BlockGCN+Pi\_kin & +0.03 & -0.04 & [-0.17,+0.09] & 1.0000 & 0.0000 & 0.0000 & Equivalent within $\pm$1.50 mm \\
+24 & SHREC'17 L3 & 28 & Offline+PiKin & KAR-Sys.A+Pi\_kin vs CTR-GCN+Pi\_kin & +0.05 & -0.02 & [-0.16,+0.12] & 1.0000 & 0.0000 & 0.0000 & Equivalent within $\pm$1.50 mm \\
+25 & SHREC'17 L3 & 28 & Offline+PiKin & KAR-Sys.A+Pi\_kin vs SAITS+Pi\_kin & -0.01 & -0.27 & [-0.41,-0.13] & 0.0095 & 0.0000 & 0.0015 & Equivalent within $\pm$1.50 mm \\
+26 & SHREC'17 L3 & 28 & Offline+PiKin & KAR-Sys.A+Pi\_kin vs RTS+Pi\_kin & +0.02 & -0.23 & [-0.38,-0.08] & 0.0381 & 0.0000 & 0.0004 & Equivalent within $\pm$1.50 mm \\
+27 & SHREC'17 L4 & 28 & Causal & KAR-Sys.B vs Causal CTR-GCN & -1.22 & -5.12 & [-6.14,-4.11] & $<$0.0001 & 1.0000 & 1.0000 & KAR Superior (95\% CI $<$ -1.50 mm) \\
+28 & SHREC'17 L4 & 28 & Causal & KAR-Sys.B vs Causal BlockGCN & -3.18 & -7.72 & [-8.89,-6.54] & $<$0.0001 & 1.0000 & 1.0000 & KAR Superior (95\% CI $<$ -1.50 mm) \\
+29 & SHREC'17 L4 & 28 & Causal & KAR-Sys.B vs Causal SAITS & -4.25 & -9.01 & [-10.10,-7.93] & $<$0.0001 & 1.0000 & 1.0000 & KAR Superior (95\% CI $<$ -1.50 mm) \\
+30 & SHREC'17 L4 & 28 & Causal & KAR-Sys.B vs Forward 2x2 Kalman & -12.05 & -17.04 & [-18.58,-15.49] & $<$0.0001 & 1.0000 & 1.0000 & KAR Superior (95\% CI $<$ -1.50 mm) \\
+31 & SHREC'17 L4 & 28 & Offline & KAR-Sys.A vs Fair BlockGCN & -0.08 & -0.11 & [-0.24,+0.02] & 0.3633 & 0.0000 & 0.0000 & Equivalent within $\pm$1.50 mm \\
+32 & SHREC'17 L4 & 28 & Offline & KAR-Sys.A vs Fair CTR-GCN & -0.43 & -0.51 & [-0.68,-0.34] & $<$0.0001 & 0.0000 & 0.5661 & Equivalent within $\pm$1.50 mm \\
+33 & SHREC'17 L4 & 28 & Offline & KAR-Sys.A vs Fair SAITS & -0.59 & -0.61 & [-0.75,-0.47] & $<$0.0001 & 0.0000 & 0.9376 & Equivalent within $\pm$1.50 mm \\
+34 & SHREC'17 L4 & 28 & Offline & KAR-Sys.A vs Fair Hernandez & -0.83 & -1.01 & [-1.17,-0.86] & $<$0.0001 & 0.0000 & 1.0000 & Equivalent within $\pm$1.50 mm \\
+35 & SHREC'17 L4 & 28 & Offline & KAR-Sys.A vs RTS Kalman Smoother & -2.59 & -3.16 & [-3.61,-2.70] & $<$0.0001 & 1.0000 & 1.0000 & KAR Superior (95\% CI $<$ -1.50 mm) \\
+36 & SHREC'17 L4 & 28 & Offline+PiKin & KAR-Sys.A+Pi\_kin vs BlockGCN+Pi\_kin & -0.18 & -0.36 & [-0.51,-0.22] & 0.0003 & 0.0000 & 0.0297 & Equivalent within $\pm$1.50 mm \\
+37 & SHREC'17 L4 & 28 & Offline+PiKin & KAR-Sys.A+Pi\_kin vs CTR-GCN+Pi\_kin & -0.35 & -0.53 & [-0.69,-0.36] & $<$0.0001 & 0.0000 & 0.6367 & Equivalent within $\pm$1.50 mm \\
+38 & SHREC'17 L4 & 28 & Offline+PiKin & KAR-Sys.A+Pi\_kin vs SAITS+Pi\_kin & -0.41 & -0.50 & [-0.64,-0.36] & $<$0.0001 & 0.0000 & 0.5057 & Equivalent within $\pm$1.50 mm \\
+39 & SHREC'17 L4 & 28 & Offline+PiKin & KAR-Sys.A+Pi\_kin vs RTS+Pi\_kin & -1.75 & -2.19 & [-2.51,-1.87] & $<$0.0001 & 0.9999 & 1.0000 & KAR Superior (95\% CI $<$ -1.50 mm) \\
+40 & DHG-14/28 L2 & 20 & Causal & KAR-Sys.B vs Causal CTR-GCN & +0.63 & +0.54 & [+0.37,+0.72] & $<$0.0001 & 0.0000 & 0.7042 & Equivalent within $\pm$1.50 mm \\
+\bottomrule
+\end{tabular}%
+}
+
+\newpage
+\section*{Supplementary Table S1 (Continued: Pairs 41--78)}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{rlrllrrrcccl}
+\toprule
+\# & Benchmark & $N$ & Regime & Comparison & 5-Seed $\Delta$ & OOF $\Delta$ & 95\% CI (mm) & $p_{\mathrm{Holm}}$ & $p_{\mathrm{TOST},\delta}$ & $p_{\mathrm{TOST}\pm 0.5}$ & Statistical Verdict (at $\delta_{\mathrm{sens}}$) \\
+\midrule
+41 & DHG-14/28 L2 & 20 & Causal & KAR-Sys.B vs Causal BlockGCN & -0.37 & -0.51 & [-0.69,-0.32] & 0.0003 & 0.0000 & 0.5253 & Equivalent within $\pm$1.50 mm \\
+42 & DHG-14/28 L2 & 20 & Causal & KAR-Sys.B vs Causal SAITS & +2.13 & +2.34 & [+2.21,+2.47] & $<$0.0001 & 1.0000 & 1.0000 & Baseline Superior (95\% CI $>$ +1.50 mm) \\
+43 & DHG-14/28 L2 & 20 & Causal & KAR-Sys.B vs Forward 2x2 Kalman & -23.54 & -23.78 & [-25.19,-22.36] & $<$0.0001 & 1.0000 & 1.0000 & KAR Superior (95\% CI $<$ -1.50 mm) \\
+44 & DHG-14/28 L2 & 20 & Offline & KAR-Sys.A vs Fair BlockGCN & -1.30 & -1.29 & [-1.44,-1.15] & $<$0.0001 & 0.0035 & 1.0000 & Equivalent within $\pm$1.50 mm \\
+45 & DHG-14/28 L2 & 20 & Offline & KAR-Sys.A vs Fair CTR-GCN & -1.19 & -1.15 & [-1.30,-1.01] & $<$0.0001 & 0.0000 & 1.0000 & Equivalent within $\pm$1.50 mm \\
+46 & DHG-14/28 L2 & 20 & Offline & KAR-Sys.A vs Fair SAITS & +1.21 & +1.10 & [+1.00,+1.19] & $<$0.0001 & 0.0000 & 1.0000 & Equivalent within $\pm$1.50 mm \\
+47 & DHG-14/28 L2 & 20 & Offline & KAR-Sys.A vs Fair Hernandez & +0.36 & +0.30 & [+0.23,+0.37] & $<$0.0001 & 0.0000 & 0.0000 & Equivalent within $\pm$1.50 mm \\
+48 & DHG-14/28 L2 & 20 & Offline & KAR-Sys.A vs RTS Kalman Smoother & -6.60 & -6.83 & [-7.41,-6.26] & $<$0.0001 & 1.0000 & 1.0000 & KAR Superior (95\% CI $<$ -1.50 mm) \\
+49 & DHG-14/28 L2 & 20 & Offline+PiKin & KAR-Sys.A+Pi\_kin vs BlockGCN+Pi\_kin & -1.02 & -0.99 & [-1.10,-0.88] & $<$0.0001 & 0.0000 & 1.0000 & Equivalent within $\pm$1.50 mm \\
+50 & DHG-14/28 L2 & 20 & Offline+PiKin & KAR-Sys.A+Pi\_kin vs CTR-GCN+Pi\_kin & -0.73 & -0.68 & [-0.76,-0.60] & $<$0.0001 & 0.0000 & 0.9999 & Equivalent within $\pm$1.50 mm \\
+51 & DHG-14/28 L2 & 20 & Offline+PiKin & KAR-Sys.A+Pi\_kin vs SAITS+Pi\_kin & +0.70 & +0.68 & [+0.61,+0.74] & $<$0.0001 & 0.0000 & 1.0000 & Equivalent within $\pm$1.50 mm \\
+52 & DHG-14/28 L2 & 20 & Offline+PiKin & KAR-Sys.A+Pi\_kin vs RTS+Pi\_kin & -3.57 & -3.63 & [-3.98,-3.27] & $<$0.0001 & 1.0000 & 1.0000 & KAR Superior (95\% CI $<$ -1.50 mm) \\
+53 & DHG-14/28 L4 & 20 & Causal & KAR-Sys.B vs Causal CTR-GCN & +0.23 & -0.69 & [-1.03,-0.34] & 0.0082 & 0.0000 & 0.8635 & Equivalent within $\pm$1.50 mm \\
+54 & DHG-14/28 L4 & 20 & Causal & KAR-Sys.B vs Causal BlockGCN & -2.33 & -2.97 & [-3.50,-2.44] & $<$0.0001 & 1.0000 & 1.0000 & KAR Superior (95\% CI $<$ -1.50 mm) \\
+55 & DHG-14/28 L4 & 20 & Causal & KAR-Sys.B vs Causal SAITS & -3.55 & -3.71 & [-4.15,-3.27] & $<$0.0001 & 1.0000 & 1.0000 & KAR Superior (95\% CI $<$ -1.50 mm) \\
+56 & DHG-14/28 L4 & 20 & Causal & KAR-Sys.B vs Forward 2x2 Kalman & -9.77 & -10.62 & [-11.43,-9.82] & $<$0.0001 & 1.0000 & 1.0000 & KAR Superior (95\% CI $<$ -1.50 mm) \\
+57 & DHG-14/28 L4 & 20 & Offline & KAR-Sys.A vs Fair BlockGCN & -0.22 & -0.40 & [-0.52,-0.28] & $<$0.0001 & 0.0000 & 0.0522 & Equivalent within $\pm$1.50 mm \\
+58 & DHG-14/28 L4 & 20 & Offline & KAR-Sys.A vs Fair CTR-GCN & -0.41 & -0.54 & [-0.64,-0.44] & $<$0.0001 & 0.0000 & 0.7996 & Equivalent within $\pm$1.50 mm \\
+59 & DHG-14/28 L4 & 20 & Offline & KAR-Sys.A vs Fair SAITS & -0.51 & -0.55 & [-0.65,-0.45] & $<$0.0001 & 0.0000 & 0.8644 & Equivalent within $\pm$1.50 mm \\
+60 & DHG-14/28 L4 & 20 & Offline & KAR-Sys.A vs Fair Hernandez & -0.77 & -0.84 & [-0.91,-0.76] & $<$0.0001 & 0.0000 & 1.0000 & Equivalent within $\pm$1.50 mm \\
+61 & DHG-14/28 L4 & 20 & Offline & KAR-Sys.A vs RTS Kalman Smoother & -1.82 & -1.84 & [-2.08,-1.60] & $<$0.0001 & 0.9961 & 1.0000 & KAR Superior (95\% CI $<$ -1.50 mm) \\
+62 & DHG-14/28 L4 & 20 & Offline+PiKin & KAR-Sys.A+Pi\_kin vs BlockGCN+Pi\_kin & -0.38 & -0.54 & [-0.63,-0.44] & $<$0.0001 & 0.0000 & 0.7838 & Equivalent within $\pm$1.50 mm \\
+63 & DHG-14/28 L4 & 20 & Offline+PiKin & KAR-Sys.A+Pi\_kin vs CTR-GCN+Pi\_kin & -0.38 & -0.53 & [-0.62,-0.44] & $<$0.0001 & 0.0000 & 0.7557 & Equivalent within $\pm$1.50 mm \\
+64 & DHG-14/28 L4 & 20 & Offline+PiKin & KAR-Sys.A+Pi\_kin vs SAITS+Pi\_kin & -0.36 & -0.45 & [-0.55,-0.35] & $<$0.0001 & 0.0000 & 0.1748 & Equivalent within $\pm$1.50 mm \\
+65 & DHG-14/28 L4 & 20 & Offline+PiKin & KAR-Sys.A+Pi\_kin vs RTS+Pi\_kin & -1.20 & -1.24 & [-1.43,-1.05] & $<$0.0001 & 0.0048 & 1.0000 & Equivalent within $\pm$1.50 mm \\
+66 & LMDHG L4 & 21 & Causal & KAR-Sys.B vs Causal CTR-GCN & +0.19 & +0.31 & [-0.35,+0.96] & 1.0000 & 0.2729 & 0.2729 & No Stat. Diff. (Inconclusive) \\
+67 & LMDHG L4 & 21 & Causal & KAR-Sys.B vs Causal BlockGCN & -2.20 & -2.04 & [-2.82,-1.26] & 0.0005 & 0.9997 & 0.9997 & KAR Superior (95\% CI $<$ -0.50 mm) \\
+68 & LMDHG L4 & 21 & Causal & KAR-Sys.B vs Causal SAITS & +1.01 & +0.79 & [+0.26,+1.32] & 0.0531 & 0.8695 & 0.8695 & No Stat. Diff. (Inconclusive) \\
+69 & LMDHG L4 & 21 & Causal & KAR-Sys.B vs Forward 2x2 Kalman & -4.19 & -4.15 & [-5.51,-2.79] & $<$0.0001 & 1.0000 & 1.0000 & KAR Superior (95\% CI $<$ -0.50 mm) \\
+70 & LMDHG L4 & 21 & Offline & KAR-Sys.A vs Fair BlockGCN & -1.30 & -1.22 & [-1.58,-0.87] & $<$0.0001 & 0.9998 & 0.9998 & KAR Superior (95\% CI $<$ -0.50 mm) \\
+71 & LMDHG L4 & 21 & Offline & KAR-Sys.A vs Fair CTR-GCN & -0.78 & -0.77 & [-1.04,-0.51] & 0.0001 & 0.9791 & 0.9791 & KAR Superior (95\% CI $<$ -0.50 mm) \\
+72 & LMDHG L4 & 21 & Offline & KAR-Sys.A vs Fair SAITS & +0.29 & +0.42 & [+0.21,+0.64] & 0.0087 & 0.2245 & 0.2245 & Baseline Stat. Better (Margin-Inconclusive) \\
+73 & LMDHG L4 & 21 & Offline & KAR-Sys.A vs Fair Hernandez & +0.54 & +0.62 & [+0.45,+0.79] & $<$0.0001 & 0.9233 & 0.9233 & Baseline Stat. Better (Margin-Inconclusive) \\
+74 & LMDHG L4 & 21 & Offline & KAR-Sys.A vs RTS Kalman Smoother & -2.80 & -2.83 & [-4.25,-1.42] & 0.0081 & 0.9987 & 0.9987 & KAR Superior (95\% CI $<$ -0.50 mm) \\
+75 & LMDHG L4 & 21 & Offline+PiKin & KAR-Sys.A+Pi\_kin vs BlockGCN+Pi\_kin & -0.94 & -0.86 & [-1.20,-0.52] & 0.0007 & 0.9812 & 0.9812 & KAR Superior (95\% CI $<$ -0.50 mm) \\
+76 & LMDHG L4 & 21 & Offline+PiKin & KAR-Sys.A+Pi\_kin vs CTR-GCN+Pi\_kin & -0.46 & -0.47 & [-0.71,-0.24] & 0.0081 & 0.4000 & 0.4000 & KAR Stat. Better (Margin-Inconclusive) \\
+77 & LMDHG L4 & 21 & Offline+PiKin & KAR-Sys.A+Pi\_kin vs SAITS+Pi\_kin & +0.43 & +0.51 & [+0.30,+0.73] & 0.0015 & 0.5513 & 0.5513 & Baseline Stat. Better (Margin-Inconclusive) \\
+78 & LMDHG L4 & 21 & Offline+PiKin & KAR-Sys.A+Pi\_kin vs RTS+Pi\_kin & -1.68 & -1.71 & [-3.05,-0.38] & 0.1027 & 0.9634 & 0.9634 & No Stat. Diff. (Inconclusive) \\
+\bottomrule
+\end{tabular}%
+}
+
+\newpage
+\section*{Supplementary Table S2: Complete 54-Row Pure Geometric-Shadow Dual-LMC2 5-Seed Matrix (Part A: Subject-Disjoint)}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllccccl}
+\toprule
+Protocol & Regime & Architecture & Gating Policy & All-21 (mm) & $\Delta$ vs.\ Raw & Geom.\ Shadow & Unoccluded & Status vs.\ 2.03~mm Reg.\ Floor \\
+\midrule
+SubjectDisjoint\_5Fold & Raw & Raw Single-LMC2 (Unfiltered) & None & 20.87$\pm$0.00 & +0.00 & 35.58$\pm$0.00 & 13.82$\pm$0.00 & Reference Raw Stream \\
+SubjectDisjoint\_5Fold & Causal & 1-Euro Causal Filter & None & 26.89$\pm$0.00 & +6.02 & 39.51$\pm$0.00 & 20.84$\pm$0.00 & Degrades Unoccluded Joints vs Raw \\
+SubjectDisjoint\_5Fold & Offline & RTS Kalman Smoother (Offline) & None & 21.82$\pm$0.00 & +0.95 & 36.11$\pm$0.00 & 14.98$\pm$0.00 & Degrades Unoccluded Joints vs Raw \\
+SubjectDisjoint\_5Fold & Causal & Causal Kaufmann ConvAE & Full\_21Joint & 16.91$\pm$0.05 & -3.96 & 20.06$\pm$0.08 & 15.41$\pm$0.09 & Exceeds 2.03mm Registration Floor \\
+SubjectDisjoint\_5Fold & Causal & Causal Kaufmann ConvAE & OracleFree\_SelGate & 18.13$\pm$0.02 & -2.74 & 27.81$\pm$0.08 & 13.49$\pm$0.02 & Exceeds 2.03mm Registration Floor \\
+SubjectDisjoint\_5Fold & Causal & Causal Hernandez ST-TCN & Full\_21Joint & 16.73$\pm$0.07 & -4.14 & 19.73$\pm$0.07 & 15.30$\pm$0.11 & Exceeds 2.03mm Registration Floor \\
+SubjectDisjoint\_5Fold & Causal & Causal Hernandez ST-TCN & OracleFree\_SelGate & 18.06$\pm$0.03 & -2.81 & 27.60$\pm$0.06 & 13.49$\pm$0.02 & Exceeds 2.03mm Registration Floor \\
+SubjectDisjoint\_5Fold & Causal & Causal SAITS (TriMask) & Full\_21Joint & 17.26$\pm$0.11 & -3.61 & 20.60$\pm$0.21 & 15.65$\pm$0.07 & Exceeds 2.03mm Registration Floor \\
+SubjectDisjoint\_5Fold & Causal & Causal SAITS (TriMask) & OracleFree\_SelGate & 18.29$\pm$0.06 & -2.58 & 28.09$\pm$0.16 & 13.59$\pm$0.02 & Exceeds 2.03mm Registration Floor \\
+SubjectDisjoint\_5Fold & Causal & Causal CTR-GCN (LeftPad) & Full\_21Joint & 18.96$\pm$0.24 & -1.91 & 21.53$\pm$0.10 & 17.73$\pm$0.32 & Improves vs Raw (Within 2.03mm Floor) \\
+SubjectDisjoint\_5Fold & Causal & Causal CTR-GCN (LeftPad) & OracleFree\_SelGate & 18.55$\pm$0.04 & -2.32 & 28.85$\pm$0.07 & 13.62$\pm$0.02 & Exceeds 2.03mm Registration Floor \\
+SubjectDisjoint\_5Fold & Causal & Causal BlockGCN (LeftPad) & Full\_21Joint & 19.85$\pm$0.11 & -1.02 & 22.60$\pm$0.06 & 18.54$\pm$0.17 & Improves vs Raw (Within 2.03mm Floor) \\
+SubjectDisjoint\_5Fold & Causal & Causal BlockGCN (LeftPad) & OracleFree\_SelGate & 19.03$\pm$0.03 & -1.84 & 29.76$\pm$0.05 & 13.88$\pm$0.03 & Improves vs Raw (Within 2.03mm Floor) \\
+SubjectDisjoint\_5Fold & Causal & KAR-STGCN Sys.B (Causal) & Full\_21Joint & 20.12$\pm$0.18 & -0.75 & 25.33$\pm$0.28 & 17.62$\pm$0.37 & Improves vs Raw (Within 2.03mm Floor) \\
+SubjectDisjoint\_5Fold & Causal & KAR-STGCN Sys.B (Causal) & OracleFree\_SelGate & 19.76$\pm$0.06 & -1.11 & 31.62$\pm$0.18 & 14.08$\pm$0.02 & Improves vs Raw (Within 2.03mm Floor) \\
+SubjectDisjoint\_5Fold & Offline & Kaufmann ConvAE (3DV'20) & Full\_21Joint & 16.87$\pm$0.04 & -4.00 & 19.85$\pm$0.05 & 15.44$\pm$0.05 & Exceeds 2.03mm Registration Floor \\
+SubjectDisjoint\_5Fold & Offline & Kaufmann ConvAE (3DV'20) & OracleFree\_SelGate & 18.09$\pm$0.02 & -2.78 & 27.68$\pm$0.04 & 13.50$\pm$0.02 & Exceeds 2.03mm Registration Floor \\
+SubjectDisjoint\_5Fold & Offline & Hernandez ST-Inp (ICCV'19) & Full\_21Joint & 16.71$\pm$0.06 & -4.16 & 19.65$\pm$0.09 & 15.30$\pm$0.06 & Exceeds 2.03mm Registration Floor \\
+SubjectDisjoint\_5Fold & Offline & Hernandez ST-Inp (ICCV'19) & OracleFree\_SelGate & 18.05$\pm$0.02 & -2.82 & 27.55$\pm$0.06 & 13.50$\pm$0.02 & Exceeds 2.03mm Registration Floor \\
+SubjectDisjoint\_5Fold & Offline & SAITS Transformer (Fair) & Full\_21Joint & 17.30$\pm$0.10 & -3.57 & 20.68$\pm$0.20 & 15.67$\pm$0.08 & Exceeds 2.03mm Registration Floor \\
+SubjectDisjoint\_5Fold & Offline & SAITS Transformer (Fair) & OracleFree\_SelGate & 18.30$\pm$0.07 & -2.57 & 28.13$\pm$0.18 & 13.59$\pm$0.03 & Exceeds 2.03mm Registration Floor \\
+SubjectDisjoint\_5Fold & Offline & CTR-GCN (Fair Carrier+V) & Full\_21Joint & 18.81$\pm$0.14 & -2.06 & 21.15$\pm$0.14 & 17.69$\pm$0.16 & Exceeds 2.03mm Registration Floor \\
+SubjectDisjoint\_5Fold & Offline & CTR-GCN (Fair Carrier+V) & OracleFree\_SelGate & 18.44$\pm$0.06 & -2.43 & 28.57$\pm$0.16 & 13.59$\pm$0.01 & Exceeds 2.03mm Registration Floor \\
+SubjectDisjoint\_5Fold & Offline & BlockGCN (Fair Carrier+V) & Full\_21Joint & 19.59$\pm$0.13 & -1.28 & 22.29$\pm$0.11 & 18.30$\pm$0.14 & Improves vs Raw (Within 2.03mm Floor) \\
+SubjectDisjoint\_5Fold & Offline & BlockGCN (Fair Carrier+V) & OracleFree\_SelGate & 18.92$\pm$0.04 & -1.95 & 29.51$\pm$0.09 & 13.85$\pm$0.02 & Improves vs Raw (Within 2.03mm Floor) \\
+SubjectDisjoint\_5Fold & Offline & KAR-STGCN Sys.A (Offline) & Full\_21Joint & 19.66$\pm$0.28 & -1.21 & 24.79$\pm$0.15 & 17.21$\pm$0.48 & Improves vs Raw (Within 2.03mm Floor) \\
+SubjectDisjoint\_5Fold & Offline & KAR-STGCN Sys.A (Offline) & OracleFree\_SelGate & 19.58$\pm$0.01 & -1.29 & 31.19$\pm$0.07 & 14.02$\pm$0.04 & Improves vs Raw (Within 2.03mm Floor) \\
+\bottomrule
+\end{tabular}%
+}
+
+\vspace{0.8em}
+\section*{Supplementary Table S2 (Continued — Part B: Leave-Posture-Out Unseen Poses)}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllccccl}
+\toprule
+Protocol & Regime & Architecture & Gating Policy & All-21 (mm) & $\Delta$ vs.\ Raw & Geom.\ Shadow & Unoccluded & Status vs.\ 2.03~mm Reg.\ Floor \\
+\midrule
+LeavePostureOut\_UnseenPoses & Raw & Raw Single-LMC2 (Unfiltered) & None & 20.87$\pm$0.00 & +0.00 & 35.58$\pm$0.00 & 13.82$\pm$0.00 & Reference Raw Stream \\
+LeavePostureOut\_UnseenPoses & Causal & 1-Euro Causal Filter & None & 26.89$\pm$0.00 & +6.02 & 39.51$\pm$0.00 & 20.84$\pm$0.00 & Degrades Unoccluded Joints vs Raw \\
+LeavePostureOut\_UnseenPoses & Offline & RTS Kalman Smoother (Offline) & None & 21.82$\pm$0.00 & +0.95 & 36.11$\pm$0.00 & 14.98$\pm$0.00 & Degrades Unoccluded Joints vs Raw \\
+LeavePostureOut\_UnseenPoses & Causal & Causal Kaufmann ConvAE & Full\_21Joint & 19.26$\pm$0.17 & -1.61 & 24.68$\pm$0.30 & 16.67$\pm$0.13 & Improves vs Raw (Within 2.03mm Floor) \\
+LeavePostureOut\_UnseenPoses & Causal & Causal Kaufmann ConvAE & OracleFree\_SelGate & 19.39$\pm$0.04 & -1.48 & 31.13$\pm$0.16 & 13.77$\pm$0.02 & Improves vs Raw (Within 2.03mm Floor) \\
+LeavePostureOut\_UnseenPoses & Causal & Causal Hernandez ST-TCN & Full\_21Joint & 19.20$\pm$0.14 & -1.67 & 24.26$\pm$0.31 & 16.77$\pm$0.16 & Improves vs Raw (Within 2.03mm Floor) \\
+LeavePostureOut\_UnseenPoses & Causal & Causal Hernandez ST-TCN & OracleFree\_SelGate & 19.37$\pm$0.07 & -1.50 & 31.03$\pm$0.20 & 13.78$\pm$0.02 & Improves vs Raw (Within 2.03mm Floor) \\
+LeavePostureOut\_UnseenPoses & Causal & Causal SAITS (TriMask) & Full\_21Joint & 19.26$\pm$0.14 & -1.61 & 24.75$\pm$0.23 & 16.63$\pm$0.15 & Improves vs Raw (Within 2.03mm Floor) \\
+LeavePostureOut\_UnseenPoses & Causal & Causal SAITS (TriMask) & OracleFree\_SelGate & 19.49$\pm$0.06 & -1.38 & 31.26$\pm$0.23 & 13.84$\pm$0.04 & Improves vs Raw (Within 2.03mm Floor) \\
+LeavePostureOut\_UnseenPoses & Causal & Causal CTR-GCN (LeftPad) & Full\_21Joint & 20.67$\pm$0.29 & -0.20 & 25.47$\pm$0.50 & 18.37$\pm$0.45 & Improves vs Raw (Within 2.03mm Floor) \\
+LeavePostureOut\_UnseenPoses & Causal & Causal CTR-GCN (LeftPad) & OracleFree\_SelGate & 19.63$\pm$0.11 & -1.24 & 31.64$\pm$0.35 & 13.87$\pm$0.02 & Improves vs Raw (Within 2.03mm Floor) \\
+LeavePostureOut\_UnseenPoses & Causal & Causal BlockGCN (LeftPad) & Full\_21Joint & 20.95$\pm$0.15 & +0.08 & 24.95$\pm$0.17 & 19.04$\pm$0.20 & Degrades Unoccluded Joints vs Raw \\
+LeavePostureOut\_UnseenPoses & Causal & Causal BlockGCN (LeftPad) & OracleFree\_SelGate & 19.73$\pm$0.07 & -1.14 & 31.61$\pm$0.17 & 14.04$\pm$0.02 & Improves vs Raw (Within 2.03mm Floor) \\
+LeavePostureOut\_UnseenPoses & Causal & KAR-STGCN Sys.B (Causal) & Full\_21Joint & 21.23$\pm$0.32 & +0.36 & 27.67$\pm$0.50 & 18.15$\pm$0.36 & Degrades Unoccluded Joints vs Raw \\
+LeavePostureOut\_UnseenPoses & Causal & KAR-STGCN Sys.B (Causal) & OracleFree\_SelGate & 20.41$\pm$0.15 & -0.46 & 33.29$\pm$0.42 & 14.23$\pm$0.06 & Improves vs Raw (Within 2.03mm Floor) \\
+LeavePostureOut\_UnseenPoses & Offline & Kaufmann ConvAE (3DV'20) & Full\_21Joint & 19.28$\pm$0.14 & -1.59 & 24.54$\pm$0.10 & 16.76$\pm$0.24 & Improves vs Raw (Within 2.03mm Floor) \\
+LeavePostureOut\_UnseenPoses & Offline & Kaufmann ConvAE (3DV'20) & OracleFree\_SelGate & 19.37$\pm$0.03 & -1.50 & 31.16$\pm$0.10 & 13.72$\pm$0.02 & Improves vs Raw (Within 2.03mm Floor) \\
+LeavePostureOut\_UnseenPoses & Offline & Hernandez ST-Inp (ICCV'19) & Full\_21Joint & 19.17$\pm$0.11 & -1.70 & 24.13$\pm$0.16 & 16.79$\pm$0.12 & Improves vs Raw (Within 2.03mm Floor) \\
+LeavePostureOut\_UnseenPoses & Offline & Hernandez ST-Inp (ICCV'19) & OracleFree\_SelGate & 19.31$\pm$0.05 & -1.56 & 30.88$\pm$0.16 & 13.77$\pm$0.01 & Improves vs Raw (Within 2.03mm Floor) \\
+LeavePostureOut\_UnseenPoses & Offline & SAITS Transformer (Fair) & Full\_21Joint & 19.13$\pm$0.17 & -1.74 & 24.70$\pm$0.24 & 16.46$\pm$0.26 & Improves vs Raw (Within 2.03mm Floor) \\
+LeavePostureOut\_UnseenPoses & Offline & SAITS Transformer (Fair) & OracleFree\_SelGate & 19.43$\pm$0.08 & -1.44 & 31.15$\pm$0.16 & 13.81$\pm$0.05 & Improves vs Raw (Within 2.03mm Floor) \\
+LeavePostureOut\_UnseenPoses & Offline & CTR-GCN (Fair Carrier+V) & Full\_21Joint & 20.55$\pm$0.16 & -0.32 & 25.29$\pm$0.29 & 18.28$\pm$0.19 & Improves vs Raw (Within 2.03mm Floor) \\
+LeavePostureOut\_UnseenPoses & Offline & CTR-GCN (Fair Carrier+V) & OracleFree\_SelGate & 19.59$\pm$0.08 & -1.28 & 31.58$\pm$0.26 & 13.84$\pm$0.05 & Improves vs Raw (Within 2.03mm Floor) \\
+LeavePostureOut\_UnseenPoses & Offline & BlockGCN (Fair Carrier+V) & Full\_21Joint & 20.77$\pm$0.26 & -0.10 & 24.67$\pm$0.19 & 18.90$\pm$0.36 & Improves vs Raw (Within 2.03mm Floor) \\
+LeavePostureOut\_UnseenPoses & Offline & BlockGCN (Fair Carrier+V) & OracleFree\_SelGate & 19.64$\pm$0.12 & -1.23 & 31.44$\pm$0.31 & 13.99$\pm$0.04 & Improves vs Raw (Within 2.03mm Floor) \\
+LeavePostureOut\_UnseenPoses & Offline & KAR-STGCN Sys.A (Offline) & Full\_21Joint & 20.96$\pm$0.19 & +0.09 & 27.31$\pm$0.18 & 17.91$\pm$0.30 & Degrades Unoccluded Joints vs Raw \\
+LeavePostureOut\_UnseenPoses & Offline & KAR-STGCN Sys.A (Offline) & OracleFree\_SelGate & 20.29$\pm$0.04 & -0.58 & 33.01$\pm$0.10 & 14.19$\pm$0.05 & Improves vs Raw (Within 2.03mm Floor) \\
+\bottomrule
+\end{tabular}%
+}
+
+\newpage
+\section*{Supplementary Table S3: Complete 50-Row Fair Regime-Matched Post-.bvh Metrology (LMDHG 60 Hz \& SHREC'17 30 Hz)}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllrrrrrrrr}
+\toprule
+Dataset & Pipeline & $SO(3)$ Filter & $\mathrm{MPJPE}_{\mathrm{miss}}$ & $\mathrm{MPJPE}_{\mathrm{all}}$ & GT-FK All & IK-Res & Ang-Jit ($\mathrm{deg/s^2}$) & $\mathrm{RotPop}_{99}$ & $\mathrm{SubjBVR}_{12\%}$ & $\mathrm{ClinAVR}$ \\
+\midrule
+LMDHG\_RigidIR\_ & Clean Reference Stream & none & 0.00 & 0.00 & 3.30 & 6.36 & 7,878.9 & 23.63 & 2.46\% & 0.00\% \\
+LMDHG\_RigidIR\_ & Corrupted / Raw Input & none & 199.52 & 60.16 & 51.31 & 33.86 & 156,160.8 & 142.05 & 89.21\% & 4.51\% \\
+LMDHG\_RigidIR\_ & 1-Euro Causal Filter & none & 43.05 & 19.62 & 19.46 & 7.70 & 37,710.7 & 53.69 & 34.47\% & 2.65\% \\
+LMDHG\_RigidIR\_ & Forward 2x2 Kalman (Raw BVH) & none & 36.45 & 13.98 & 15.21 & 9.43 & 155,463.9 & 139.74 & 63.92\% & 13.25\% \\
+LMDHG\_RigidIR\_ & Forward 2x2 Kalman + SoftPi + Causal SO(3) & causal\_so3 & 34.72 & 13.22 & 15.56 & 8.63 & 60,260.5 & 61.14 & 43.44\% & 8.01\% \\
+LMDHG\_RigidIR\_ & Causal CTR-GCN (Raw BVH) & none & 32.02 & 12.73 & 14.35 & 8.31 & 157,799.8 & 140.92 & 63.01\% & 18.31\% \\
+LMDHG\_RigidIR\_ & Causal CTR-GCN + SoftPi + Causal SO(3) & causal\_so3 & 30.89 & 12.14 & 14.54 & 7.16 & 61,707.9 & 63.47 & 40.35\% & 14.97\% \\
+LMDHG\_RigidIR\_ & Causal BlockGCN (Raw BVH) & none & 34.29 & 13.37 & 14.90 & 8.47 & 157,549.2 & 140.86 & 62.29\% & 16.79\% \\
+LMDHG\_RigidIR\_ & Causal BlockGCN + SoftPi + Causal SO(3) & causal\_so3 & 33.10 & 12.77 & 15.22 & 7.21 & 61,538.5 & 63.44 & 39.81\% & 13.33\% \\
+LMDHG\_RigidIR\_ & Causal SAITS (Raw BVH) & none & 31.48 & 12.57 & 14.28 & 8.33 & 162,306.9 & 140.86 & 62.85\% & 14.83\% \\
+LMDHG\_RigidIR\_ & Causal SAITS + SoftPi + Causal SO(3) & causal\_so3 & 30.61 & 12.06 & 14.52 & 7.34 & 63,808.8 & 64.17 & 40.63\% & 10.99\% \\
+LMDHG\_RigidIR\_ & KAR-STGCN Sys.B (Raw BVH) & none & 32.21 & 12.78 & 14.75 & 8.67 & 161,940.8 & 142.48 & 65.01\% & 17.56\% \\
+LMDHG\_RigidIR\_ & KAR-STGCN Sys.B + SoftPi\_kin & none & 31.45 & 12.30 & 13.96 & 5.12 & 155,482.1 & 136.19 & 42.86\% & 13.90\% \\
+LMDHG\_RigidIR\_ & KAR-STGCN Sys.B + SoftPi + Causal SO(3) & causal\_so3 & 31.45 & 12.30 & 15.05 & 7.68 & 63,459.2 & 64.47 & 42.86\% & 13.90\% \\
+LMDHG\_RigidIR\_ & RTS Kalman Smoother (Raw BVH) & none & 20.15 & 8.55 & 9.89 & 7.29 & 40,528.7 & 51.90 & 54.25\% & 7.55\% \\
+LMDHG\_RigidIR\_ & RTS Kalman + SoftPi + Offline SO(3) & offline\_so3 & 18.95 & 8.14 & 10.06 & 5.72 & 11,340.4 & 26.21 & 32.89\% & 6.14\% \\
+LMDHG\_RigidIR\_ & CTR-GCN (Raw BVH) & none & 18.21 & 8.82 & 10.54 & 7.42 & 152,593.7 & 137.08 & 54.96\% & 8.98\% \\
+LMDHG\_RigidIR\_ & CTR-GCN + SoftPi + Offline SO(3) & offline\_so3 & 17.46 & 8.34 & 10.43 & 6.87 & 27,101.4 & 32.35 & 32.00\% & 7.84\% \\
+LMDHG\_RigidIR\_ & BlockGCN (Raw BVH) & none & 18.67 & 8.95 & 10.63 & 7.36 & 152,165.7 & 137.04 & 54.44\% & 8.03\% \\
+LMDHG\_RigidIR\_ & BlockGCN + SoftPi + Offline SO(3) & offline\_so3 & 17.91 & 8.46 & 10.48 & 6.79 & 26,984.1 & 32.15 & 31.59\% & 7.08\% \\
+LMDHG\_RigidIR\_ & SAITS Transformer (Raw BVH) & none & 17.00 & 8.48 & 10.27 & 7.47 & 153,948.8 & 136.56 & 55.13\% & 7.48\% \\
+LMDHG\_RigidIR\_ & SAITS + SoftPi + Offline SO(3) & offline\_so3 & 16.41 & 8.04 & 10.19 & 7.07 & 27,192.2 & 31.89 & 32.16\% & 6.29\% \\
+LMDHG\_RigidIR\_ & KAR-STGCN Sys.A (Raw BVH) & none & 17.40 & 8.59 & 10.43 & 7.40 & 155,436.1 & 137.50 & 55.81\% & 8.32\% \\
+LMDHG\_RigidIR\_ & KAR-STGCN Sys.A + SoftPi\_kin & none & 16.83 & 8.16 & 9.74 & 4.62 & 149,035.2 & 130.61 & 32.87\% & 6.80\% \\
+LMDHG\_RigidIR\_ & KAR-STGCN Sys.A + SoftPi + Offline SO(3) & offline\_so3 & 16.83 & 8.16 & 10.32 & 6.94 & 27,545.3 & 32.25 & 32.87\% & 6.80\% \\
+\midrule
+SHREC17\_Depth\_ & Clean Reference Stream & none & 0.00 & 0.00 & 16.57 & 16.57 & 9,193.7 & 76.81 & 59.04\% & 6.41\% \\
+SHREC17\_Depth\_ & Corrupted / Raw Input & none & 681.17 & 195.57 & 168.78 & 87.12 & 30,644.7 & 126.35 & 92.62\% & 3.09\% \\
+SHREC17\_Depth\_ & 1-Euro Causal Filter & none & 62.20 & 24.65 & 31.88 & 18.20 & 11,905.1 & 75.34 & 65.04\% & 10.11\% \\
+SHREC17\_Depth\_ & Forward 2x2 Kalman (Raw BVH) & none & 50.01 & 17.75 & 27.36 & 18.74 & 30,843.8 & 125.71 & 72.33\% & 13.96\% \\
+SHREC17\_Depth\_ & Forward 2x2 Kalman + SoftPi + Causal SO(3) & causal\_so3 & 48.02 & 18.80 & 26.81 & 13.60 & 12,876.8 & 70.65 & 55.04\% & 13.70\% \\
+SHREC17\_Depth\_ & Causal CTR-GCN (Raw BVH) & none & 37.93 & 14.35 & 24.86 & 17.15 & 31,837.9 & 126.41 & 68.86\% & 17.67\% \\
+SHREC17\_Depth\_ & Causal CTR-GCN + SoftPi + Causal SO(3) & causal\_so3 & 38.04 & 15.98 & 24.10 & 12.79 & 13,343.5 & 70.80 & 47.82\% & 17.79\% \\
+SHREC17\_Depth\_ & Causal BlockGCN (Raw BVH) & none & 40.86 & 15.18 & 25.71 & 17.05 & 31,988.9 & 125.62 & 67.48\% & 14.41\% \\
+SHREC17\_Depth\_ & Causal BlockGCN + SoftPi + Causal SO(3) & causal\_so3 & 41.24 & 16.89 & 25.12 & 12.91 & 13,454.8 & 71.36 & 46.11\% & 16.64\% \\
+SHREC17\_Depth\_ & Causal SAITS (Raw BVH) & none & 41.90 & 15.47 & 25.79 & 17.23 & 31,877.3 & 125.09 & 69.38\% & 15.67\% \\
+SHREC17\_Depth\_ & Causal SAITS + SoftPi + Causal SO(3) & causal\_so3 & 41.86 & 17.06 & 25.16 & 12.93 & 13,344.3 & 70.63 & 48.58\% & 16.04\% \\
+SHREC17\_Depth\_ & KAR-STGCN Sys.B (Raw BVH) & none & 32.39 & 12.79 & 23.40 & 17.42 & 32,419.7 & 126.98 & 70.20\% & 17.62\% \\
+SHREC17\_Depth\_ & KAR-STGCN Sys.B + SoftPi\_kin & none & 32.49 & 14.42 & 21.23 & 10.28 & 32,648.5 & 140.12 & 49.47\% & 17.49\% \\
+SHREC17\_Depth\_ & KAR-STGCN Sys.B + SoftPi + Causal SO(3) & causal\_so3 & 32.49 & 14.42 & 22.72 & 13.07 & 13,632.1 & 71.25 & 49.47\% & 17.49\% \\
+SHREC17\_Depth\_ & RTS Kalman Smoother (Raw BVH) & none & 21.96 & 9.39 & 20.47 & 17.13 & 8,614.8 & 56.95 & 67.76\% & 11.86\% \\
+SHREC17\_Depth\_ & RTS Kalman + SoftPi + Offline SO(3) & offline\_so3 & 22.06 & 11.28 & 19.32 & 11.54 & 2,781.9 & 34.84 & 48.46\% & 13.50\% \\
+SHREC17\_Depth\_ & CTR-GCN (Raw BVH) & none & 19.55 & 9.17 & 20.34 & 16.98 & 30,475.9 & 120.16 & 66.75\% & 12.34\% \\
+SHREC17\_Depth\_ & CTR-GCN + SoftPi + Offline SO(3) & offline\_so3 & 20.36 & 11.00 & 19.49 & 12.86 & 6,190.3 & 42.01 & 45.88\% & 14.46\% \\
+SHREC17\_Depth\_ & BlockGCN (Raw BVH) & none & 19.13 & 9.05 & 20.28 & 16.92 & 30,761.7 & 120.47 & 65.17\% & 9.84\% \\
+SHREC17\_Depth\_ & BlockGCN + SoftPi + Offline SO(3) & offline\_so3 & 20.11 & 10.93 & 19.43 & 12.87 & 6,216.3 & 41.87 & 45.03\% & 13.21\% \\
+SHREC17\_Depth\_ & SAITS Transformer (Raw BVH) & none & 19.58 & 9.18 & 20.34 & 16.97 & 30,479.0 & 119.21 & 66.40\% & 11.36\% \\
+SHREC17\_Depth\_ & SAITS + SoftPi + Offline SO(3) & offline\_so3 & 20.39 & 11.01 & 19.50 & 12.86 & 6,163.5 & 41.58 & 45.81\% & 13.52\% \\
+SHREC17\_Depth\_ & KAR-STGCN Sys.A (Raw BVH) & none & 19.13 & 9.06 & 20.22 & 16.90 & 30,977.3 & 120.42 & 66.41\% & 11.63\% \\
+SHREC17\_Depth\_ & KAR-STGCN Sys.A + SoftPi\_kin & none & 19.97 & 10.89 & 18.06 & 10.13 & 31,206.2 & 135.88 & 45.70\% & 13.41\% \\
+SHREC17\_Depth\_ & KAR-STGCN Sys.A + SoftPi + Offline SO(3) & offline\_so3 & 19.97 & 10.89 & 19.39 & 12.85 & 6,249.3 & 41.63 & 45.70\% & 13.41\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{document}

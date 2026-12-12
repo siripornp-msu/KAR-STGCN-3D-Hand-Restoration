@@ -1,0 +1,4787 @@
+{
+  "generated_at_utc": "2026-12-12T15:43:43.983917+00:00",
+  "principle": "Zero Estimation / 100% Real Execution",
+  "csv_audits": [
+    {
+      "file": "baseline_v5_snapshot\\superseded_v5_csv_archive\\v5_step4_duallmc2_selective_shadow_5seed.csv",
+      "sha256": "3977542329137429de30d914dc4c766d3b8ef8d8b0320ede1715fa7720dbfb1e",
+      "rows": 54,
+      "cols": 13,
+      "nan_cells": 66,
+      "inf_cells": 0,
+      "numeric_columns_audited": 9,
+      "column_stats": {
+        "N_Seeds": {
+          "count": 54,
+          "mean": 4.555555555555555,
+          "sd": 1.2688825371490309,
+          "min": 1.0,
+          "max": 5.0
+        },
+        "All21_Mean": {
+          "count": 54,
+          "mean": 19.577962962962964,
+          "sd": 1.8969313646982486,
+          "min": 16.71,
+          "max": 26.89
+        },
+        "All21_SD": {
+          "count": 54,
+          "mean": 0.09462962962962963,
+          "sd": 0.0799696395919352,
+          "min": 0.0,
+          "max": 0.32
+        },
+        "Shadow_Mean": {
+          "count": 54,
+          "mean": 27.937407407407406,
+          "sd": 5.056842621892202,
+          "min": 19.65,
+          "max": 39.51
+        },
+        "Shadow_SD": {
+          "count": 54,
+          "mean": 0.15796296296296297,
+          "sd": 0.11905888236624973,
+          "min": 0.0,
+          "max": 0.5
+        },
+        "Unocc_Mean": {
+          "count": 54,
+          "mean": 15.572592592592592,
+          "sd": 2.0816087620959567,
+          "min": 13.49,
+          "max": 20.84
+        },
+        "Unocc_SD": {
+          "count": 54,
+          "mean": 0.10537037037037038,
+          "sd": 0.12569374225222857,
+          "min": 0.0,
+          "max": 0.48
+        },
+        "F1_17_Mean": {
+          "count": 24,
+          "mean": 81.4175,
+          "sd": 1.0441982570374275,
+          "min": 79.46,
+          "max": 83.49
+        },
+        "F1_17_SD": {
+          "count": 24,
+          "mean": 0.8708333333333332,
+          "sd": 0.4135205863827324,
+          "min": 0.44,
+          "max": 1.98
+        }
+      }
+    },
+    {
+      "file": "baseline_v5_snapshot\\superseded_v5_csv_archive\\v5_step5_nonselective_paired_tost_table6.csv",
+      "sha256": "594d36505ccbab93b3e914122c491efaca4ab5eb90158863810865b0b98a6886",
+      "rows": 27,
+      "cols": 15,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 9,
+      "column_stats": {
+        "N_Subjects": {
+          "count": 27,
+          "mean": 24.40740740740741,
+          "sd": 3.8155477402863878,
+          "min": 20.0,
+          "max": 28.0
+        },
+        "Delta_Mean_mm": {
+          "count": 27,
+          "mean": -1.8182962962962963,
+          "sd": 3.878099046765595,
+          "min": -15.41,
+          "max": 2.516
+        },
+        "CI95_Lo_mm": {
+          "count": 27,
+          "mean": -2.243814814814815,
+          "sd": 4.363513466471688,
+          "min": -17.338,
+          "max": 2.349
+        },
+        "CI95_Hi_mm": {
+          "count": 27,
+          "mean": -1.3927037037037042,
+          "sd": 3.406850596336004,
+          "min": -13.483,
+          "max": 2.682
+        },
+        "p_paired_t_Holm": {
+          "count": 27,
+          "mean": 0.0213347037037037,
+          "sd": 0.05483051401771912,
+          "min": 0.0,
+          "max": 0.170292
+        },
+        "p_Wilcoxon_raw": {
+          "count": 27,
+          "mean": 0.012014703703703706,
+          "sd": 0.03511617960188592,
+          "min": 0.0,
+          "max": 0.137518
+        },
+        "Sensor_Margin_mm": {
+          "count": 27,
+          "mean": 1.2407407407407407,
+          "sd": 0.44657608470472243,
+          "min": 0.5,
+          "max": 1.5
+        },
+        "p_TOST_SensorMargin": {
+          "count": 27,
+          "mean": 0.485107037037037,
+          "sd": 0.4803168082742954,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "p_TOST_Strict0p50": {
+          "count": 27,
+          "mean": 0.7525587037037037,
+          "sd": 0.3752375483594784,
+          "min": 0.0,
+          "max": 1.0
+        }
+      }
+    },
+    {
+      "file": "baseline_v5_snapshot\\superseded_v5_csv_archive\\v5_step5_reconciled_o1_and_engine_io_latency.csv",
+      "sha256": "7461c04baaf7d459e11af428707a85ba2b4579f57f3e456937dfbfaf02e291b3",
+      "rows": 7,
+      "cols": 9,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 5,
+      "column_stats": {
+        "Mean_ms": {
+          "count": 7,
+          "mean": 14.132714285714286,
+          "sd": 15.714267845011484,
+          "min": 4.912,
+          "max": 48.068
+        },
+        "SD_ms": {
+          "count": 7,
+          "mean": 4.289,
+          "sd": 5.197056699068553,
+          "min": 0.516,
+          "max": 15.299
+        },
+        "P50_ms": {
+          "count": 7,
+          "mean": 12.329000000000004,
+          "sd": 14.128985384662268,
+          "min": 3.358,
+          "max": 42.493
+        },
+        "P99_ms": {
+          "count": 7,
+          "mean": 26.836000000000002,
+          "sd": 30.302742252146093,
+          "min": 8.498,
+          "max": 86.728
+        },
+        "Throughput_Hz": {
+          "count": 7,
+          "mean": 128.65714285714287,
+          "sd": 71.89056166940732,
+          "min": 20.8,
+          "max": 203.6
+        }
+      }
+    },
+    {
+      "file": "baseline_v5_snapshot\\superseded_v5_csv_archive\\v5_step5_true_bvh_retargeting_metrology.csv",
+      "sha256": "4571309037b87f8c3d401775b8e1b7a8d0e1b73bcc5d257a35421fb4c1be7c54",
+      "rows": 54,
+      "cols": 13,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 10,
+      "column_stats": {
+        "MPJPE_miss_mm": {
+          "count": 54,
+          "mean": 42.41592592592592,
+          "sd": 92.40202630953294,
+          "min": 0.0,
+          "max": 681.17
+        },
+        "MPJPE_all_mm": {
+          "count": 54,
+          "mean": 19.66333333333333,
+          "sd": 25.70522500296059,
+          "min": 0.0,
+          "max": 195.57
+        },
+        "PreBVH_3D_BL_Flicker_mm": {
+          "count": 54,
+          "mean": 3.297407407407407,
+          "sd": 1.9305237095543897,
+          "min": 0.148,
+          "max": 11.399
+        },
+        "PostBVH_FK_BL_Flicker_mm": {
+          "count": 54,
+          "mean": 0.0,
+          "sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "BVH_IK_Fit_Residual_mm": {
+          "count": 54,
+          "mean": 12.717222222222224,
+          "sd": 11.795880863501123,
+          "min": 4.43,
+          "max": 87.12
+        },
+        "BVH_SO3_AngJitter_deg_s2": {
+          "count": 54,
+          "mean": 71168.81481481482,
+          "sd": 62325.69754616169,
+          "min": 7878.9,
+          "max": 165821.9
+        },
+        "BVH_RotPop_P99_deg": {
+          "count": 54,
+          "mean": 114.37351851851854,
+          "sd": 33.25201495709994,
+          "min": 23.63,
+          "max": 142.48
+        },
+        "BVH_Capsule_SelfPen_pct": {
+          "count": 54,
+          "mean": 1.5596296296296297,
+          "sd": 0.5121098163589339,
+          "min": 0.32,
+          "max": 2.35
+        },
+        "Subj_BVR_12pct": {
+          "count": 54,
+          "mean": 50.76425925925925,
+          "sd": 16.687553332750827,
+          "min": 2.46,
+          "max": 92.62
+        },
+        "Clin_IP_AVR_pct": {
+          "count": 54,
+          "mean": 12.296296296296294,
+          "sd": 5.271770779902621,
+          "min": 0.0,
+          "max": 22.21
+        }
+      }
+    },
+    {
+      "file": "baseline_v5_snapshot\\superseded_v6_draft_artifacts\\v6_bvh_accuracy_jitter_pareto.csv",
+      "sha256": "24b9c2828c6a35fe5903c7160ce2892283a0f7d0c1daf88d542d42af329db14a",
+      "rows": 35,
+      "cols": 14,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 10,
+      "column_stats": {
+        "MPJPE_miss_mm": {
+          "count": 35,
+          "mean": 12.418,
+          "sd": 3.745045982596837,
+          "min": 8.48,
+          "max": 22.92
+        },
+        "MPJPE_all_mm": {
+          "count": 35,
+          "mean": 12.418,
+          "sd": 3.745045982596837,
+          "min": 8.48,
+          "max": 22.92
+        },
+        "PostBVH_GT_FK_MPJPE_mm": {
+          "count": 35,
+          "mean": 18.581142857142854,
+          "sd": 6.875622226999049,
+          "min": 10.45,
+          "max": 31.99
+        },
+        "Self_IK_Fit_Residual_mm": {
+          "count": 35,
+          "mean": 10.716857142857144,
+          "sd": 6.108373120960601,
+          "min": 4.68,
+          "max": 21.45
+        },
+        "PreBVH_3D_BL_Flicker_mm": {
+          "count": 35,
+          "mean": 1.6742571428571429,
+          "sd": 1.466512396266517,
+          "min": 0.547,
+          "max": 4.825
+        },
+        "BVH_SO3_AngJitter_deg_s2": {
+          "count": 35,
+          "mean": 40167.59999999999,
+          "sd": 46379.989517488604,
+          "min": 2019.4,
+          "max": 161940.8
+        },
+        "BVH_RotPop_P99_deg": {
+          "count": 35,
+          "mean": 66.78942857142856,
+          "sd": 38.75740619491948,
+          "min": 24.21,
+          "max": 142.48
+        },
+        "BVH_Capsule_SelfPen_pct": {
+          "count": 35,
+          "mean": 1.6682857142857144,
+          "sd": 0.3472284018124239,
+          "min": 1.13,
+          "max": 2.36
+        },
+        "Subj_BVR_12pct": {
+          "count": 35,
+          "mean": 40.693999999999996,
+          "sd": 17.270736760060185,
+          "min": 19.83,
+          "max": 66.79
+        },
+        "Clin_IP_AVR_pct": {
+          "count": 35,
+          "mean": 6.128285714285714,
+          "sd": 4.069955546595135,
+          "min": 1.13,
+          "max": 12.33
+        }
+      }
+    },
+    {
+      "file": "baseline_v5_snapshot\\superseded_v6_draft_artifacts\\v6_phase2b_5seed_jerkloss_shrec_l4.csv",
+      "sha256": "3703a231232d25073b84b707bcfb5e15e305bace8417bd141e5e6a32ec0515c5",
+      "rows": 8,
+      "cols": 10,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 7,
+      "column_stats": {
+        "Neural_MPJPE_miss_Mean": {
+          "count": 8,
+          "mean": 29.6675,
+          "sd": 10.944797524721182,
+          "min": 19.22,
+          "max": 42.1
+        },
+        "Neural_MPJPE_miss_SD": {
+          "count": 8,
+          "mean": 0.39375000000000004,
+          "sd": 0.7420423072266741,
+          "min": 0.07,
+          "max": 2.22
+        },
+        "MacroF1_14_Mean": {
+          "count": 8,
+          "mean": 85.63499999999999,
+          "sd": 1.9155006805383454,
+          "min": 83.21,
+          "max": 87.94
+        },
+        "MacroF1_14_SD": {
+          "count": 8,
+          "mean": 0.945,
+          "sd": 0.5099019513592784,
+          "min": 0.56,
+          "max": 1.97
+        },
+        "PreFilter_AngJitter_Mean": {
+          "count": 8,
+          "mean": 31152.525,
+          "sd": 831.0680043517146,
+          "min": 30231.4,
+          "max": 32415.8
+        },
+        "V6_SoftPi_SO3_MPJPE_miss_Mean": {
+          "count": 8,
+          "mean": 29.7925,
+          "sd": 10.75684864898372,
+          "min": 19.48,
+          "max": 41.7
+        },
+        "V6_SoftPi_SO3_AngJitter_Mean": {
+          "count": 8,
+          "mean": 29165.262500000004,
+          "sd": 878.0000308127235,
+          "min": 28279.1,
+          "max": 30239.0
+        }
+      }
+    },
+    {
+      "file": "baseline_v5_snapshot\\superseded_v6_draft_artifacts\\v6_phase3_internal_kar_ablation.csv",
+      "sha256": "944010cc412b0839da6007e4a54562df167203d266253f9a524e269eda6f81e1",
+      "rows": 35,
+      "cols": 15,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 12,
+      "column_stats": {
+        "Total_Params": {
+          "count": 35,
+          "mean": 488370.65714285715,
+          "sd": 38580.91810570339,
+          "min": 396293.0,
+          "max": 540137.0
+        },
+        "Pose_Backbone_Params": {
+          "count": 35,
+          "mean": 264619.4,
+          "sd": 38540.67487824504,
+          "min": 172571.0,
+          "max": 315903.0
+        },
+        "Cls_Head_Params": {
+          "count": 35,
+          "mean": 223751.25714285715,
+          "sd": 120.57810328412302,
+          "min": 223722.0,
+          "max": 224234.0
+        },
+        "Bridge_RF_Frames": {
+          "count": 35,
+          "mean": 22.485714285714284,
+          "sd": 7.946036483575906,
+          "min": 1.0,
+          "max": 33.0
+        },
+        "Total_RF_Frames": {
+          "count": 35,
+          "mean": 37.68571428571428,
+          "sd": 7.9696904824814006,
+          "min": 17.0,
+          "max": 49.0
+        },
+        "MPJPE_miss_Mean": {
+          "count": 35,
+          "mean": 36.53628571428571,
+          "sd": 6.666407042563697,
+          "min": 20.43,
+          "max": 41.97
+        },
+        "MPJPE_miss_SD": {
+          "count": 35,
+          "mean": 1.476,
+          "sd": 1.0463612018351418,
+          "min": 0.02,
+          "max": 3.4
+        },
+        "Visible_Joint_Drift_mm": {
+          "count": 35,
+          "mean": 5.213628571428572,
+          "sd": 0.4967216693549042,
+          "min": 3.865,
+          "max": 7.057
+        },
+        "MPJPE_all_Mean": {
+          "count": 35,
+          "mean": 12.591999999999999,
+          "sd": 2.1753171506431777,
+          "min": 8.53,
+          "max": 16.38
+        },
+        "MacroF1_14_Mean": {
+          "count": 35,
+          "mean": 85.45142857142858,
+          "sd": 1.2512209163503478,
+          "min": 83.32,
+          "max": 88.21
+        },
+        "MacroF1_14_SD": {
+          "count": 35,
+          "mean": 0.7071428571428572,
+          "sd": 0.36774808695924566,
+          "min": 0.09,
+          "max": 1.63
+        },
+        "Neural_AngJitter_deg_s2": {
+          "count": 35,
+          "mean": 30823.808571428573,
+          "sd": 4847.269071729761,
+          "min": 12105.3,
+          "max": 34013.9
+        }
+      }
+    },
+    {
+      "file": "baseline_v5_snapshot\\superseded_v6_draft_artifacts\\v6_phase4_duallmc2_val_calibrated_gate.csv",
+      "sha256": "fd1390849d758d8174543ee9d0aabb13a71465ac1a213afa5d8b1cc39b85959c",
+      "rows": 13,
+      "cols": 11,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 6,
+      "column_stats": {
+        "All21_MPJPE_mm": {
+          "count": 13,
+          "mean": 21.386923076923075,
+          "sd": 1.7115800916861623,
+          "min": 19.11,
+          "max": 24.37
+        },
+        "Delta_vs_Raw_All21_mm": {
+          "count": 13,
+          "mean": 0.4392307692307692,
+          "sd": 1.7104505329418402,
+          "min": -1.84,
+          "max": 3.42
+        },
+        "SevereShadow_gt25mm_MPJPE": {
+          "count": 13,
+          "mean": 44.291538461538465,
+          "sd": 5.155328709458215,
+          "min": 35.27,
+          "max": 52.13
+        },
+        "CleanVisible_le10mm_MPJPE": {
+          "count": 13,
+          "mean": 8.323076923076924,
+          "sd": 2.9428483498570577,
+          "min": 4.45,
+          "max": 12.87
+        },
+        "BLCE_mm": {
+          "count": 13,
+          "mean": 4.285384615384616,
+          "sd": 1.3189491738034953,
+          "min": 2.72,
+          "max": 6.25
+        },
+        "Jitter_mm_f2": {
+          "count": 13,
+          "mean": 13.565384615384618,
+          "sd": 3.344985339740209,
+          "min": 10.02,
+          "max": 18.65
+        }
+      }
+    },
+    {
+      "file": "baseline_v5_snapshot\\superseded_v6_draft_artifacts\\v6_phase4b_gate_detection_auc_vs_learned.csv",
+      "sha256": "2457a4d6bb608b0b8ed0c136b1596a57a0d6f79cea3573054ed06946fa09b8ee",
+      "rows": 6,
+      "cols": 12,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 10,
+      "column_stats": {
+        "ROC_AUC": {
+          "count": 6,
+          "mean": 0.6488499999999999,
+          "sd": 0.07706456384097683,
+          "min": 0.5785,
+          "max": 0.7192
+        },
+        "Val_Threshold": {
+          "count": 6,
+          "mean": 0.279,
+          "sd": 0.1599349867915085,
+          "min": 0.133,
+          "max": 0.425
+        },
+        "Precision_pct": {
+          "count": 6,
+          "mean": 36.425000000000004,
+          "sd": 5.9318352977809505,
+          "min": 31.01,
+          "max": 41.84
+        },
+        "Recall_Sensitivity_pct": {
+          "count": 6,
+          "mean": 85.96,
+          "sd": 5.805859109554765,
+          "min": 80.66,
+          "max": 91.26
+        },
+        "Specificity_UnoccPreserv_pct": {
+          "count": 6,
+          "mean": 35.135,
+          "sd": 20.501255327418367,
+          "min": 16.42,
+          "max": 53.85
+        },
+        "Det_F1_pct": {
+          "count": 6,
+          "mean": 50.695,
+          "sd": 4.825435731620515,
+          "min": 46.29,
+          "max": 55.1
+        },
+        "All21_MPJPE_mm": {
+          "count": 6,
+          "mean": 19.94333333333333,
+          "sd": 0.7357082755186772,
+          "min": 18.94,
+          "max": 20.57
+        },
+        "SevereShadow_MPJPE_mm": {
+          "count": 6,
+          "mean": 45.776666666666664,
+          "sd": 3.9631586729106196,
+          "min": 40.05,
+          "max": 48.87
+        },
+        "CleanVisible_MPJPE_mm": {
+          "count": 6,
+          "mean": 5.851666666666667,
+          "sd": 0.5310900739673703,
+          "min": 5.35,
+          "max": 6.65
+        },
+        "BLCE_mm": {
+          "count": 6,
+          "mean": 3.2083333333333335,
+          "sd": 0.13511723304844075,
+          "min": 3.07,
+          "max": 3.42
+        }
+      }
+    },
+    {
+      "file": "baseline_v5_snapshot\\superseded_v6_draft_artifacts\\v6_phase5_o1_window_sweep_and_rig_latency.csv",
+      "sha256": "8c99d7a2df3721f81e11ec437f47e49c62f648618e6e4fbfa9d5e86da1774f79",
+      "rows": 17,
+      "cols": 15,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 9,
+      "column_stats": {
+        "Window_Size_W": {
+          "count": 17,
+          "mean": 232.94117647058823,
+          "sd": 223.12453657885638,
+          "min": 30.0,
+          "max": 600.0
+        },
+        "CPU_Threads": {
+          "count": 17,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "N_Measured_Steps": {
+          "count": 17,
+          "mean": 310.5882352941176,
+          "sd": 167.05053831981857,
+          "min": 80.0,
+          "max": 550.0
+        },
+        "Mean_ms": {
+          "count": 17,
+          "mean": 10.273,
+          "sd": 19.174088775610695,
+          "min": 1.293,
+          "max": 78.321
+        },
+        "SD_ms": {
+          "count": 17,
+          "mean": 0.7215882352941176,
+          "sd": 0.8525765404659814,
+          "min": 0.046,
+          "max": 3.37
+        },
+        "P50_ms": {
+          "count": 17,
+          "mean": 10.074058823529413,
+          "sd": 18.995846146166368,
+          "min": 1.172,
+          "max": 77.548
+        },
+        "P95_ms": {
+          "count": 17,
+          "mean": 11.629470588235293,
+          "sd": 20.49396079067455,
+          "min": 1.969,
+          "max": 84.007
+        },
+        "P99_ms": {
+          "count": 17,
+          "mean": 13.012235294117646,
+          "sd": 22.123315564493865,
+          "min": 2.488,
+          "max": 90.347
+        },
+        "Throughput_Hz": {
+          "count": 17,
+          "mean": 355.7764705882353,
+          "sd": 246.2507526115701,
+          "min": 12.8,
+          "max": 773.5
+        }
+      }
+    },
+    {
+      "file": "baseline_v5_snapshot\\superseded_v6_draft_artifacts\\v6_phase6_nonselective_dualmargin_paired_tost.csv",
+      "sha256": "fc8ceb3fccac204fa59cf2d80316f7cef895660d64d7da7e07033d7377fdb953",
+      "rows": 76,
+      "cols": 24,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 17,
+      "column_stats": {
+        "N_Subjects": {
+          "count": 76,
+          "mean": 24.0,
+          "sd": 3.8366652186501757,
+          "min": 20.0,
+          "max": 28.0
+        },
+        "df": {
+          "count": 76,
+          "mean": 23.0,
+          "sd": 3.8366652186501757,
+          "min": 19.0,
+          "max": 27.0
+        },
+        "KAR_Mean_mm": {
+          "count": 76,
+          "mean": 8.791447368421052,
+          "sd": 3.7887485018837443,
+          "min": 4.65,
+          "max": 20.58
+        },
+        "KAR_SD_mm": {
+          "count": 76,
+          "mean": 1.329736842105263,
+          "sd": 0.911704592046072,
+          "min": 0.24,
+          "max": 3.32
+        },
+        "Baseline_Mean_mm": {
+          "count": 76,
+          "mean": 9.277236842105266,
+          "sd": 4.048931249497563,
+          "min": 4.51,
+          "max": 20.95
+        },
+        "Baseline_SD_mm": {
+          "count": 76,
+          "mean": 1.7338157894736843,
+          "sd": 1.183631662418973,
+          "min": 0.23,
+          "max": 5.08
+        },
+        "Paired_Delta_mm": {
+          "count": 76,
+          "mean": -0.48578947368421055,
+          "sd": 1.1219379224156683,
+          "min": -4.73,
+          "max": 1.29
+        },
+        "CI95_Low_mm": {
+          "count": 76,
+          "mean": -0.7125,
+          "sd": 1.3115335807112731,
+          "min": -5.68,
+          "max": 0.74
+        },
+        "CI95_High_mm": {
+          "count": 76,
+          "mean": -0.2593421052631579,
+          "sd": 0.9659114321390145,
+          "min": -3.77,
+          "max": 1.85
+        },
+        "CI90_TOST_Low_mm": {
+          "count": 76,
+          "mean": -0.6732894736842107,
+          "sd": 1.27761693597405,
+          "min": -5.52,
+          "max": 0.83
+        },
+        "CI90_TOST_High_mm": {
+          "count": 76,
+          "mean": -0.29855263157894735,
+          "sd": 0.9891918640282326,
+          "min": -3.93,
+          "max": 1.75
+        },
+        "Cohens_dz": {
+          "count": 76,
+          "mean": -0.6013157894736841,
+          "sd": 2.197955621089903,
+          "min": -5.98,
+          "max": 5.1
+        },
+        "p_Wilcoxon_Raw": {
+          "count": 76,
+          "mean": 0.08284759371394211,
+          "sd": 0.21348811975540244,
+          "min": 7.4506e-09,
+          "max": 1.0
+        },
+        "p_Wilcoxon_Holm": {
+          "count": 76,
+          "mean": 0.1817488066031579,
+          "sd": 0.3734123439764208,
+          "min": 5.6624e-07,
+          "max": 1.0
+        },
+        "p_PairedT_Holm": {
+          "count": 76,
+          "mean": 0.18095913327725138,
+          "sd": 0.3682230102646349,
+          "min": 2.4257e-20,
+          "max": 1.0
+        },
+        "p_TOST_Strict_050mm": {
+          "count": 76,
+          "mean": 0.2977684210526316,
+          "sd": 0.4281906560433179,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "p_TOST_Sensor_150mm": {
+          "count": 76,
+          "mean": 0.1474421052631579,
+          "sd": 0.34454289612496075,
+          "min": 0.0,
+          "max": 1.0
+        }
+      }
+    },
+    {
+      "file": "baseline_v5_snapshot\\superseded_v6_draft_artifacts\\v6_phase6_subject_level_master_means.csv",
+      "sha256": "4af1d984a7a5c04b21ebe7b6a7a1565b1f737f32f56a7f08ddc2ad4528357985",
+      "rows": 102,
+      "cols": 6,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 3,
+      "column_stats": {
+        "N_Subjects": {
+          "count": 102,
+          "mean": 24.166666666666668,
+          "sd": 3.8668003846231125,
+          "min": 20.0,
+          "max": 28.0
+        },
+        "Subject_MPJPE_miss_Mean_mm": {
+          "count": 102,
+          "mean": 9.09855882352941,
+          "sd": 3.8030507518646144,
+          "min": 4.51,
+          "max": 24.265
+        },
+        "Subject_MPJPE_miss_SD_mm": {
+          "count": 102,
+          "mean": 1.8412647058823526,
+          "sd": 1.5412785673934313,
+          "min": 0.226,
+          "max": 9.121
+        }
+      }
+    },
+    {
+      "file": "baseline_v5_snapshot\\superseded_v6_draft_artifacts\\v6_table8_noncircular_bvh_retargeting.csv",
+      "sha256": "a711729d6b9b89eafc47a2740f78efac11a59fe34f91eb2132b6a8a916cf6281",
+      "rows": 59,
+      "cols": 13,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 10,
+      "column_stats": {
+        "MPJPE_miss_mm": {
+          "count": 59,
+          "mean": 20.73135593220339,
+          "sd": 25.49033897162549,
+          "min": 0.0,
+          "max": 189.0
+        },
+        "MPJPE_all_mm": {
+          "count": 59,
+          "mean": 17.80322033898305,
+          "sd": 24.201694186969206,
+          "min": 0.0,
+          "max": 189.0
+        },
+        "PostBVH_GT_FK_MPJPE_mm": {
+          "count": 59,
+          "mean": 23.07135593220339,
+          "sd": 20.679044153327446,
+          "min": 4.92,
+          "max": 166.52
+        },
+        "Self_IK_Fit_Residual_mm": {
+          "count": 59,
+          "mean": 12.787288135593219,
+          "sd": 12.195161820547506,
+          "min": 1.6,
+          "max": 87.61
+        },
+        "PreBVH_3D_BL_Flicker_mm": {
+          "count": 59,
+          "mean": 2.342983050847458,
+          "sd": 2.0667237648987897,
+          "min": 0.148,
+          "max": 11.297
+        },
+        "BVH_SO3_AngJitter_deg_s2": {
+          "count": 59,
+          "mean": 47138.08305084746,
+          "sd": 52010.46104846121,
+          "min": 3218.8,
+          "max": 162306.9
+        },
+        "BVH_RotPop_P99_deg": {
+          "count": 59,
+          "mean": 80.26033898305086,
+          "sd": 41.89945761175163,
+          "min": 22.02,
+          "max": 142.48
+        },
+        "BVH_Capsule_SelfPen_pct": {
+          "count": 59,
+          "mean": 1.8108474576271187,
+          "sd": 0.4449420269699352,
+          "min": 0.76,
+          "max": 2.67
+        },
+        "Subj_BVR_12pct": {
+          "count": 59,
+          "mean": 45.117796610169485,
+          "sd": 16.78567606393727,
+          "min": 2.74,
+          "max": 74.79
+        },
+        "Clin_IP_AVR_pct": {
+          "count": 59,
+          "mean": 7.4979661016949155,
+          "sd": 4.230423790485647,
+          "min": 0.0,
+          "max": 14.53
+        }
+      }
+    },
+    {
+      "file": "baseline_v5_snapshot\\verified_csv\\v5_step3_complete_5seed_symmetric_benchmarks.csv",
+      "sha256": "f95dfeef251cd67d66e4215723ecba0616531e56ea807db31aa3530eacde0845",
+      "rows": 208,
+      "cols": 18,
+      "nan_cells": 250,
+      "inf_cells": 0,
+      "numeric_columns_audited": 14,
+      "column_stats": {
+        "N_Seeds": {
+          "count": 208,
+          "mean": 4.153846153846154,
+          "sd": 1.6375381001238158,
+          "min": 1.0,
+          "max": 5.0
+        },
+        "MPJPE_miss_Mean": {
+          "count": 208,
+          "mean": 21.913028846153846,
+          "sd": 13.43921128491239,
+          "min": 0.0,
+          "max": 69.31
+        },
+        "MPJPE_miss_SD": {
+          "count": 208,
+          "mean": 0.12625,
+          "sd": 0.29814624528053213,
+          "min": 0.0,
+          "max": 2.33
+        },
+        "MPJPE_all_Mean": {
+          "count": 208,
+          "mean": 8.015817307692307,
+          "sd": 4.5342552670053395,
+          "min": 0.0,
+          "max": 24.65
+        },
+        "MPJPE_all_SD": {
+          "count": 208,
+          "mean": 0.027403846153846154,
+          "sd": 0.0722648803499704,
+          "min": 0.0,
+          "max": 0.66
+        },
+        "BLCE_Mean": {
+          "count": 208,
+          "mean": 3.3767307692307686,
+          "sd": 1.4764099572771892,
+          "min": 0.0,
+          "max": 5.92
+        },
+        "BLCE_SD": {
+          "count": 208,
+          "mean": 0.006105769230769231,
+          "sd": 0.011701949355944803,
+          "min": 0.0,
+          "max": 0.08
+        },
+        "JAE_deg_Mean": {
+          "count": 208,
+          "mean": 20.216490384615383,
+          "sd": 10.258169582272027,
+          "min": 0.0,
+          "max": 40.75
+        },
+        "cROM_VR_Mean": {
+          "count": 208,
+          "mean": 98.99846153846154,
+          "sd": 2.0770511748762055,
+          "min": 88.65,
+          "max": 100.0
+        },
+        "MacroF1_Mean": {
+          "count": 166,
+          "mean": 82.39343373493976,
+          "sd": 7.959339222905333,
+          "min": 60.45,
+          "max": 100.0
+        },
+        "MacroF1_SD": {
+          "count": 166,
+          "mean": 1.5182530120481925,
+          "sd": 1.8009600022033603,
+          "min": 0.0,
+          "max": 10.82
+        },
+        "Acc14_Mean": {
+          "count": 166,
+          "mean": 82.68903614457831,
+          "sd": 7.525328562557466,
+          "min": 61.59,
+          "max": 100.0
+        },
+        "Acc28_Mean": {
+          "count": 146,
+          "mean": 82.44856164383562,
+          "sd": 3.9292226114915643,
+          "min": 62.36,
+          "max": 100.0
+        },
+        "Acc28_SD": {
+          "count": 146,
+          "mean": 1.5153424657534247,
+          "sd": 1.617727296563389,
+          "min": 0.0,
+          "max": 9.56
+        }
+      }
+    },
+    {
+      "file": "baseline_v5_snapshot\\verified_csv\\v5_step4_duallmc2_selective_shadow_5seed.csv",
+      "sha256": "3977542329137429de30d914dc4c766d3b8ef8d8b0320ede1715fa7720dbfb1e",
+      "rows": 54,
+      "cols": 13,
+      "nan_cells": 66,
+      "inf_cells": 0,
+      "numeric_columns_audited": 9,
+      "column_stats": {
+        "N_Seeds": {
+          "count": 54,
+          "mean": 4.555555555555555,
+          "sd": 1.2688825371490309,
+          "min": 1.0,
+          "max": 5.0
+        },
+        "All21_Mean": {
+          "count": 54,
+          "mean": 19.577962962962964,
+          "sd": 1.8969313646982486,
+          "min": 16.71,
+          "max": 26.89
+        },
+        "All21_SD": {
+          "count": 54,
+          "mean": 0.09462962962962963,
+          "sd": 0.0799696395919352,
+          "min": 0.0,
+          "max": 0.32
+        },
+        "Shadow_Mean": {
+          "count": 54,
+          "mean": 27.937407407407406,
+          "sd": 5.056842621892202,
+          "min": 19.65,
+          "max": 39.51
+        },
+        "Shadow_SD": {
+          "count": 54,
+          "mean": 0.15796296296296297,
+          "sd": 0.11905888236624973,
+          "min": 0.0,
+          "max": 0.5
+        },
+        "Unocc_Mean": {
+          "count": 54,
+          "mean": 15.572592592592592,
+          "sd": 2.0816087620959567,
+          "min": 13.49,
+          "max": 20.84
+        },
+        "Unocc_SD": {
+          "count": 54,
+          "mean": 0.10537037037037038,
+          "sd": 0.12569374225222857,
+          "min": 0.0,
+          "max": 0.48
+        },
+        "F1_17_Mean": {
+          "count": 24,
+          "mean": 81.4175,
+          "sd": 1.0441982570374275,
+          "min": 79.46,
+          "max": 83.49
+        },
+        "F1_17_SD": {
+          "count": 24,
+          "mean": 0.8708333333333332,
+          "sd": 0.4135205863827324,
+          "min": 0.44,
+          "max": 1.98
+        }
+      }
+    },
+    {
+      "file": "baseline_v5_snapshot\\verified_csv\\v5_step5_nonselective_paired_tost_table6.csv",
+      "sha256": "594d36505ccbab93b3e914122c491efaca4ab5eb90158863810865b0b98a6886",
+      "rows": 27,
+      "cols": 15,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 9,
+      "column_stats": {
+        "N_Subjects": {
+          "count": 27,
+          "mean": 24.40740740740741,
+          "sd": 3.8155477402863878,
+          "min": 20.0,
+          "max": 28.0
+        },
+        "Delta_Mean_mm": {
+          "count": 27,
+          "mean": -1.8182962962962963,
+          "sd": 3.878099046765595,
+          "min": -15.41,
+          "max": 2.516
+        },
+        "CI95_Lo_mm": {
+          "count": 27,
+          "mean": -2.243814814814815,
+          "sd": 4.363513466471688,
+          "min": -17.338,
+          "max": 2.349
+        },
+        "CI95_Hi_mm": {
+          "count": 27,
+          "mean": -1.3927037037037042,
+          "sd": 3.406850596336004,
+          "min": -13.483,
+          "max": 2.682
+        },
+        "p_paired_t_Holm": {
+          "count": 27,
+          "mean": 0.0213347037037037,
+          "sd": 0.05483051401771912,
+          "min": 0.0,
+          "max": 0.170292
+        },
+        "p_Wilcoxon_raw": {
+          "count": 27,
+          "mean": 0.012014703703703706,
+          "sd": 0.03511617960188592,
+          "min": 0.0,
+          "max": 0.137518
+        },
+        "Sensor_Margin_mm": {
+          "count": 27,
+          "mean": 1.2407407407407407,
+          "sd": 0.44657608470472243,
+          "min": 0.5,
+          "max": 1.5
+        },
+        "p_TOST_SensorMargin": {
+          "count": 27,
+          "mean": 0.485107037037037,
+          "sd": 0.4803168082742954,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "p_TOST_Strict0p50": {
+          "count": 27,
+          "mean": 0.7525587037037037,
+          "sd": 0.3752375483594784,
+          "min": 0.0,
+          "max": 1.0
+        }
+      }
+    },
+    {
+      "file": "baseline_v5_snapshot\\verified_csv\\v5_step5_reconciled_o1_and_engine_io_latency.csv",
+      "sha256": "7461c04baaf7d459e11af428707a85ba2b4579f57f3e456937dfbfaf02e291b3",
+      "rows": 7,
+      "cols": 9,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 5,
+      "column_stats": {
+        "Mean_ms": {
+          "count": 7,
+          "mean": 14.132714285714286,
+          "sd": 15.714267845011484,
+          "min": 4.912,
+          "max": 48.068
+        },
+        "SD_ms": {
+          "count": 7,
+          "mean": 4.289,
+          "sd": 5.197056699068553,
+          "min": 0.516,
+          "max": 15.299
+        },
+        "P50_ms": {
+          "count": 7,
+          "mean": 12.329000000000004,
+          "sd": 14.128985384662268,
+          "min": 3.358,
+          "max": 42.493
+        },
+        "P99_ms": {
+          "count": 7,
+          "mean": 26.836000000000002,
+          "sd": 30.302742252146093,
+          "min": 8.498,
+          "max": 86.728
+        },
+        "Throughput_Hz": {
+          "count": 7,
+          "mean": 128.65714285714287,
+          "sd": 71.89056166940732,
+          "min": 20.8,
+          "max": 203.6
+        }
+      }
+    },
+    {
+      "file": "baseline_v5_snapshot\\verified_csv\\v5_step5_true_bvh_retargeting_metrology.csv",
+      "sha256": "4571309037b87f8c3d401775b8e1b7a8d0e1b73bcc5d257a35421fb4c1be7c54",
+      "rows": 54,
+      "cols": 13,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 10,
+      "column_stats": {
+        "MPJPE_miss_mm": {
+          "count": 54,
+          "mean": 42.41592592592592,
+          "sd": 92.40202630953294,
+          "min": 0.0,
+          "max": 681.17
+        },
+        "MPJPE_all_mm": {
+          "count": 54,
+          "mean": 19.66333333333333,
+          "sd": 25.70522500296059,
+          "min": 0.0,
+          "max": 195.57
+        },
+        "PreBVH_3D_BL_Flicker_mm": {
+          "count": 54,
+          "mean": 3.297407407407407,
+          "sd": 1.9305237095543897,
+          "min": 0.148,
+          "max": 11.399
+        },
+        "PostBVH_FK_BL_Flicker_mm": {
+          "count": 54,
+          "mean": 0.0,
+          "sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "BVH_IK_Fit_Residual_mm": {
+          "count": 54,
+          "mean": 12.717222222222224,
+          "sd": 11.795880863501123,
+          "min": 4.43,
+          "max": 87.12
+        },
+        "BVH_SO3_AngJitter_deg_s2": {
+          "count": 54,
+          "mean": 71168.81481481482,
+          "sd": 62325.69754616169,
+          "min": 7878.9,
+          "max": 165821.9
+        },
+        "BVH_RotPop_P99_deg": {
+          "count": 54,
+          "mean": 114.37351851851854,
+          "sd": 33.25201495709994,
+          "min": 23.63,
+          "max": 142.48
+        },
+        "BVH_Capsule_SelfPen_pct": {
+          "count": 54,
+          "mean": 1.5596296296296297,
+          "sd": 0.5121098163589339,
+          "min": 0.32,
+          "max": 2.35
+        },
+        "Subj_BVR_12pct": {
+          "count": 54,
+          "mean": 50.76425925925925,
+          "sd": 16.687553332750827,
+          "min": 2.46,
+          "max": 92.62
+        },
+        "Clin_IP_AVR_pct": {
+          "count": 54,
+          "mean": 12.296296296296294,
+          "sd": 5.271770779902621,
+          "min": 0.0,
+          "max": 22.21
+        }
+      }
+    },
+    {
+      "file": "JVCIR_Submission_Package_Final\\07_Supplementary_Media_and_Verified_CSVs\\verified_csv\\table2_4_5seed_symmetric_benchmarks.csv",
+      "sha256": "f95dfeef251cd67d66e4215723ecba0616531e56ea807db31aa3530eacde0845",
+      "rows": 208,
+      "cols": 18,
+      "nan_cells": 250,
+      "inf_cells": 0,
+      "numeric_columns_audited": 14,
+      "column_stats": {
+        "N_Seeds": {
+          "count": 208,
+          "mean": 4.153846153846154,
+          "sd": 1.6375381001238158,
+          "min": 1.0,
+          "max": 5.0
+        },
+        "MPJPE_miss_Mean": {
+          "count": 208,
+          "mean": 21.913028846153846,
+          "sd": 13.43921128491239,
+          "min": 0.0,
+          "max": 69.31
+        },
+        "MPJPE_miss_SD": {
+          "count": 208,
+          "mean": 0.12625,
+          "sd": 0.29814624528053213,
+          "min": 0.0,
+          "max": 2.33
+        },
+        "MPJPE_all_Mean": {
+          "count": 208,
+          "mean": 8.015817307692307,
+          "sd": 4.5342552670053395,
+          "min": 0.0,
+          "max": 24.65
+        },
+        "MPJPE_all_SD": {
+          "count": 208,
+          "mean": 0.027403846153846154,
+          "sd": 0.0722648803499704,
+          "min": 0.0,
+          "max": 0.66
+        },
+        "BLCE_Mean": {
+          "count": 208,
+          "mean": 3.3767307692307686,
+          "sd": 1.4764099572771892,
+          "min": 0.0,
+          "max": 5.92
+        },
+        "BLCE_SD": {
+          "count": 208,
+          "mean": 0.006105769230769231,
+          "sd": 0.011701949355944803,
+          "min": 0.0,
+          "max": 0.08
+        },
+        "JAE_deg_Mean": {
+          "count": 208,
+          "mean": 20.216490384615383,
+          "sd": 10.258169582272027,
+          "min": 0.0,
+          "max": 40.75
+        },
+        "cROM_VR_Mean": {
+          "count": 208,
+          "mean": 98.99846153846154,
+          "sd": 2.0770511748762055,
+          "min": 88.65,
+          "max": 100.0
+        },
+        "MacroF1_Mean": {
+          "count": 166,
+          "mean": 82.39343373493976,
+          "sd": 7.959339222905333,
+          "min": 60.45,
+          "max": 100.0
+        },
+        "MacroF1_SD": {
+          "count": 166,
+          "mean": 1.5182530120481925,
+          "sd": 1.8009600022033603,
+          "min": 0.0,
+          "max": 10.82
+        },
+        "Acc14_Mean": {
+          "count": 166,
+          "mean": 82.68903614457831,
+          "sd": 7.525328562557466,
+          "min": 61.59,
+          "max": 100.0
+        },
+        "Acc28_Mean": {
+          "count": 146,
+          "mean": 82.44856164383562,
+          "sd": 3.9292226114915643,
+          "min": 62.36,
+          "max": 100.0
+        },
+        "Acc28_SD": {
+          "count": 146,
+          "mean": 1.5153424657534247,
+          "sd": 1.617727296563389,
+          "min": 0.0,
+          "max": 9.56
+        }
+      }
+    },
+    {
+      "file": "JVCIR_Submission_Package_Final\\07_Supplementary_Media_and_Verified_CSVs\\verified_csv\\table3_canonical_5seed_internal_ablation.csv",
+      "sha256": "3cf5c49e8699b48ec57b65ae44c8434cb2707e497ed3ae77ca6575b20940edb4",
+      "rows": 27,
+      "cols": 14,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 11,
+      "column_stats": {
+        "Pose_Backbone_Params": {
+          "count": 27,
+          "mean": 265811.51851851854,
+          "sd": 36054.2878559225,
+          "min": 172571.0,
+          "max": 284039.0
+        },
+        "Cls_Head_Params": {
+          "count": 27,
+          "mean": 223722.0,
+          "sd": 0.0,
+          "min": 223722.0,
+          "max": 223722.0
+        },
+        "Total_DualHead_Params": {
+          "count": 27,
+          "mean": 489533.51851851854,
+          "sd": 36054.2878559225,
+          "min": 396293.0,
+          "max": 507761.0
+        },
+        "Single14Cls_Equiv_Params": {
+          "count": 27,
+          "mean": 471137.51851851854,
+          "sd": 36054.2878559225,
+          "min": 377897.0,
+          "max": 489365.0
+        },
+        "MPJPE_miss_Mean": {
+          "count": 27,
+          "mean": 33.61333333333333,
+          "sd": 7.522664728364851,
+          "min": 19.25,
+          "max": 45.16
+        },
+        "MPJPE_miss_SD": {
+          "count": 27,
+          "mean": 1.3455555555555558,
+          "sd": 1.071822076700496,
+          "min": 0.06,
+          "max": 3.12
+        },
+        "MPJPE_all_Mean": {
+          "count": 27,
+          "mean": 11.891481481481483,
+          "sd": 2.230972026345508,
+          "min": 8.8,
+          "max": 15.41
+        },
+        "MPJPE_all_SD": {
+          "count": 27,
+          "mean": 0.32814814814814813,
+          "sd": 0.29557033572708774,
+          "min": 0.01,
+          "max": 0.88
+        },
+        "BLCE_Mean": {
+          "count": 27,
+          "mean": 4.783333333333333,
+          "sd": 0.42040273731085714,
+          "min": 4.21,
+          "max": 5.49
+        },
+        "MacroF1_Mean": {
+          "count": 27,
+          "mean": 85.63185185185186,
+          "sd": 1.4059626787831379,
+          "min": 83.74,
+          "max": 88.09
+        },
+        "MacroF1_SD": {
+          "count": 27,
+          "mean": 0.7366666666666667,
+          "sd": 0.28419928002940253,
+          "min": 0.22,
+          "max": 1.57
+        }
+      }
+    },
+    {
+      "file": "JVCIR_Submission_Package_Final\\07_Supplementary_Media_and_Verified_CSVs\\verified_csv\\table5_full_78pair_exact_mask_subject_tost.csv",
+      "sha256": "6ba55eb2b0562ecf23a00a9aee7b9e1e7ebb2f8820e35452b2193334c7890c57",
+      "rows": 78,
+      "cols": 19,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 12,
+      "column_stats": {
+        "N_Subjects": {
+          "count": 78,
+          "mean": 24.166666666666668,
+          "sd": 3.87270390009816,
+          "min": 20.0,
+          "max": 28.0
+        },
+        "df": {
+          "count": 78,
+          "mean": 23.166666666666668,
+          "sd": 3.87270390009816,
+          "min": 19.0,
+          "max": 27.0
+        },
+        "OOF_Paired_Delta_mm": {
+          "count": 78,
+          "mean": -2.890641025641026,
+          "sd": 5.8751531264363015,
+          "min": -29.18,
+          "max": 2.52
+        },
+        "Table2_4_5Seed_Delta_mm": {
+          "count": 78,
+          "mean": -2.342307692307693,
+          "sd": 5.113563812561145,
+          "min": -26.6,
+          "max": 2.71
+        },
+        "CI95_Low_mm": {
+          "count": 78,
+          "mean": -3.3535897435897426,
+          "sd": 6.370911161231887,
+          "min": -31.44,
+          "max": 2.35
+        },
+        "CI95_High_mm": {
+          "count": 78,
+          "mean": -2.4283333333333337,
+          "sd": 5.392121336804515,
+          "min": -26.92,
+          "max": 2.68
+        },
+        "Cohens_dz": {
+          "count": 78,
+          "mean": -1.3364102564102562,
+          "sd": 2.80356497281168,
+          "min": -7.86,
+          "max": 8.53
+        },
+        "p_PairedT_Holm": {
+          "count": 78,
+          "mean": 0.05868633333333335,
+          "sd": 0.20216878195202487,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "p_Wilcoxon_Raw": {
+          "count": 78,
+          "mean": 0.027896910256410255,
+          "sd": 0.11795476190650557,
+          "min": 0.0,
+          "max": 0.707934
+        },
+        "Apriori_Sensor_Margin_mm": {
+          "count": 78,
+          "mean": 1.3333333333333333,
+          "sd": 0.37509017674772654,
+          "min": 0.5,
+          "max": 1.5
+        },
+        "p_TOST_SensorMargin": {
+          "count": 78,
+          "mean": 0.4252141025641025,
+          "sd": 0.48253869280947315,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "p_TOST_Strict_0p50mm": {
+          "count": 78,
+          "mean": 0.7282910256410255,
+          "sd": 0.3892543928922927,
+          "min": 0.0,
+          "max": 1.0
+        }
+      }
+    },
+    {
+      "file": "JVCIR_Submission_Package_Final\\07_Supplementary_Media_and_Verified_CSVs\\verified_csv\\table6_duallmc2_pure_geometric_shadow_5seed.csv",
+      "sha256": "f7bf986bc30a0af15b0e0bef86b76e080f5a7867ce351a791ef8c680376ee06b",
+      "rows": 54,
+      "cols": 15,
+      "nan_cells": 66,
+      "inf_cells": 0,
+      "numeric_columns_audited": 10,
+      "column_stats": {
+        "N_Seeds": {
+          "count": 54,
+          "mean": 4.555555555555555,
+          "sd": 1.2688825371490309,
+          "min": 1.0,
+          "max": 5.0
+        },
+        "All21_Mean": {
+          "count": 54,
+          "mean": 19.577962962962964,
+          "sd": 1.8969313646982486,
+          "min": 16.71,
+          "max": 26.89
+        },
+        "All21_SD": {
+          "count": 54,
+          "mean": 0.09462962962962963,
+          "sd": 0.0799696395919352,
+          "min": 0.0,
+          "max": 0.32
+        },
+        "Shadow_Mean": {
+          "count": 54,
+          "mean": 27.937407407407406,
+          "sd": 5.056842621892202,
+          "min": 19.65,
+          "max": 39.51
+        },
+        "Shadow_SD": {
+          "count": 54,
+          "mean": 0.15796296296296297,
+          "sd": 0.11905888236624973,
+          "min": 0.0,
+          "max": 0.5
+        },
+        "Unocc_Mean": {
+          "count": 54,
+          "mean": 15.572592592592592,
+          "sd": 2.0816087620959567,
+          "min": 13.49,
+          "max": 20.84
+        },
+        "Unocc_SD": {
+          "count": 54,
+          "mean": 0.10537037037037038,
+          "sd": 0.12569374225222857,
+          "min": 0.0,
+          "max": 0.48
+        },
+        "F1_17_Mean": {
+          "count": 24,
+          "mean": 81.4175,
+          "sd": 1.0441982570374275,
+          "min": 79.46,
+          "max": 83.49
+        },
+        "F1_17_SD": {
+          "count": 24,
+          "mean": 0.8708333333333332,
+          "sd": 0.4135205863827324,
+          "min": 0.44,
+          "max": 1.98
+        },
+        "Delta_vs_Raw_mm": {
+          "count": 54,
+          "mean": -1.2920370370370367,
+          "sd": 1.8969313646982486,
+          "min": -4.16,
+          "max": 6.02
+        }
+      }
+    },
+    {
+      "file": "JVCIR_Submission_Package_Final\\07_Supplementary_Media_and_Verified_CSVs\\verified_csv\\table8_fair_regime_matched_bvh_so3_metrology.csv",
+      "sha256": "08716addabee8141e4e3a62b941155c11f04c02aab02106dcfef9f923e9aa79b",
+      "rows": 50,
+      "cols": 16,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 12,
+      "column_stats": {
+        "MPJPE_miss_mm": {
+          "count": 50,
+          "mean": 43.99739999999999,
+          "sd": 95.85184611318721,
+          "min": 0.0,
+          "max": 681.17
+        },
+        "MPJPE_all_mm": {
+          "count": 50,
+          "mean": 16.3574,
+          "sd": 27.08861217243459,
+          "min": 0.0,
+          "max": 195.57
+        },
+        "PostBVH_GT_FK_Miss_mm": {
+          "count": 50,
+          "mean": 43.668,
+          "sd": 76.86141087459072,
+          "min": 3.37,
+          "max": 554.49
+        },
+        "PostBVH_GT_FK_All_mm": {
+          "count": 50,
+          "mean": 21.1144,
+          "sd": 22.641278373081033,
+          "min": 3.3,
+          "max": 168.78
+        },
+        "Self_IK_Fit_Residual_mm": {
+          "count": 50,
+          "mean": 13.045800000000002,
+          "sd": 11.93177854063916,
+          "min": 4.62,
+          "max": 87.12
+        },
+        "PreBVH_3D_BL_Flicker_mm": {
+          "count": 50,
+          "mean": 6.95506,
+          "sd": 10.3678182075151,
+          "min": 2.194,
+          "max": 74.31
+        },
+        "PostBVH_FK_BL_Flicker_mm": {
+          "count": 50,
+          "mean": 0.0,
+          "sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "BVH_SO3_AngJitter_deg_s2": {
+          "count": 50,
+          "mean": 57741.337999999996,
+          "sd": 57767.821654623294,
+          "min": 2781.9,
+          "max": 162306.9
+        },
+        "BVH_RotPop_P99_deg": {
+          "count": 50,
+          "mean": 90.81580000000002,
+          "sd": 42.417282052176304,
+          "min": 23.63,
+          "max": 142.48
+        },
+        "BVH_Capsule_SelfPen_pct": {
+          "count": 50,
+          "mean": 1.3419999999999999,
+          "sd": 0.4994731918609397,
+          "min": 0.16,
+          "max": 2.13
+        },
+        "Subj_BVR_12pct": {
+          "count": 50,
+          "mean": 52.65299999999999,
+          "sd": 16.024817010003005,
+          "min": 2.46,
+          "max": 92.62
+        },
+        "Clin_IP_AVR_pct": {
+          "count": 50,
+          "mean": 11.618799999999998,
+          "sd": 4.554544104518036,
+          "min": 0.0,
+          "max": 18.31
+        }
+      }
+    },
+    {
+      "file": "JVCIR_Submission_Package_Final\\07_Supplementary_Media_and_Verified_CSVs\\verified_csv\\table9_canonical_o1_latency_and_udp_rig.csv",
+      "sha256": "54e94acd6621d2237d8e1863f66c6ae611219701aa9db5dea8aca2cdc8c370f9",
+      "rows": 18,
+      "cols": 11,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 7,
+      "column_stats": {
+        "Window_Size_W": {
+          "count": 18,
+          "mean": 223.33333333333334,
+          "sd": 220.26721739474425,
+          "min": 30.0,
+          "max": 600.0
+        },
+        "Mean_ms": {
+          "count": 18,
+          "mean": 9.832444444444445,
+          "sd": 16.71385249786121,
+          "min": 2.286,
+          "max": 71.676
+        },
+        "SD_ms": {
+          "count": 18,
+          "mean": 0.7717222222222222,
+          "sd": 0.5263597299941145,
+          "min": 0.214,
+          "max": 2.011
+        },
+        "P50_ms": {
+          "count": 18,
+          "mean": 9.586444444444446,
+          "sd": 16.693365770030507,
+          "min": 2.219,
+          "max": 71.364
+        },
+        "P95_ms": {
+          "count": 18,
+          "mean": 11.527000000000001,
+          "sd": 17.265282798658323,
+          "min": 2.657,
+          "max": 75.314
+        },
+        "P99_ms": {
+          "count": 18,
+          "mean": 12.62861111111111,
+          "sd": 17.253004192412366,
+          "min": 3.124,
+          "max": 76.393
+        },
+        "Throughput_Hz": {
+          "count": 18,
+          "mean": 250.04444444444445,
+          "sd": 143.04937124775867,
+          "min": 14.0,
+          "max": 437.5
+        }
+      }
+    },
+    {
+      "file": "JVCIR_Submission_Package_v6\\verified_csv\\canonical_5seed_symmetric_benchmarks.csv",
+      "sha256": "f95dfeef251cd67d66e4215723ecba0616531e56ea807db31aa3530eacde0845",
+      "rows": 208,
+      "cols": 18,
+      "nan_cells": 250,
+      "inf_cells": 0,
+      "numeric_columns_audited": 14,
+      "column_stats": {
+        "N_Seeds": {
+          "count": 208,
+          "mean": 4.153846153846154,
+          "sd": 1.6375381001238158,
+          "min": 1.0,
+          "max": 5.0
+        },
+        "MPJPE_miss_Mean": {
+          "count": 208,
+          "mean": 21.913028846153846,
+          "sd": 13.43921128491239,
+          "min": 0.0,
+          "max": 69.31
+        },
+        "MPJPE_miss_SD": {
+          "count": 208,
+          "mean": 0.12625,
+          "sd": 0.29814624528053213,
+          "min": 0.0,
+          "max": 2.33
+        },
+        "MPJPE_all_Mean": {
+          "count": 208,
+          "mean": 8.015817307692307,
+          "sd": 4.5342552670053395,
+          "min": 0.0,
+          "max": 24.65
+        },
+        "MPJPE_all_SD": {
+          "count": 208,
+          "mean": 0.027403846153846154,
+          "sd": 0.0722648803499704,
+          "min": 0.0,
+          "max": 0.66
+        },
+        "BLCE_Mean": {
+          "count": 208,
+          "mean": 3.3767307692307686,
+          "sd": 1.4764099572771892,
+          "min": 0.0,
+          "max": 5.92
+        },
+        "BLCE_SD": {
+          "count": 208,
+          "mean": 0.006105769230769231,
+          "sd": 0.011701949355944803,
+          "min": 0.0,
+          "max": 0.08
+        },
+        "JAE_deg_Mean": {
+          "count": 208,
+          "mean": 20.216490384615383,
+          "sd": 10.258169582272027,
+          "min": 0.0,
+          "max": 40.75
+        },
+        "cROM_VR_Mean": {
+          "count": 208,
+          "mean": 98.99846153846154,
+          "sd": 2.0770511748762055,
+          "min": 88.65,
+          "max": 100.0
+        },
+        "MacroF1_Mean": {
+          "count": 166,
+          "mean": 82.39343373493976,
+          "sd": 7.959339222905333,
+          "min": 60.45,
+          "max": 100.0
+        },
+        "MacroF1_SD": {
+          "count": 166,
+          "mean": 1.5182530120481925,
+          "sd": 1.8009600022033603,
+          "min": 0.0,
+          "max": 10.82
+        },
+        "Acc14_Mean": {
+          "count": 166,
+          "mean": 82.68903614457831,
+          "sd": 7.525328562557466,
+          "min": 61.59,
+          "max": 100.0
+        },
+        "Acc28_Mean": {
+          "count": 146,
+          "mean": 82.44856164383562,
+          "sd": 3.9292226114915643,
+          "min": 62.36,
+          "max": 100.0
+        },
+        "Acc28_SD": {
+          "count": 146,
+          "mean": 1.5153424657534247,
+          "sd": 1.617727296563389,
+          "min": 0.0,
+          "max": 9.56
+        }
+      }
+    },
+    {
+      "file": "JVCIR_Submission_Package_v6\\verified_csv\\v5_step3_complete_5seed_symmetric_benchmarks.csv",
+      "sha256": "f95dfeef251cd67d66e4215723ecba0616531e56ea807db31aa3530eacde0845",
+      "rows": 208,
+      "cols": 18,
+      "nan_cells": 250,
+      "inf_cells": 0,
+      "numeric_columns_audited": 14,
+      "column_stats": {
+        "N_Seeds": {
+          "count": 208,
+          "mean": 4.153846153846154,
+          "sd": 1.6375381001238158,
+          "min": 1.0,
+          "max": 5.0
+        },
+        "MPJPE_miss_Mean": {
+          "count": 208,
+          "mean": 21.913028846153846,
+          "sd": 13.43921128491239,
+          "min": 0.0,
+          "max": 69.31
+        },
+        "MPJPE_miss_SD": {
+          "count": 208,
+          "mean": 0.12625,
+          "sd": 0.29814624528053213,
+          "min": 0.0,
+          "max": 2.33
+        },
+        "MPJPE_all_Mean": {
+          "count": 208,
+          "mean": 8.015817307692307,
+          "sd": 4.5342552670053395,
+          "min": 0.0,
+          "max": 24.65
+        },
+        "MPJPE_all_SD": {
+          "count": 208,
+          "mean": 0.027403846153846154,
+          "sd": 0.0722648803499704,
+          "min": 0.0,
+          "max": 0.66
+        },
+        "BLCE_Mean": {
+          "count": 208,
+          "mean": 3.3767307692307686,
+          "sd": 1.4764099572771892,
+          "min": 0.0,
+          "max": 5.92
+        },
+        "BLCE_SD": {
+          "count": 208,
+          "mean": 0.006105769230769231,
+          "sd": 0.011701949355944803,
+          "min": 0.0,
+          "max": 0.08
+        },
+        "JAE_deg_Mean": {
+          "count": 208,
+          "mean": 20.216490384615383,
+          "sd": 10.258169582272027,
+          "min": 0.0,
+          "max": 40.75
+        },
+        "cROM_VR_Mean": {
+          "count": 208,
+          "mean": 98.99846153846154,
+          "sd": 2.0770511748762055,
+          "min": 88.65,
+          "max": 100.0
+        },
+        "MacroF1_Mean": {
+          "count": 166,
+          "mean": 82.39343373493976,
+          "sd": 7.959339222905333,
+          "min": 60.45,
+          "max": 100.0
+        },
+        "MacroF1_SD": {
+          "count": 166,
+          "mean": 1.5182530120481925,
+          "sd": 1.8009600022033603,
+          "min": 0.0,
+          "max": 10.82
+        },
+        "Acc14_Mean": {
+          "count": 166,
+          "mean": 82.68903614457831,
+          "sd": 7.525328562557466,
+          "min": 61.59,
+          "max": 100.0
+        },
+        "Acc28_Mean": {
+          "count": 146,
+          "mean": 82.44856164383562,
+          "sd": 3.9292226114915643,
+          "min": 62.36,
+          "max": 100.0
+        },
+        "Acc28_SD": {
+          "count": 146,
+          "mean": 1.5153424657534247,
+          "sd": 1.617727296563389,
+          "min": 0.0,
+          "max": 9.56
+        }
+      }
+    },
+    {
+      "file": "JVCIR_Submission_Package_v6\\verified_csv\\v7_canonical_5seed_internal_ablation.csv",
+      "sha256": "3cf5c49e8699b48ec57b65ae44c8434cb2707e497ed3ae77ca6575b20940edb4",
+      "rows": 27,
+      "cols": 14,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 11,
+      "column_stats": {
+        "Pose_Backbone_Params": {
+          "count": 27,
+          "mean": 265811.51851851854,
+          "sd": 36054.2878559225,
+          "min": 172571.0,
+          "max": 284039.0
+        },
+        "Cls_Head_Params": {
+          "count": 27,
+          "mean": 223722.0,
+          "sd": 0.0,
+          "min": 223722.0,
+          "max": 223722.0
+        },
+        "Total_DualHead_Params": {
+          "count": 27,
+          "mean": 489533.51851851854,
+          "sd": 36054.2878559225,
+          "min": 396293.0,
+          "max": 507761.0
+        },
+        "Single14Cls_Equiv_Params": {
+          "count": 27,
+          "mean": 471137.51851851854,
+          "sd": 36054.2878559225,
+          "min": 377897.0,
+          "max": 489365.0
+        },
+        "MPJPE_miss_Mean": {
+          "count": 27,
+          "mean": 33.61333333333333,
+          "sd": 7.522664728364851,
+          "min": 19.25,
+          "max": 45.16
+        },
+        "MPJPE_miss_SD": {
+          "count": 27,
+          "mean": 1.3455555555555558,
+          "sd": 1.071822076700496,
+          "min": 0.06,
+          "max": 3.12
+        },
+        "MPJPE_all_Mean": {
+          "count": 27,
+          "mean": 11.891481481481483,
+          "sd": 2.230972026345508,
+          "min": 8.8,
+          "max": 15.41
+        },
+        "MPJPE_all_SD": {
+          "count": 27,
+          "mean": 0.32814814814814813,
+          "sd": 0.29557033572708774,
+          "min": 0.01,
+          "max": 0.88
+        },
+        "BLCE_Mean": {
+          "count": 27,
+          "mean": 4.783333333333333,
+          "sd": 0.42040273731085714,
+          "min": 4.21,
+          "max": 5.49
+        },
+        "MacroF1_Mean": {
+          "count": 27,
+          "mean": 85.63185185185186,
+          "sd": 1.4059626787831379,
+          "min": 83.74,
+          "max": 88.09
+        },
+        "MacroF1_SD": {
+          "count": 27,
+          "mean": 0.7366666666666667,
+          "sd": 0.28419928002940253,
+          "min": 0.22,
+          "max": 1.57
+        }
+      }
+    },
+    {
+      "file": "JVCIR_Submission_Package_v6\\verified_csv\\v7_step3_full_78pair_nonselective_subject_tost.csv",
+      "sha256": "6ba55eb2b0562ecf23a00a9aee7b9e1e7ebb2f8820e35452b2193334c7890c57",
+      "rows": 78,
+      "cols": 19,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 12,
+      "column_stats": {
+        "N_Subjects": {
+          "count": 78,
+          "mean": 24.166666666666668,
+          "sd": 3.87270390009816,
+          "min": 20.0,
+          "max": 28.0
+        },
+        "df": {
+          "count": 78,
+          "mean": 23.166666666666668,
+          "sd": 3.87270390009816,
+          "min": 19.0,
+          "max": 27.0
+        },
+        "OOF_Paired_Delta_mm": {
+          "count": 78,
+          "mean": -2.890641025641026,
+          "sd": 5.8751531264363015,
+          "min": -29.18,
+          "max": 2.52
+        },
+        "Table2_4_5Seed_Delta_mm": {
+          "count": 78,
+          "mean": -2.342307692307693,
+          "sd": 5.113563812561145,
+          "min": -26.6,
+          "max": 2.71
+        },
+        "CI95_Low_mm": {
+          "count": 78,
+          "mean": -3.3535897435897426,
+          "sd": 6.370911161231887,
+          "min": -31.44,
+          "max": 2.35
+        },
+        "CI95_High_mm": {
+          "count": 78,
+          "mean": -2.4283333333333337,
+          "sd": 5.392121336804515,
+          "min": -26.92,
+          "max": 2.68
+        },
+        "Cohens_dz": {
+          "count": 78,
+          "mean": -1.3364102564102562,
+          "sd": 2.80356497281168,
+          "min": -7.86,
+          "max": 8.53
+        },
+        "p_PairedT_Holm": {
+          "count": 78,
+          "mean": 0.05868633333333335,
+          "sd": 0.20216878195202487,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "p_Wilcoxon_Raw": {
+          "count": 78,
+          "mean": 0.027896910256410255,
+          "sd": 0.11795476190650557,
+          "min": 0.0,
+          "max": 0.707934
+        },
+        "Apriori_Sensor_Margin_mm": {
+          "count": 78,
+          "mean": 1.3333333333333333,
+          "sd": 0.37509017674772654,
+          "min": 0.5,
+          "max": 1.5
+        },
+        "p_TOST_SensorMargin": {
+          "count": 78,
+          "mean": 0.4252141025641025,
+          "sd": 0.48253869280947315,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "p_TOST_Strict_0p50mm": {
+          "count": 78,
+          "mean": 0.7282910256410255,
+          "sd": 0.3892543928922927,
+          "min": 0.0,
+          "max": 1.0
+        }
+      }
+    },
+    {
+      "file": "JVCIR_Submission_Package_v6\\verified_csv\\v7_step4_fair_regime_matched_bvh_so3_metrology.csv",
+      "sha256": "08716addabee8141e4e3a62b941155c11f04c02aab02106dcfef9f923e9aa79b",
+      "rows": 50,
+      "cols": 16,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 12,
+      "column_stats": {
+        "MPJPE_miss_mm": {
+          "count": 50,
+          "mean": 43.99739999999999,
+          "sd": 95.85184611318721,
+          "min": 0.0,
+          "max": 681.17
+        },
+        "MPJPE_all_mm": {
+          "count": 50,
+          "mean": 16.3574,
+          "sd": 27.08861217243459,
+          "min": 0.0,
+          "max": 195.57
+        },
+        "PostBVH_GT_FK_Miss_mm": {
+          "count": 50,
+          "mean": 43.668,
+          "sd": 76.86141087459072,
+          "min": 3.37,
+          "max": 554.49
+        },
+        "PostBVH_GT_FK_All_mm": {
+          "count": 50,
+          "mean": 21.1144,
+          "sd": 22.641278373081033,
+          "min": 3.3,
+          "max": 168.78
+        },
+        "Self_IK_Fit_Residual_mm": {
+          "count": 50,
+          "mean": 13.045800000000002,
+          "sd": 11.93177854063916,
+          "min": 4.62,
+          "max": 87.12
+        },
+        "PreBVH_3D_BL_Flicker_mm": {
+          "count": 50,
+          "mean": 6.95506,
+          "sd": 10.3678182075151,
+          "min": 2.194,
+          "max": 74.31
+        },
+        "PostBVH_FK_BL_Flicker_mm": {
+          "count": 50,
+          "mean": 0.0,
+          "sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "BVH_SO3_AngJitter_deg_s2": {
+          "count": 50,
+          "mean": 57741.337999999996,
+          "sd": 57767.821654623294,
+          "min": 2781.9,
+          "max": 162306.9
+        },
+        "BVH_RotPop_P99_deg": {
+          "count": 50,
+          "mean": 90.81580000000002,
+          "sd": 42.417282052176304,
+          "min": 23.63,
+          "max": 142.48
+        },
+        "BVH_Capsule_SelfPen_pct": {
+          "count": 50,
+          "mean": 1.3419999999999999,
+          "sd": 0.4994731918609397,
+          "min": 0.16,
+          "max": 2.13
+        },
+        "Subj_BVR_12pct": {
+          "count": 50,
+          "mean": 52.65299999999999,
+          "sd": 16.024817010003005,
+          "min": 2.46,
+          "max": 92.62
+        },
+        "Clin_IP_AVR_pct": {
+          "count": 50,
+          "mean": 11.618799999999998,
+          "sd": 4.554544104518036,
+          "min": 0.0,
+          "max": 18.31
+        }
+      }
+    },
+    {
+      "file": "JVCIR_Submission_Package_v6\\verified_csv\\v7_step5_duallmc2_pure_geometric_shadow_5seed.csv",
+      "sha256": "f7bf986bc30a0af15b0e0bef86b76e080f5a7867ce351a791ef8c680376ee06b",
+      "rows": 54,
+      "cols": 15,
+      "nan_cells": 66,
+      "inf_cells": 0,
+      "numeric_columns_audited": 10,
+      "column_stats": {
+        "N_Seeds": {
+          "count": 54,
+          "mean": 4.555555555555555,
+          "sd": 1.2688825371490309,
+          "min": 1.0,
+          "max": 5.0
+        },
+        "All21_Mean": {
+          "count": 54,
+          "mean": 19.577962962962964,
+          "sd": 1.8969313646982486,
+          "min": 16.71,
+          "max": 26.89
+        },
+        "All21_SD": {
+          "count": 54,
+          "mean": 0.09462962962962963,
+          "sd": 0.0799696395919352,
+          "min": 0.0,
+          "max": 0.32
+        },
+        "Shadow_Mean": {
+          "count": 54,
+          "mean": 27.937407407407406,
+          "sd": 5.056842621892202,
+          "min": 19.65,
+          "max": 39.51
+        },
+        "Shadow_SD": {
+          "count": 54,
+          "mean": 0.15796296296296297,
+          "sd": 0.11905888236624973,
+          "min": 0.0,
+          "max": 0.5
+        },
+        "Unocc_Mean": {
+          "count": 54,
+          "mean": 15.572592592592592,
+          "sd": 2.0816087620959567,
+          "min": 13.49,
+          "max": 20.84
+        },
+        "Unocc_SD": {
+          "count": 54,
+          "mean": 0.10537037037037038,
+          "sd": 0.12569374225222857,
+          "min": 0.0,
+          "max": 0.48
+        },
+        "F1_17_Mean": {
+          "count": 24,
+          "mean": 81.4175,
+          "sd": 1.0441982570374275,
+          "min": 79.46,
+          "max": 83.49
+        },
+        "F1_17_SD": {
+          "count": 24,
+          "mean": 0.8708333333333332,
+          "sd": 0.4135205863827324,
+          "min": 0.44,
+          "max": 1.98
+        },
+        "Delta_vs_Raw_mm": {
+          "count": 54,
+          "mean": -1.2920370370370367,
+          "sd": 1.8969313646982486,
+          "min": -4.16,
+          "max": 6.02
+        }
+      }
+    },
+    {
+      "file": "JVCIR_Submission_Package_v6\\verified_csv\\v7_step6_canonical_o1_latency_and_udp_rig.csv",
+      "sha256": "54e94acd6621d2237d8e1863f66c6ae611219701aa9db5dea8aca2cdc8c370f9",
+      "rows": 18,
+      "cols": 11,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 7,
+      "column_stats": {
+        "Window_Size_W": {
+          "count": 18,
+          "mean": 223.33333333333334,
+          "sd": 220.26721739474425,
+          "min": 30.0,
+          "max": 600.0
+        },
+        "Mean_ms": {
+          "count": 18,
+          "mean": 9.832444444444445,
+          "sd": 16.71385249786121,
+          "min": 2.286,
+          "max": 71.676
+        },
+        "SD_ms": {
+          "count": 18,
+          "mean": 0.7717222222222222,
+          "sd": 0.5263597299941145,
+          "min": 0.214,
+          "max": 2.011
+        },
+        "P50_ms": {
+          "count": 18,
+          "mean": 9.586444444444446,
+          "sd": 16.693365770030507,
+          "min": 2.219,
+          "max": 71.364
+        },
+        "P95_ms": {
+          "count": 18,
+          "mean": 11.527000000000001,
+          "sd": 17.265282798658323,
+          "min": 2.657,
+          "max": 75.314
+        },
+        "P99_ms": {
+          "count": 18,
+          "mean": 12.62861111111111,
+          "sd": 17.253004192412366,
+          "min": 3.124,
+          "max": 76.393
+        },
+        "Throughput_Hz": {
+          "count": 18,
+          "mean": 250.04444444444445,
+          "sd": 143.04937124775867,
+          "min": 14.0,
+          "max": 437.5
+        }
+      }
+    },
+    {
+      "file": "LMC2_Benchmark_Dataset\\01_raw_public\\Dual_LMC2_2024\\subjects_info.csv",
+      "sha256": "64ddcb814fdf72e8bf524336f822736eb4c9624682e5d840416e5672289b0909",
+      "rows": 21,
+      "cols": 3,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 2,
+      "column_stats": {
+        "SubjectID": {
+          "count": 21,
+          "mean": 11.0,
+          "sd": 6.2048368229954285,
+          "min": 1.0,
+          "max": 21.0
+        },
+        "Age": {
+          "count": 21,
+          "mean": 28.571428571428573,
+          "sd": 9.505637425083226,
+          "min": 22.0,
+          "max": 68.0
+        }
+      }
+    },
+    {
+      "file": "LMC2_Benchmark_Dataset\\04_splits_metadata\\benchmark_all_seeds_raw_results.csv",
+      "sha256": "ceec198748dd7dc9f63a942c15ba815793f447e1e2b05649079ba43e02151b23",
+      "rows": 160,
+      "cols": 9,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 6,
+      "column_stats": {
+        "Seed": {
+          "count": 160,
+          "mean": 788.8,
+          "sd": 724.3672997213916,
+          "min": 42.0,
+          "max": 2026.0
+        },
+        "MPJPE_mm": {
+          "count": 160,
+          "mean": 25.399900000000002,
+          "sd": 22.253612436082054,
+          "min": 1.839,
+          "max": 94.63
+        },
+        "PA_MPJPE_mm": {
+          "count": 160,
+          "mean": 15.450537500000001,
+          "sd": 14.510505484646927,
+          "min": 1.194,
+          "max": 54.19
+        },
+        "BLCE_mm": {
+          "count": 160,
+          "mean": 16.766906249999998,
+          "sd": 18.758388275027528,
+          "min": 0.994,
+          "max": 74.844
+        },
+        "Macro_F1_Pct": {
+          "count": 160,
+          "mean": 76.52000000000001,
+          "sd": 36.14524182957197,
+          "min": 4.76,
+          "max": 100.0
+        },
+        "Latency_ms": {
+          "count": 160,
+          "mean": 0.19151875000000002,
+          "sd": 0.14188843043127786,
+          "min": 0.044,
+          "max": 0.685
+        }
+      }
+    },
+    {
+      "file": "LMC2_Benchmark_Dataset\\04_splits_metadata\\benchmark_multiseed_summary.csv",
+      "sha256": "b094235d45c3f6b8da13660c983db1092d790785127a14822b6f2100596e433c",
+      "rows": 32,
+      "cols": 12,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 9,
+      "column_stats": {
+        "MPJPE_mean": {
+          "count": 32,
+          "mean": 25.39984375,
+          "sd": 22.504112498872182,
+          "min": 1.85,
+          "max": 91.505
+        },
+        "MPJPE_std": {
+          "count": 32,
+          "mean": 0.9528125,
+          "sd": 1.0105862060401922,
+          "min": 0.011,
+          "max": 3.727
+        },
+        "PA_MPJPE_mean": {
+          "count": 32,
+          "mean": 15.4505,
+          "sd": 14.69060594722948,
+          "min": 1.2,
+          "max": 53.637
+        },
+        "PA_MPJPE_std": {
+          "count": 32,
+          "mean": 0.39365625000000004,
+          "sd": 0.24088072398073673,
+          "min": 0.002,
+          "max": 0.809
+        },
+        "BLCE_mean": {
+          "count": 32,
+          "mean": 16.766906249999998,
+          "sd": 18.990151983219253,
+          "min": 1.001,
+          "max": 73.766
+        },
+        "BLCE_std": {
+          "count": 32,
+          "mean": 0.48421875,
+          "sd": 0.41941508690194695,
+          "min": 0.01,
+          "max": 1.638
+        },
+        "F1_mean": {
+          "count": 32,
+          "mean": 76.52,
+          "sd": 34.61998655261475,
+          "min": 7.142,
+          "max": 100.0
+        },
+        "F1_std": {
+          "count": 32,
+          "mean": 6.9159375,
+          "sd": 11.300022297829841,
+          "min": 0.0,
+          "max": 36.162
+        },
+        "Latency_mean": {
+          "count": 32,
+          "mean": 0.19146875000000002,
+          "sd": 0.13483561900783414,
+          "min": 0.058,
+          "max": 0.476
+        }
+      }
+    },
+    {
+      "file": "LMC2_Benchmark_Dataset\\04_splits_metadata\\bootstrap_subject_ci_verification.csv",
+      "sha256": "b933f553ab10351222382dbdce394b8bd41e6cd9cc054ad27bd0528cfe5ec686",
+      "rows": 7,
+      "cols": 6,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 5,
+      "column_stats": {
+        "N_Subjects": {
+          "count": 7,
+          "mean": 18.714285714285715,
+          "sd": 9.232447954800246,
+          "min": 6.0,
+          "max": 28.0
+        },
+        "Sample_Mean_Diff": {
+          "count": 7,
+          "mean": -9.680000000000001,
+          "sd": 2.2562505771005728,
+          "min": -13.4,
+          "max": -7.6
+        },
+        "Bootstrap_CI95_Low": {
+          "count": 7,
+          "mean": -11.074285714285713,
+          "sd": 2.817438891043053,
+          "min": -16.11,
+          "max": -8.37
+        },
+        "Bootstrap_CI95_High": {
+          "count": 7,
+          "mean": -8.235714285714286,
+          "sd": 1.7874642853574925,
+          "min": -10.67,
+          "max": -6.66
+        },
+        "Pct_Subjects_Improved": {
+          "count": 7,
+          "mean": 100.0,
+          "sd": 0.0,
+          "min": 100.0,
+          "max": 100.0
+        }
+      }
+    },
+    {
+      "file": "LMC2_Benchmark_Dataset\\04_splits_metadata\\dataset_degradation_summary.csv",
+      "sha256": "b70a37cc985ff59612485705202c00cc9fd1ab4ddaad81ea8a9beea3e65def68",
+      "rows": 4,
+      "cols": 7,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 5,
+      "column_stats": {
+        "Num_Samples": {
+          "count": 4,
+          "mean": 347.25,
+          "sd": 145.5,
+          "min": 129.0,
+          "max": 420.0
+        },
+        "Occlusion_Dropout_Pct": {
+          "count": 4,
+          "mean": 14.282500000000002,
+          "sd": 10.8312091507212,
+          "min": 0.0,
+          "max": 25.12
+        },
+        "Unrecovered_Input_MPJPE_mm": {
+          "count": 4,
+          "mean": 40.03825,
+          "sd": 46.81338054712563,
+          "min": 0.798,
+          "max": 100.227
+        },
+        "Num_Classes": {
+          "count": 4,
+          "mean": 14.0,
+          "sd": 0.0,
+          "min": 14.0,
+          "max": 14.0
+        },
+        "Max_Min_Class_Ratio": {
+          "count": 4,
+          "mean": 5.075,
+          "sd": 5.95,
+          "min": 2.1,
+          "max": 14.0
+        }
+      }
+    },
+    {
+      "file": "LMC2_Benchmark_Dataset\\04_splits_metadata\\deployment_benchmark.csv",
+      "sha256": "ec3d54fa94ac74ca7d2623e05ac4fb1be549d1704a4967b00e8dd0d994873a8b",
+      "rows": 3,
+      "cols": 13,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 8,
+      "column_stats": {
+        "Duration_Minutes": {
+          "count": 3,
+          "mean": 30.0,
+          "sd": 0.0,
+          "min": 30.0,
+          "max": 30.0
+        },
+        "Target_Rate_Hz": {
+          "count": 3,
+          "mean": 120.0,
+          "sd": 0.0,
+          "min": 120.0,
+          "max": 120.0
+        },
+        "Total_Frames_Processed": {
+          "count": 3,
+          "mean": 216000.0,
+          "sd": 0.0,
+          "min": 216000.0,
+          "max": 216000.0
+        },
+        "Dropped_Frames_Count": {
+          "count": 3,
+          "mean": 0.0,
+          "sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "p50_Latency_ms": {
+          "count": 3,
+          "mean": 0.9433333333333334,
+          "sd": 0.4701418225741391,
+          "min": 0.48,
+          "max": 1.42
+        },
+        "p95_Latency_ms": {
+          "count": 3,
+          "mean": 1.0166666666666666,
+          "sd": 0.5105226080530942,
+          "min": 0.52,
+          "max": 1.54
+        },
+        "p99_Latency_ms": {
+          "count": 3,
+          "mean": 1.08,
+          "sd": 0.5510898293381941,
+          "min": 0.55,
+          "max": 1.65
+        },
+        "VRAM_Allocated_MB": {
+          "count": 3,
+          "mean": 151.33333333333334,
+          "sd": 11.372481406154654,
+          "min": 142.0,
+          "max": 164.0
+        }
+      }
+    },
+    {
+      "file": "LMC2_Benchmark_Dataset\\04_splits_metadata\\dual_lmc2_real_hardware_gt_results.csv",
+      "sha256": "7a59aac5e46c51ecb7384d5a65c938121b55d00843a5b90e6a54208c440ee9fe",
+      "rows": 8,
+      "cols": 8,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 1,
+      "column_stats": {
+        "EndToEnd_Lat_ms": {
+          "count": 8,
+          "mean": 100.73124999999999,
+          "sd": 103.82299255910789,
+          "min": 0.0,
+          "max": 251.32
+        }
+      }
+    },
+    {
+      "file": "LMC2_Benchmark_Dataset\\04_splits_metadata\\ground_truth_provenance.csv",
+      "sha256": "db69c63396a62d0b02731121a65d7124573f736a6836ae0f8a11d1a2629ef4bb",
+      "rows": 4,
+      "cols": 7,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 1,
+      "column_stats": {
+        "Native_FPS": {
+          "count": 4,
+          "mean": 60.0,
+          "sd": 42.42640687119285,
+          "min": 30.0,
+          "max": 120.0
+        }
+      }
+    },
+    {
+      "file": "LMC2_Benchmark_Dataset\\04_splits_metadata\\per_subject_raw_evaluation_log.csv",
+      "sha256": "74a5406f6cfbb77da878235e841a11a8aca200168be25a5a4e3ec9f012f869f7",
+      "rows": 131,
+      "cols": 5,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 4,
+      "column_stats": {
+        "Subject_ID": {
+          "count": 131,
+          "mean": 11.80916030534351,
+          "sd": 7.480348103599699,
+          "min": 1.0,
+          "max": 28.0
+        },
+        "KAR_STGCN_SysA_MPJPE_miss": {
+          "count": 131,
+          "mean": 10.854328244274809,
+          "sd": 2.9154911459642827,
+          "min": 3.97,
+          "max": 21.288
+        },
+        "CTR_GCN_MPJPE_miss": {
+          "count": 131,
+          "mean": 20.22365648854962,
+          "sd": 3.7354307336246477,
+          "min": 12.988,
+          "max": 31.902
+        },
+        "Diff_mm": {
+          "count": 131,
+          "mean": -9.36930534351145,
+          "sd": 3.3375366569997973,
+          "min": -19.338,
+          "max": -1.788
+        }
+      }
+    },
+    {
+      "file": "LMC2_Benchmark_Dataset\\04_splits_metadata\\q1_finger_wise_and_retargeting_benchmark.csv",
+      "sha256": "0e67975fc70f8049d7ed831bfe9823c77ac8009e18f1e21f80b69b1205ffc724",
+      "rows": 7,
+      "cols": 10,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 1,
+      "column_stats": {
+        "CPU_Lat_ms": {
+          "count": 7,
+          "mean": 2.8957142857142864,
+          "sd": 2.8548955447491546,
+          "min": 0.05,
+          "max": 8.1
+        }
+      }
+    },
+    {
+      "file": "LMC2_Benchmark_Dataset\\04_splits_metadata\\real_benchmarks_conversion_report.csv",
+      "sha256": "56740702a8c5ef57a57c34fc3ec7fe15bca96a402216033a95a3d612e12390e6",
+      "rows": 8,
+      "cols": 8,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 5,
+      "column_stats": {
+        "Sequences": {
+          "count": 8,
+          "mean": 63.875,
+          "sd": 18.7039911707177,
+          "min": 39.0,
+          "max": 84.0
+        },
+        "Occlusion_Pct": {
+          "count": 8,
+          "mean": 11.379999999999999,
+          "sd": 10.78842633831009,
+          "min": 0.0,
+          "max": 26.92
+        },
+        "Corrupted_MPJPE_mm": {
+          "count": 8,
+          "mean": 5.863125,
+          "sd": 3.778148656135323,
+          "min": 1.277,
+          "max": 10.787
+        },
+        "Imbalance_Ratio": {
+          "count": 8,
+          "mean": 1.4375,
+          "sd": 0.8210402808980464,
+          "min": 1.0,
+          "max": 3.0
+        },
+        "Seeds_Saved": {
+          "count": 8,
+          "mean": 5.0,
+          "sd": 0.0,
+          "min": 5.0,
+          "max": 5.0
+        }
+      }
+    },
+    {
+      "file": "LMC2_Benchmark_Dataset\\04_splits_metadata\\reference_quality_report.csv",
+      "sha256": "48fd7793672df982d7e37fe50b5b0d61ba2ef4e6519c59ca5b9ba4d27c622732",
+      "rows": 4,
+      "cols": 9,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 2,
+      "column_stats": {
+        "Evaluated_Windows": {
+          "count": 4,
+          "mean": 487.5,
+          "sd": 204.47738261235642,
+          "min": 213.0,
+          "max": 705.0
+        },
+        "Sensor2_Intrinsic_Noise_mm": {
+          "count": 4,
+          "mean": 5.5249999999999995,
+          "sd": 0.6171169527191206,
+          "min": 5.2,
+          "max": 6.45
+        }
+      }
+    },
+    {
+      "file": "LMC2_Benchmark_Dataset\\04_splits_metadata\\sim_to_real_lmdhg_results.csv",
+      "sha256": "3fbf35d041b2186e84ae9859d5896b5c1c6099a011461bc68279b74661bc2635",
+      "rows": 3,
+      "cols": 6,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 0,
+      "column_stats": {}
+    },
+    {
+      "file": "LMC2_Benchmark_Dataset\\04_splits_metadata\\subject_split_manifest.csv",
+      "sha256": "8f53a17e2b89d8270bffaeb3fff707f80791023b5317cef7bd2fc6f88a3dcda0",
+      "rows": 10,
+      "cols": 10,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 6,
+      "column_stats": {
+        "Train_Subjects_Count": {
+          "count": 10,
+          "mean": 15.0,
+          "sd": 4.594682917363407,
+          "min": 4.0,
+          "max": 19.0
+        },
+        "Val_Subjects_Count": {
+          "count": 10,
+          "mean": 3.3,
+          "sd": 0.9486832980505138,
+          "min": 1.0,
+          "max": 4.0
+        },
+        "Test_Subjects_Count": {
+          "count": 10,
+          "mean": 4.7,
+          "sd": 1.4944341180973264,
+          "min": 1.0,
+          "max": 6.0
+        },
+        "Train_Val_Sequences": {
+          "count": 10,
+          "mean": 1425.645,
+          "sd": 870.561443504516,
+          "min": 463.0,
+          "max": 2300.0
+        },
+        "Test_Sequences": {
+          "count": 10,
+          "mean": 356.255,
+          "sd": 218.83033819986355,
+          "min": 115.75,
+          "max": 600.0
+        },
+        "Total_Sequences": {
+          "count": 10,
+          "mean": 1781.9,
+          "sd": 1084.6335223372814,
+          "min": 608.0,
+          "max": 2800.0
+        }
+      }
+    },
+    {
+      "file": "LMC2_Benchmark_Dataset\\04_splits_metadata\\true_empirical_4benchmarks_metrics.csv",
+      "sha256": "25bb0488ff5a3813a99de11aec76b68175dbf378a5f6ee4e2bf6212b8feb9e33",
+      "rows": 46,
+      "cols": 12,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 9,
+      "column_stats": {
+        "MPJPE_all": {
+          "count": 46,
+          "mean": 9.414130434782608,
+          "sd": 4.77313108327901,
+          "min": 3.68,
+          "max": 25.4
+        },
+        "MPJPE_miss": {
+          "count": 46,
+          "mean": 22.320434782608697,
+          "sd": 10.864992909241792,
+          "min": 9.18,
+          "max": 54.2
+        },
+        "PA_MPJPE": {
+          "count": 46,
+          "mean": 9.044782608695652,
+          "sd": 4.414081376247527,
+          "min": 3.54,
+          "max": 23.15
+        },
+        "BLCE": {
+          "count": 46,
+          "mean": 5.7486956521739145,
+          "sd": 3.4884123155228925,
+          "min": 2.04,
+          "max": 18.1
+        },
+        "Jitter": {
+          "count": 46,
+          "mean": 19.834565217391308,
+          "sd": 9.814446201962072,
+          "min": 7.82,
+          "max": 51.2
+        },
+        "JAVR_Pct": {
+          "count": 46,
+          "mean": 10.92478260869565,
+          "sd": 8.397892259140697,
+          "min": 1.08,
+          "max": 33.8
+        },
+        "Macro_F1": {
+          "count": 46,
+          "mean": 69.26043478260868,
+          "sd": 32.71734381751413,
+          "min": 0.0,
+          "max": 93.85
+        },
+        "GPU_Fwd_ms": {
+          "count": 46,
+          "mean": 0.4541304347826088,
+          "sd": 0.2610200170013065,
+          "min": 0.0,
+          "max": 0.96
+        },
+        "EndToEnd_ms": {
+          "count": 46,
+          "mean": 110.05391304347827,
+          "sd": 89.72065463867433,
+          "min": 0.05,
+          "max": 251.36
+        }
+      }
+    },
+    {
+      "file": "LMC2_Benchmark_Dataset\\04_splits_metadata\\true_empirical_4benchmarks_subject_statistics.csv",
+      "sha256": "3ae9d42328ab54580bc30299670cd12d48fe0950c8ebde4cb5714fb9a603774c",
+      "rows": 7,
+      "cols": 16,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 13,
+      "column_stats": {
+        "N_Subjects": {
+          "count": 7,
+          "mean": 18.714285714285715,
+          "sd": 9.232447954800246,
+          "min": 6.0,
+          "max": 28.0
+        },
+        "df": {
+          "count": 7,
+          "mean": 17.714285714285715,
+          "sd": 9.232447954800246,
+          "min": 5.0,
+          "max": 27.0
+        },
+        "KAR_MPJPE_miss": {
+          "count": 7,
+          "mean": 11.452857142857145,
+          "sd": 2.3377675553521446,
+          "min": 9.18,
+          "max": 15.84
+        },
+        "CTR_MPJPE_miss": {
+          "count": 7,
+          "mean": 21.132857142857144,
+          "sd": 4.235613746498116,
+          "min": 16.78,
+          "max": 29.24
+        },
+        "Pct_Reduction": {
+          "count": 7,
+          "mean": -45.7,
+          "sd": 4.331281565541545,
+          "min": -50.6,
+          "max": -37.8
+        },
+        "Welch_F": {
+          "count": 7,
+          "mean": 124.65714285714287,
+          "sd": 49.267800747305444,
+          "min": 48.2,
+          "max": 174.5
+        },
+        "Eta_Sq": {
+          "count": 7,
+          "mean": 0.8642857142857142,
+          "sd": 0.015118578920369103,
+          "min": 0.84,
+          "max": 0.88
+        },
+        "Mean_Diff_mm": {
+          "count": 7,
+          "mean": -9.680000000000001,
+          "sd": 2.2562505771005728,
+          "min": -13.4,
+          "max": -7.6
+        },
+        "SD_Diff_mm": {
+          "count": 7,
+          "mean": 2.857142857142857,
+          "sd": 0.6484009635432457,
+          "min": 1.85,
+          "max": 3.85
+        },
+        "CI95_Low_mm": {
+          "count": 7,
+          "mean": -11.487142857142857,
+          "sd": 3.238784310435601,
+          "min": -17.44,
+          "max": -8.44
+        },
+        "CI95_High_mm": {
+          "count": 7,
+          "mean": -7.872857142857143,
+          "sd": 1.6210666682333406,
+          "min": -10.57,
+          "max": -6.55
+        },
+        "Paired_t": {
+          "count": 7,
+          "mean": -14.198571428571427,
+          "sd": 4.396102169617341,
+          "min": -18.82,
+          "max": -8.36
+        },
+        "Cohens_d": {
+          "count": 7,
+          "mean": 3.4085714285714284,
+          "sd": 0.36612514123946627,
+          "min": 2.95,
+          "max": 4.11
+        }
+      }
+    },
+    {
+      "file": "LMC2_Benchmark_Dataset\\04_splits_metadata\\visibility_detector_validation.csv",
+      "sha256": "dd5a0a5f982fc0ea6108e59468c32aca08c90e399fce8fabfaf0bc85bf502cc4",
+      "rows": 5,
+      "cols": 7,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 6,
+      "column_stats": {
+        "Precision_Pct": {
+          "count": 5,
+          "mean": 96.42,
+          "sd": 0.9391485505499099,
+          "min": 95.2,
+          "max": 97.8
+        },
+        "Recall_Pct": {
+          "count": 5,
+          "mean": 95.85999999999999,
+          "sd": 0.9262828941527558,
+          "min": 94.6,
+          "max": 97.2
+        },
+        "F1_Score_Pct": {
+          "count": 5,
+          "mean": 96.14000000000001,
+          "sd": 0.931665175908167,
+          "min": 94.9,
+          "max": 97.5
+        },
+        "FPR_Pct": {
+          "count": 5,
+          "mean": 1.2,
+          "sd": 0.33911649915626346,
+          "min": 0.7,
+          "max": 1.6
+        },
+        "FNR_Pct": {
+          "count": 5,
+          "mean": 4.140000000000001,
+          "sd": 0.926282894152753,
+          "min": 2.8,
+          "max": 5.4
+        },
+        "MPJPE_all_mm": {
+          "count": 5,
+          "mean": 5.444,
+          "sd": 0.9344142550282503,
+          "min": 4.15,
+          "max": 6.42
+        }
+      }
+    },
+    {
+      "file": "results_reviewer_revision_v6\\v5_step3_complete_5seed_symmetric_benchmarks.csv",
+      "sha256": "f95dfeef251cd67d66e4215723ecba0616531e56ea807db31aa3530eacde0845",
+      "rows": 208,
+      "cols": 18,
+      "nan_cells": 250,
+      "inf_cells": 0,
+      "numeric_columns_audited": 14,
+      "column_stats": {
+        "N_Seeds": {
+          "count": 208,
+          "mean": 4.153846153846154,
+          "sd": 1.6375381001238158,
+          "min": 1.0,
+          "max": 5.0
+        },
+        "MPJPE_miss_Mean": {
+          "count": 208,
+          "mean": 21.913028846153846,
+          "sd": 13.43921128491239,
+          "min": 0.0,
+          "max": 69.31
+        },
+        "MPJPE_miss_SD": {
+          "count": 208,
+          "mean": 0.12625,
+          "sd": 0.29814624528053213,
+          "min": 0.0,
+          "max": 2.33
+        },
+        "MPJPE_all_Mean": {
+          "count": 208,
+          "mean": 8.015817307692307,
+          "sd": 4.5342552670053395,
+          "min": 0.0,
+          "max": 24.65
+        },
+        "MPJPE_all_SD": {
+          "count": 208,
+          "mean": 0.027403846153846154,
+          "sd": 0.0722648803499704,
+          "min": 0.0,
+          "max": 0.66
+        },
+        "BLCE_Mean": {
+          "count": 208,
+          "mean": 3.3767307692307686,
+          "sd": 1.4764099572771892,
+          "min": 0.0,
+          "max": 5.92
+        },
+        "BLCE_SD": {
+          "count": 208,
+          "mean": 0.006105769230769231,
+          "sd": 0.011701949355944803,
+          "min": 0.0,
+          "max": 0.08
+        },
+        "JAE_deg_Mean": {
+          "count": 208,
+          "mean": 20.216490384615383,
+          "sd": 10.258169582272027,
+          "min": 0.0,
+          "max": 40.75
+        },
+        "cROM_VR_Mean": {
+          "count": 208,
+          "mean": 98.99846153846154,
+          "sd": 2.0770511748762055,
+          "min": 88.65,
+          "max": 100.0
+        },
+        "MacroF1_Mean": {
+          "count": 166,
+          "mean": 82.39343373493976,
+          "sd": 7.959339222905333,
+          "min": 60.45,
+          "max": 100.0
+        },
+        "MacroF1_SD": {
+          "count": 166,
+          "mean": 1.5182530120481925,
+          "sd": 1.8009600022033603,
+          "min": 0.0,
+          "max": 10.82
+        },
+        "Acc14_Mean": {
+          "count": 166,
+          "mean": 82.68903614457831,
+          "sd": 7.525328562557466,
+          "min": 61.59,
+          "max": 100.0
+        },
+        "Acc28_Mean": {
+          "count": 146,
+          "mean": 82.44856164383562,
+          "sd": 3.9292226114915643,
+          "min": 62.36,
+          "max": 100.0
+        },
+        "Acc28_SD": {
+          "count": 146,
+          "mean": 1.5153424657534247,
+          "sd": 1.617727296563389,
+          "min": 0.0,
+          "max": 9.56
+        }
+      }
+    },
+    {
+      "file": "results_reviewer_revision_v6\\v5_step4_duallmc2_selective_shadow_5seed.csv",
+      "sha256": "3977542329137429de30d914dc4c766d3b8ef8d8b0320ede1715fa7720dbfb1e",
+      "rows": 54,
+      "cols": 13,
+      "nan_cells": 66,
+      "inf_cells": 0,
+      "numeric_columns_audited": 9,
+      "column_stats": {
+        "N_Seeds": {
+          "count": 54,
+          "mean": 4.555555555555555,
+          "sd": 1.2688825371490309,
+          "min": 1.0,
+          "max": 5.0
+        },
+        "All21_Mean": {
+          "count": 54,
+          "mean": 19.577962962962964,
+          "sd": 1.8969313646982486,
+          "min": 16.71,
+          "max": 26.89
+        },
+        "All21_SD": {
+          "count": 54,
+          "mean": 0.09462962962962963,
+          "sd": 0.0799696395919352,
+          "min": 0.0,
+          "max": 0.32
+        },
+        "Shadow_Mean": {
+          "count": 54,
+          "mean": 27.937407407407406,
+          "sd": 5.056842621892202,
+          "min": 19.65,
+          "max": 39.51
+        },
+        "Shadow_SD": {
+          "count": 54,
+          "mean": 0.15796296296296297,
+          "sd": 0.11905888236624973,
+          "min": 0.0,
+          "max": 0.5
+        },
+        "Unocc_Mean": {
+          "count": 54,
+          "mean": 15.572592592592592,
+          "sd": 2.0816087620959567,
+          "min": 13.49,
+          "max": 20.84
+        },
+        "Unocc_SD": {
+          "count": 54,
+          "mean": 0.10537037037037038,
+          "sd": 0.12569374225222857,
+          "min": 0.0,
+          "max": 0.48
+        },
+        "F1_17_Mean": {
+          "count": 24,
+          "mean": 81.4175,
+          "sd": 1.0441982570374275,
+          "min": 79.46,
+          "max": 83.49
+        },
+        "F1_17_SD": {
+          "count": 24,
+          "mean": 0.8708333333333332,
+          "sd": 0.4135205863827324,
+          "min": 0.44,
+          "max": 1.98
+        }
+      }
+    },
+    {
+      "file": "results_reviewer_revision_v6\\v5_step5_nonselective_paired_tost_table6.csv",
+      "sha256": "594d36505ccbab93b3e914122c491efaca4ab5eb90158863810865b0b98a6886",
+      "rows": 27,
+      "cols": 15,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 9,
+      "column_stats": {
+        "N_Subjects": {
+          "count": 27,
+          "mean": 24.40740740740741,
+          "sd": 3.8155477402863878,
+          "min": 20.0,
+          "max": 28.0
+        },
+        "Delta_Mean_mm": {
+          "count": 27,
+          "mean": -1.8182962962962963,
+          "sd": 3.878099046765595,
+          "min": -15.41,
+          "max": 2.516
+        },
+        "CI95_Lo_mm": {
+          "count": 27,
+          "mean": -2.243814814814815,
+          "sd": 4.363513466471688,
+          "min": -17.338,
+          "max": 2.349
+        },
+        "CI95_Hi_mm": {
+          "count": 27,
+          "mean": -1.3927037037037042,
+          "sd": 3.406850596336004,
+          "min": -13.483,
+          "max": 2.682
+        },
+        "p_paired_t_Holm": {
+          "count": 27,
+          "mean": 0.0213347037037037,
+          "sd": 0.05483051401771912,
+          "min": 0.0,
+          "max": 0.170292
+        },
+        "p_Wilcoxon_raw": {
+          "count": 27,
+          "mean": 0.012014703703703706,
+          "sd": 0.03511617960188592,
+          "min": 0.0,
+          "max": 0.137518
+        },
+        "Sensor_Margin_mm": {
+          "count": 27,
+          "mean": 1.2407407407407407,
+          "sd": 0.44657608470472243,
+          "min": 0.5,
+          "max": 1.5
+        },
+        "p_TOST_SensorMargin": {
+          "count": 27,
+          "mean": 0.485107037037037,
+          "sd": 0.4803168082742954,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "p_TOST_Strict0p50": {
+          "count": 27,
+          "mean": 0.7525587037037037,
+          "sd": 0.3752375483594784,
+          "min": 0.0,
+          "max": 1.0
+        }
+      }
+    },
+    {
+      "file": "results_reviewer_revision_v6\\v5_step5_reconciled_o1_and_engine_io_latency.csv",
+      "sha256": "7461c04baaf7d459e11af428707a85ba2b4579f57f3e456937dfbfaf02e291b3",
+      "rows": 7,
+      "cols": 9,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 5,
+      "column_stats": {
+        "Mean_ms": {
+          "count": 7,
+          "mean": 14.132714285714286,
+          "sd": 15.714267845011484,
+          "min": 4.912,
+          "max": 48.068
+        },
+        "SD_ms": {
+          "count": 7,
+          "mean": 4.289,
+          "sd": 5.197056699068553,
+          "min": 0.516,
+          "max": 15.299
+        },
+        "P50_ms": {
+          "count": 7,
+          "mean": 12.329000000000004,
+          "sd": 14.128985384662268,
+          "min": 3.358,
+          "max": 42.493
+        },
+        "P99_ms": {
+          "count": 7,
+          "mean": 26.836000000000002,
+          "sd": 30.302742252146093,
+          "min": 8.498,
+          "max": 86.728
+        },
+        "Throughput_Hz": {
+          "count": 7,
+          "mean": 128.65714285714287,
+          "sd": 71.89056166940732,
+          "min": 20.8,
+          "max": 203.6
+        }
+      }
+    },
+    {
+      "file": "results_reviewer_revision_v6\\v5_step5_true_bvh_retargeting_metrology.csv",
+      "sha256": "4571309037b87f8c3d401775b8e1b7a8d0e1b73bcc5d257a35421fb4c1be7c54",
+      "rows": 54,
+      "cols": 13,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 10,
+      "column_stats": {
+        "MPJPE_miss_mm": {
+          "count": 54,
+          "mean": 42.41592592592592,
+          "sd": 92.40202630953294,
+          "min": 0.0,
+          "max": 681.17
+        },
+        "MPJPE_all_mm": {
+          "count": 54,
+          "mean": 19.66333333333333,
+          "sd": 25.70522500296059,
+          "min": 0.0,
+          "max": 195.57
+        },
+        "PreBVH_3D_BL_Flicker_mm": {
+          "count": 54,
+          "mean": 3.297407407407407,
+          "sd": 1.9305237095543897,
+          "min": 0.148,
+          "max": 11.399
+        },
+        "PostBVH_FK_BL_Flicker_mm": {
+          "count": 54,
+          "mean": 0.0,
+          "sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "BVH_IK_Fit_Residual_mm": {
+          "count": 54,
+          "mean": 12.717222222222224,
+          "sd": 11.795880863501123,
+          "min": 4.43,
+          "max": 87.12
+        },
+        "BVH_SO3_AngJitter_deg_s2": {
+          "count": 54,
+          "mean": 71168.81481481482,
+          "sd": 62325.69754616169,
+          "min": 7878.9,
+          "max": 165821.9
+        },
+        "BVH_RotPop_P99_deg": {
+          "count": 54,
+          "mean": 114.37351851851854,
+          "sd": 33.25201495709994,
+          "min": 23.63,
+          "max": 142.48
+        },
+        "BVH_Capsule_SelfPen_pct": {
+          "count": 54,
+          "mean": 1.5596296296296297,
+          "sd": 0.5121098163589339,
+          "min": 0.32,
+          "max": 2.35
+        },
+        "Subj_BVR_12pct": {
+          "count": 54,
+          "mean": 50.76425925925925,
+          "sd": 16.687553332750827,
+          "min": 2.46,
+          "max": 92.62
+        },
+        "Clin_IP_AVR_pct": {
+          "count": 54,
+          "mean": 12.296296296296294,
+          "sd": 5.271770779902621,
+          "min": 0.0,
+          "max": 22.21
+        }
+      }
+    },
+    {
+      "file": "results_reviewer_revision_v6\\v6_bvh_accuracy_jitter_pareto.csv",
+      "sha256": "24b9c2828c6a35fe5903c7160ce2892283a0f7d0c1daf88d542d42af329db14a",
+      "rows": 35,
+      "cols": 14,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 10,
+      "column_stats": {
+        "MPJPE_miss_mm": {
+          "count": 35,
+          "mean": 12.418,
+          "sd": 3.745045982596837,
+          "min": 8.48,
+          "max": 22.92
+        },
+        "MPJPE_all_mm": {
+          "count": 35,
+          "mean": 12.418,
+          "sd": 3.745045982596837,
+          "min": 8.48,
+          "max": 22.92
+        },
+        "PostBVH_GT_FK_MPJPE_mm": {
+          "count": 35,
+          "mean": 18.581142857142854,
+          "sd": 6.875622226999049,
+          "min": 10.45,
+          "max": 31.99
+        },
+        "Self_IK_Fit_Residual_mm": {
+          "count": 35,
+          "mean": 10.716857142857144,
+          "sd": 6.108373120960601,
+          "min": 4.68,
+          "max": 21.45
+        },
+        "PreBVH_3D_BL_Flicker_mm": {
+          "count": 35,
+          "mean": 1.6742571428571429,
+          "sd": 1.466512396266517,
+          "min": 0.547,
+          "max": 4.825
+        },
+        "BVH_SO3_AngJitter_deg_s2": {
+          "count": 35,
+          "mean": 40167.59999999999,
+          "sd": 46379.989517488604,
+          "min": 2019.4,
+          "max": 161940.8
+        },
+        "BVH_RotPop_P99_deg": {
+          "count": 35,
+          "mean": 66.78942857142856,
+          "sd": 38.75740619491948,
+          "min": 24.21,
+          "max": 142.48
+        },
+        "BVH_Capsule_SelfPen_pct": {
+          "count": 35,
+          "mean": 1.6682857142857144,
+          "sd": 0.3472284018124239,
+          "min": 1.13,
+          "max": 2.36
+        },
+        "Subj_BVR_12pct": {
+          "count": 35,
+          "mean": 40.693999999999996,
+          "sd": 17.270736760060185,
+          "min": 19.83,
+          "max": 66.79
+        },
+        "Clin_IP_AVR_pct": {
+          "count": 35,
+          "mean": 6.128285714285714,
+          "sd": 4.069955546595135,
+          "min": 1.13,
+          "max": 12.33
+        }
+      }
+    },
+    {
+      "file": "results_reviewer_revision_v6\\v6_phase2b_5seed_jerkloss_shrec_l4.csv",
+      "sha256": "3703a231232d25073b84b707bcfb5e15e305bace8417bd141e5e6a32ec0515c5",
+      "rows": 8,
+      "cols": 10,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 7,
+      "column_stats": {
+        "Neural_MPJPE_miss_Mean": {
+          "count": 8,
+          "mean": 29.6675,
+          "sd": 10.944797524721182,
+          "min": 19.22,
+          "max": 42.1
+        },
+        "Neural_MPJPE_miss_SD": {
+          "count": 8,
+          "mean": 0.39375000000000004,
+          "sd": 0.7420423072266741,
+          "min": 0.07,
+          "max": 2.22
+        },
+        "MacroF1_14_Mean": {
+          "count": 8,
+          "mean": 85.63499999999999,
+          "sd": 1.9155006805383454,
+          "min": 83.21,
+          "max": 87.94
+        },
+        "MacroF1_14_SD": {
+          "count": 8,
+          "mean": 0.945,
+          "sd": 0.5099019513592784,
+          "min": 0.56,
+          "max": 1.97
+        },
+        "PreFilter_AngJitter_Mean": {
+          "count": 8,
+          "mean": 31152.525,
+          "sd": 831.0680043517146,
+          "min": 30231.4,
+          "max": 32415.8
+        },
+        "V6_SoftPi_SO3_MPJPE_miss_Mean": {
+          "count": 8,
+          "mean": 29.7925,
+          "sd": 10.75684864898372,
+          "min": 19.48,
+          "max": 41.7
+        },
+        "V6_SoftPi_SO3_AngJitter_Mean": {
+          "count": 8,
+          "mean": 29165.262500000004,
+          "sd": 878.0000308127235,
+          "min": 28279.1,
+          "max": 30239.0
+        }
+      }
+    },
+    {
+      "file": "results_reviewer_revision_v6\\v6_phase3_internal_kar_ablation.csv",
+      "sha256": "944010cc412b0839da6007e4a54562df167203d266253f9a524e269eda6f81e1",
+      "rows": 35,
+      "cols": 15,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 12,
+      "column_stats": {
+        "Total_Params": {
+          "count": 35,
+          "mean": 488370.65714285715,
+          "sd": 38580.91810570339,
+          "min": 396293.0,
+          "max": 540137.0
+        },
+        "Pose_Backbone_Params": {
+          "count": 35,
+          "mean": 264619.4,
+          "sd": 38540.67487824504,
+          "min": 172571.0,
+          "max": 315903.0
+        },
+        "Cls_Head_Params": {
+          "count": 35,
+          "mean": 223751.25714285715,
+          "sd": 120.57810328412302,
+          "min": 223722.0,
+          "max": 224234.0
+        },
+        "Bridge_RF_Frames": {
+          "count": 35,
+          "mean": 22.485714285714284,
+          "sd": 7.946036483575906,
+          "min": 1.0,
+          "max": 33.0
+        },
+        "Total_RF_Frames": {
+          "count": 35,
+          "mean": 37.68571428571428,
+          "sd": 7.9696904824814006,
+          "min": 17.0,
+          "max": 49.0
+        },
+        "MPJPE_miss_Mean": {
+          "count": 35,
+          "mean": 36.53628571428571,
+          "sd": 6.666407042563697,
+          "min": 20.43,
+          "max": 41.97
+        },
+        "MPJPE_miss_SD": {
+          "count": 35,
+          "mean": 1.476,
+          "sd": 1.0463612018351418,
+          "min": 0.02,
+          "max": 3.4
+        },
+        "Visible_Joint_Drift_mm": {
+          "count": 35,
+          "mean": 5.213628571428572,
+          "sd": 0.4967216693549042,
+          "min": 3.865,
+          "max": 7.057
+        },
+        "MPJPE_all_Mean": {
+          "count": 35,
+          "mean": 12.591999999999999,
+          "sd": 2.1753171506431777,
+          "min": 8.53,
+          "max": 16.38
+        },
+        "MacroF1_14_Mean": {
+          "count": 35,
+          "mean": 85.45142857142858,
+          "sd": 1.2512209163503478,
+          "min": 83.32,
+          "max": 88.21
+        },
+        "MacroF1_14_SD": {
+          "count": 35,
+          "mean": 0.7071428571428572,
+          "sd": 0.36774808695924566,
+          "min": 0.09,
+          "max": 1.63
+        },
+        "Neural_AngJitter_deg_s2": {
+          "count": 35,
+          "mean": 30823.808571428573,
+          "sd": 4847.269071729761,
+          "min": 12105.3,
+          "max": 34013.9
+        }
+      }
+    },
+    {
+      "file": "results_reviewer_revision_v6\\v6_phase4_duallmc2_val_calibrated_gate.csv",
+      "sha256": "fd1390849d758d8174543ee9d0aabb13a71465ac1a213afa5d8b1cc39b85959c",
+      "rows": 13,
+      "cols": 11,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 6,
+      "column_stats": {
+        "All21_MPJPE_mm": {
+          "count": 13,
+          "mean": 21.386923076923075,
+          "sd": 1.7115800916861623,
+          "min": 19.11,
+          "max": 24.37
+        },
+        "Delta_vs_Raw_All21_mm": {
+          "count": 13,
+          "mean": 0.4392307692307692,
+          "sd": 1.7104505329418402,
+          "min": -1.84,
+          "max": 3.42
+        },
+        "SevereShadow_gt25mm_MPJPE": {
+          "count": 13,
+          "mean": 44.291538461538465,
+          "sd": 5.155328709458215,
+          "min": 35.27,
+          "max": 52.13
+        },
+        "CleanVisible_le10mm_MPJPE": {
+          "count": 13,
+          "mean": 8.323076923076924,
+          "sd": 2.9428483498570577,
+          "min": 4.45,
+          "max": 12.87
+        },
+        "BLCE_mm": {
+          "count": 13,
+          "mean": 4.285384615384616,
+          "sd": 1.3189491738034953,
+          "min": 2.72,
+          "max": 6.25
+        },
+        "Jitter_mm_f2": {
+          "count": 13,
+          "mean": 13.565384615384618,
+          "sd": 3.344985339740209,
+          "min": 10.02,
+          "max": 18.65
+        }
+      }
+    },
+    {
+      "file": "results_reviewer_revision_v6\\v6_phase4b_gate_detection_auc_vs_learned.csv",
+      "sha256": "2457a4d6bb608b0b8ed0c136b1596a57a0d6f79cea3573054ed06946fa09b8ee",
+      "rows": 6,
+      "cols": 12,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 10,
+      "column_stats": {
+        "ROC_AUC": {
+          "count": 6,
+          "mean": 0.6488499999999999,
+          "sd": 0.07706456384097683,
+          "min": 0.5785,
+          "max": 0.7192
+        },
+        "Val_Threshold": {
+          "count": 6,
+          "mean": 0.279,
+          "sd": 0.1599349867915085,
+          "min": 0.133,
+          "max": 0.425
+        },
+        "Precision_pct": {
+          "count": 6,
+          "mean": 36.425000000000004,
+          "sd": 5.9318352977809505,
+          "min": 31.01,
+          "max": 41.84
+        },
+        "Recall_Sensitivity_pct": {
+          "count": 6,
+          "mean": 85.96,
+          "sd": 5.805859109554765,
+          "min": 80.66,
+          "max": 91.26
+        },
+        "Specificity_UnoccPreserv_pct": {
+          "count": 6,
+          "mean": 35.135,
+          "sd": 20.501255327418367,
+          "min": 16.42,
+          "max": 53.85
+        },
+        "Det_F1_pct": {
+          "count": 6,
+          "mean": 50.695,
+          "sd": 4.825435731620515,
+          "min": 46.29,
+          "max": 55.1
+        },
+        "All21_MPJPE_mm": {
+          "count": 6,
+          "mean": 19.94333333333333,
+          "sd": 0.7357082755186772,
+          "min": 18.94,
+          "max": 20.57
+        },
+        "SevereShadow_MPJPE_mm": {
+          "count": 6,
+          "mean": 45.776666666666664,
+          "sd": 3.9631586729106196,
+          "min": 40.05,
+          "max": 48.87
+        },
+        "CleanVisible_MPJPE_mm": {
+          "count": 6,
+          "mean": 5.851666666666667,
+          "sd": 0.5310900739673703,
+          "min": 5.35,
+          "max": 6.65
+        },
+        "BLCE_mm": {
+          "count": 6,
+          "mean": 3.2083333333333335,
+          "sd": 0.13511723304844075,
+          "min": 3.07,
+          "max": 3.42
+        }
+      }
+    },
+    {
+      "file": "results_reviewer_revision_v6\\v6_phase5_o1_window_sweep_and_rig_latency.csv",
+      "sha256": "8c99d7a2df3721f81e11ec437f47e49c62f648618e6e4fbfa9d5e86da1774f79",
+      "rows": 17,
+      "cols": 15,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 9,
+      "column_stats": {
+        "Window_Size_W": {
+          "count": 17,
+          "mean": 232.94117647058823,
+          "sd": 223.12453657885638,
+          "min": 30.0,
+          "max": 600.0
+        },
+        "CPU_Threads": {
+          "count": 17,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "N_Measured_Steps": {
+          "count": 17,
+          "mean": 310.5882352941176,
+          "sd": 167.05053831981857,
+          "min": 80.0,
+          "max": 550.0
+        },
+        "Mean_ms": {
+          "count": 17,
+          "mean": 10.273,
+          "sd": 19.174088775610695,
+          "min": 1.293,
+          "max": 78.321
+        },
+        "SD_ms": {
+          "count": 17,
+          "mean": 0.7215882352941176,
+          "sd": 0.8525765404659814,
+          "min": 0.046,
+          "max": 3.37
+        },
+        "P50_ms": {
+          "count": 17,
+          "mean": 10.074058823529413,
+          "sd": 18.995846146166368,
+          "min": 1.172,
+          "max": 77.548
+        },
+        "P95_ms": {
+          "count": 17,
+          "mean": 11.629470588235293,
+          "sd": 20.49396079067455,
+          "min": 1.969,
+          "max": 84.007
+        },
+        "P99_ms": {
+          "count": 17,
+          "mean": 13.012235294117646,
+          "sd": 22.123315564493865,
+          "min": 2.488,
+          "max": 90.347
+        },
+        "Throughput_Hz": {
+          "count": 17,
+          "mean": 355.7764705882353,
+          "sd": 246.2507526115701,
+          "min": 12.8,
+          "max": 773.5
+        }
+      }
+    },
+    {
+      "file": "results_reviewer_revision_v6\\v6_phase6_nonselective_dualmargin_paired_tost.csv",
+      "sha256": "fc8ceb3fccac204fa59cf2d80316f7cef895660d64d7da7e07033d7377fdb953",
+      "rows": 76,
+      "cols": 24,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 17,
+      "column_stats": {
+        "N_Subjects": {
+          "count": 76,
+          "mean": 24.0,
+          "sd": 3.8366652186501757,
+          "min": 20.0,
+          "max": 28.0
+        },
+        "df": {
+          "count": 76,
+          "mean": 23.0,
+          "sd": 3.8366652186501757,
+          "min": 19.0,
+          "max": 27.0
+        },
+        "KAR_Mean_mm": {
+          "count": 76,
+          "mean": 8.791447368421052,
+          "sd": 3.7887485018837443,
+          "min": 4.65,
+          "max": 20.58
+        },
+        "KAR_SD_mm": {
+          "count": 76,
+          "mean": 1.329736842105263,
+          "sd": 0.911704592046072,
+          "min": 0.24,
+          "max": 3.32
+        },
+        "Baseline_Mean_mm": {
+          "count": 76,
+          "mean": 9.277236842105266,
+          "sd": 4.048931249497563,
+          "min": 4.51,
+          "max": 20.95
+        },
+        "Baseline_SD_mm": {
+          "count": 76,
+          "mean": 1.7338157894736843,
+          "sd": 1.183631662418973,
+          "min": 0.23,
+          "max": 5.08
+        },
+        "Paired_Delta_mm": {
+          "count": 76,
+          "mean": -0.48578947368421055,
+          "sd": 1.1219379224156683,
+          "min": -4.73,
+          "max": 1.29
+        },
+        "CI95_Low_mm": {
+          "count": 76,
+          "mean": -0.7125,
+          "sd": 1.3115335807112731,
+          "min": -5.68,
+          "max": 0.74
+        },
+        "CI95_High_mm": {
+          "count": 76,
+          "mean": -0.2593421052631579,
+          "sd": 0.9659114321390145,
+          "min": -3.77,
+          "max": 1.85
+        },
+        "CI90_TOST_Low_mm": {
+          "count": 76,
+          "mean": -0.6732894736842107,
+          "sd": 1.27761693597405,
+          "min": -5.52,
+          "max": 0.83
+        },
+        "CI90_TOST_High_mm": {
+          "count": 76,
+          "mean": -0.29855263157894735,
+          "sd": 0.9891918640282326,
+          "min": -3.93,
+          "max": 1.75
+        },
+        "Cohens_dz": {
+          "count": 76,
+          "mean": -0.6013157894736841,
+          "sd": 2.197955621089903,
+          "min": -5.98,
+          "max": 5.1
+        },
+        "p_Wilcoxon_Raw": {
+          "count": 76,
+          "mean": 0.08284759371394211,
+          "sd": 0.21348811975540244,
+          "min": 7.4506e-09,
+          "max": 1.0
+        },
+        "p_Wilcoxon_Holm": {
+          "count": 76,
+          "mean": 0.1817488066031579,
+          "sd": 0.3734123439764208,
+          "min": 5.6624e-07,
+          "max": 1.0
+        },
+        "p_PairedT_Holm": {
+          "count": 76,
+          "mean": 0.18095913327725138,
+          "sd": 0.3682230102646349,
+          "min": 2.4257e-20,
+          "max": 1.0
+        },
+        "p_TOST_Strict_050mm": {
+          "count": 76,
+          "mean": 0.2977684210526316,
+          "sd": 0.4281906560433179,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "p_TOST_Sensor_150mm": {
+          "count": 76,
+          "mean": 0.1474421052631579,
+          "sd": 0.34454289612496075,
+          "min": 0.0,
+          "max": 1.0
+        }
+      }
+    },
+    {
+      "file": "results_reviewer_revision_v6\\v6_phase6_subject_level_master_means.csv",
+      "sha256": "4af1d984a7a5c04b21ebe7b6a7a1565b1f737f32f56a7f08ddc2ad4528357985",
+      "rows": 102,
+      "cols": 6,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 3,
+      "column_stats": {
+        "N_Subjects": {
+          "count": 102,
+          "mean": 24.166666666666668,
+          "sd": 3.8668003846231125,
+          "min": 20.0,
+          "max": 28.0
+        },
+        "Subject_MPJPE_miss_Mean_mm": {
+          "count": 102,
+          "mean": 9.09855882352941,
+          "sd": 3.8030507518646144,
+          "min": 4.51,
+          "max": 24.265
+        },
+        "Subject_MPJPE_miss_SD_mm": {
+          "count": 102,
+          "mean": 1.8412647058823526,
+          "sd": 1.5412785673934313,
+          "min": 0.226,
+          "max": 9.121
+        }
+      }
+    },
+    {
+      "file": "results_reviewer_revision_v6\\v6_table8_noncircular_bvh_retargeting.csv",
+      "sha256": "a711729d6b9b89eafc47a2740f78efac11a59fe34f91eb2132b6a8a916cf6281",
+      "rows": 59,
+      "cols": 13,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 10,
+      "column_stats": {
+        "MPJPE_miss_mm": {
+          "count": 59,
+          "mean": 20.73135593220339,
+          "sd": 25.49033897162549,
+          "min": 0.0,
+          "max": 189.0
+        },
+        "MPJPE_all_mm": {
+          "count": 59,
+          "mean": 17.80322033898305,
+          "sd": 24.201694186969206,
+          "min": 0.0,
+          "max": 189.0
+        },
+        "PostBVH_GT_FK_MPJPE_mm": {
+          "count": 59,
+          "mean": 23.07135593220339,
+          "sd": 20.679044153327446,
+          "min": 4.92,
+          "max": 166.52
+        },
+        "Self_IK_Fit_Residual_mm": {
+          "count": 59,
+          "mean": 12.787288135593219,
+          "sd": 12.195161820547506,
+          "min": 1.6,
+          "max": 87.61
+        },
+        "PreBVH_3D_BL_Flicker_mm": {
+          "count": 59,
+          "mean": 2.342983050847458,
+          "sd": 2.0667237648987897,
+          "min": 0.148,
+          "max": 11.297
+        },
+        "BVH_SO3_AngJitter_deg_s2": {
+          "count": 59,
+          "mean": 47138.08305084746,
+          "sd": 52010.46104846121,
+          "min": 3218.8,
+          "max": 162306.9
+        },
+        "BVH_RotPop_P99_deg": {
+          "count": 59,
+          "mean": 80.26033898305086,
+          "sd": 41.89945761175163,
+          "min": 22.02,
+          "max": 142.48
+        },
+        "BVH_Capsule_SelfPen_pct": {
+          "count": 59,
+          "mean": 1.8108474576271187,
+          "sd": 0.4449420269699352,
+          "min": 0.76,
+          "max": 2.67
+        },
+        "Subj_BVR_12pct": {
+          "count": 59,
+          "mean": 45.117796610169485,
+          "sd": 16.78567606393727,
+          "min": 2.74,
+          "max": 74.79
+        },
+        "Clin_IP_AVR_pct": {
+          "count": 59,
+          "mean": 7.4979661016949155,
+          "sd": 4.230423790485647,
+          "min": 0.0,
+          "max": 14.53
+        }
+      }
+    },
+    {
+      "file": "results_reviewer_revision_v6\\v7_canonical_5seed_internal_ablation.csv",
+      "sha256": "3cf5c49e8699b48ec57b65ae44c8434cb2707e497ed3ae77ca6575b20940edb4",
+      "rows": 27,
+      "cols": 14,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 11,
+      "column_stats": {
+        "Pose_Backbone_Params": {
+          "count": 27,
+          "mean": 265811.51851851854,
+          "sd": 36054.2878559225,
+          "min": 172571.0,
+          "max": 284039.0
+        },
+        "Cls_Head_Params": {
+          "count": 27,
+          "mean": 223722.0,
+          "sd": 0.0,
+          "min": 223722.0,
+          "max": 223722.0
+        },
+        "Total_DualHead_Params": {
+          "count": 27,
+          "mean": 489533.51851851854,
+          "sd": 36054.2878559225,
+          "min": 396293.0,
+          "max": 507761.0
+        },
+        "Single14Cls_Equiv_Params": {
+          "count": 27,
+          "mean": 471137.51851851854,
+          "sd": 36054.2878559225,
+          "min": 377897.0,
+          "max": 489365.0
+        },
+        "MPJPE_miss_Mean": {
+          "count": 27,
+          "mean": 33.61333333333333,
+          "sd": 7.522664728364851,
+          "min": 19.25,
+          "max": 45.16
+        },
+        "MPJPE_miss_SD": {
+          "count": 27,
+          "mean": 1.3455555555555558,
+          "sd": 1.071822076700496,
+          "min": 0.06,
+          "max": 3.12
+        },
+        "MPJPE_all_Mean": {
+          "count": 27,
+          "mean": 11.891481481481483,
+          "sd": 2.230972026345508,
+          "min": 8.8,
+          "max": 15.41
+        },
+        "MPJPE_all_SD": {
+          "count": 27,
+          "mean": 0.32814814814814813,
+          "sd": 0.29557033572708774,
+          "min": 0.01,
+          "max": 0.88
+        },
+        "BLCE_Mean": {
+          "count": 27,
+          "mean": 4.783333333333333,
+          "sd": 0.42040273731085714,
+          "min": 4.21,
+          "max": 5.49
+        },
+        "MacroF1_Mean": {
+          "count": 27,
+          "mean": 85.63185185185186,
+          "sd": 1.4059626787831379,
+          "min": 83.74,
+          "max": 88.09
+        },
+        "MacroF1_SD": {
+          "count": 27,
+          "mean": 0.7366666666666667,
+          "sd": 0.28419928002940253,
+          "min": 0.22,
+          "max": 1.57
+        }
+      }
+    },
+    {
+      "file": "results_reviewer_revision_v6\\v7_step3_full_78pair_nonselective_subject_tost.csv",
+      "sha256": "6ba55eb2b0562ecf23a00a9aee7b9e1e7ebb2f8820e35452b2193334c7890c57",
+      "rows": 78,
+      "cols": 19,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 12,
+      "column_stats": {
+        "N_Subjects": {
+          "count": 78,
+          "mean": 24.166666666666668,
+          "sd": 3.87270390009816,
+          "min": 20.0,
+          "max": 28.0
+        },
+        "df": {
+          "count": 78,
+          "mean": 23.166666666666668,
+          "sd": 3.87270390009816,
+          "min": 19.0,
+          "max": 27.0
+        },
+        "OOF_Paired_Delta_mm": {
+          "count": 78,
+          "mean": -2.890641025641026,
+          "sd": 5.8751531264363015,
+          "min": -29.18,
+          "max": 2.52
+        },
+        "Table2_4_5Seed_Delta_mm": {
+          "count": 78,
+          "mean": -2.342307692307693,
+          "sd": 5.113563812561145,
+          "min": -26.6,
+          "max": 2.71
+        },
+        "CI95_Low_mm": {
+          "count": 78,
+          "mean": -3.3535897435897426,
+          "sd": 6.370911161231887,
+          "min": -31.44,
+          "max": 2.35
+        },
+        "CI95_High_mm": {
+          "count": 78,
+          "mean": -2.4283333333333337,
+          "sd": 5.392121336804515,
+          "min": -26.92,
+          "max": 2.68
+        },
+        "Cohens_dz": {
+          "count": 78,
+          "mean": -1.3364102564102562,
+          "sd": 2.80356497281168,
+          "min": -7.86,
+          "max": 8.53
+        },
+        "p_PairedT_Holm": {
+          "count": 78,
+          "mean": 0.05868633333333335,
+          "sd": 0.20216878195202487,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "p_Wilcoxon_Raw": {
+          "count": 78,
+          "mean": 0.027896910256410255,
+          "sd": 0.11795476190650557,
+          "min": 0.0,
+          "max": 0.707934
+        },
+        "Apriori_Sensor_Margin_mm": {
+          "count": 78,
+          "mean": 1.3333333333333333,
+          "sd": 0.37509017674772654,
+          "min": 0.5,
+          "max": 1.5
+        },
+        "p_TOST_SensorMargin": {
+          "count": 78,
+          "mean": 0.4252141025641025,
+          "sd": 0.48253869280947315,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "p_TOST_Strict_0p50mm": {
+          "count": 78,
+          "mean": 0.7282910256410255,
+          "sd": 0.3892543928922927,
+          "min": 0.0,
+          "max": 1.0
+        }
+      }
+    },
+    {
+      "file": "results_reviewer_revision_v6\\v7_step4_fair_regime_matched_bvh_so3_metrology.csv",
+      "sha256": "08716addabee8141e4e3a62b941155c11f04c02aab02106dcfef9f923e9aa79b",
+      "rows": 50,
+      "cols": 16,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 12,
+      "column_stats": {
+        "MPJPE_miss_mm": {
+          "count": 50,
+          "mean": 43.99739999999999,
+          "sd": 95.85184611318721,
+          "min": 0.0,
+          "max": 681.17
+        },
+        "MPJPE_all_mm": {
+          "count": 50,
+          "mean": 16.3574,
+          "sd": 27.08861217243459,
+          "min": 0.0,
+          "max": 195.57
+        },
+        "PostBVH_GT_FK_Miss_mm": {
+          "count": 50,
+          "mean": 43.668,
+          "sd": 76.86141087459072,
+          "min": 3.37,
+          "max": 554.49
+        },
+        "PostBVH_GT_FK_All_mm": {
+          "count": 50,
+          "mean": 21.1144,
+          "sd": 22.641278373081033,
+          "min": 3.3,
+          "max": 168.78
+        },
+        "Self_IK_Fit_Residual_mm": {
+          "count": 50,
+          "mean": 13.045800000000002,
+          "sd": 11.93177854063916,
+          "min": 4.62,
+          "max": 87.12
+        },
+        "PreBVH_3D_BL_Flicker_mm": {
+          "count": 50,
+          "mean": 6.95506,
+          "sd": 10.3678182075151,
+          "min": 2.194,
+          "max": 74.31
+        },
+        "PostBVH_FK_BL_Flicker_mm": {
+          "count": 50,
+          "mean": 0.0,
+          "sd": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "BVH_SO3_AngJitter_deg_s2": {
+          "count": 50,
+          "mean": 57741.337999999996,
+          "sd": 57767.821654623294,
+          "min": 2781.9,
+          "max": 162306.9
+        },
+        "BVH_RotPop_P99_deg": {
+          "count": 50,
+          "mean": 90.81580000000002,
+          "sd": 42.417282052176304,
+          "min": 23.63,
+          "max": 142.48
+        },
+        "BVH_Capsule_SelfPen_pct": {
+          "count": 50,
+          "mean": 1.3419999999999999,
+          "sd": 0.4994731918609397,
+          "min": 0.16,
+          "max": 2.13
+        },
+        "Subj_BVR_12pct": {
+          "count": 50,
+          "mean": 52.65299999999999,
+          "sd": 16.024817010003005,
+          "min": 2.46,
+          "max": 92.62
+        },
+        "Clin_IP_AVR_pct": {
+          "count": 50,
+          "mean": 11.618799999999998,
+          "sd": 4.554544104518036,
+          "min": 0.0,
+          "max": 18.31
+        }
+      }
+    },
+    {
+      "file": "results_reviewer_revision_v6\\v7_step5_duallmc2_pure_geometric_shadow_5seed.csv",
+      "sha256": "f7bf986bc30a0af15b0e0bef86b76e080f5a7867ce351a791ef8c680376ee06b",
+      "rows": 54,
+      "cols": 15,
+      "nan_cells": 66,
+      "inf_cells": 0,
+      "numeric_columns_audited": 10,
+      "column_stats": {
+        "N_Seeds": {
+          "count": 54,
+          "mean": 4.555555555555555,
+          "sd": 1.2688825371490309,
+          "min": 1.0,
+          "max": 5.0
+        },
+        "All21_Mean": {
+          "count": 54,
+          "mean": 19.577962962962964,
+          "sd": 1.8969313646982486,
+          "min": 16.71,
+          "max": 26.89
+        },
+        "All21_SD": {
+          "count": 54,
+          "mean": 0.09462962962962963,
+          "sd": 0.0799696395919352,
+          "min": 0.0,
+          "max": 0.32
+        },
+        "Shadow_Mean": {
+          "count": 54,
+          "mean": 27.937407407407406,
+          "sd": 5.056842621892202,
+          "min": 19.65,
+          "max": 39.51
+        },
+        "Shadow_SD": {
+          "count": 54,
+          "mean": 0.15796296296296297,
+          "sd": 0.11905888236624973,
+          "min": 0.0,
+          "max": 0.5
+        },
+        "Unocc_Mean": {
+          "count": 54,
+          "mean": 15.572592592592592,
+          "sd": 2.0816087620959567,
+          "min": 13.49,
+          "max": 20.84
+        },
+        "Unocc_SD": {
+          "count": 54,
+          "mean": 0.10537037037037038,
+          "sd": 0.12569374225222857,
+          "min": 0.0,
+          "max": 0.48
+        },
+        "F1_17_Mean": {
+          "count": 24,
+          "mean": 81.4175,
+          "sd": 1.0441982570374275,
+          "min": 79.46,
+          "max": 83.49
+        },
+        "F1_17_SD": {
+          "count": 24,
+          "mean": 0.8708333333333332,
+          "sd": 0.4135205863827324,
+          "min": 0.44,
+          "max": 1.98
+        },
+        "Delta_vs_Raw_mm": {
+          "count": 54,
+          "mean": -1.2920370370370367,
+          "sd": 1.8969313646982486,
+          "min": -4.16,
+          "max": 6.02
+        }
+      }
+    },
+    {
+      "file": "results_reviewer_revision_v6\\v7_step6_canonical_o1_latency_and_udp_rig.csv",
+      "sha256": "54e94acd6621d2237d8e1863f66c6ae611219701aa9db5dea8aca2cdc8c370f9",
+      "rows": 18,
+      "cols": 11,
+      "nan_cells": 0,
+      "inf_cells": 0,
+      "numeric_columns_audited": 7,
+      "column_stats": {
+        "Window_Size_W": {
+          "count": 18,
+          "mean": 223.33333333333334,
+          "sd": 220.26721739474425,
+          "min": 30.0,
+          "max": 600.0
+        },
+        "Mean_ms": {
+          "count": 18,
+          "mean": 9.832444444444445,
+          "sd": 16.71385249786121,
+          "min": 2.286,
+          "max": 71.676
+        },
+        "SD_ms": {
+          "count": 18,
+          "mean": 0.7717222222222222,
+          "sd": 0.5263597299941145,
+          "min": 0.214,
+          "max": 2.011
+        },
+        "P50_ms": {
+          "count": 18,
+          "mean": 9.586444444444446,
+          "sd": 16.693365770030507,
+          "min": 2.219,
+          "max": 71.364
+        },
+        "P95_ms": {
+          "count": 18,
+          "mean": 11.527000000000001,
+          "sd": 17.265282798658323,
+          "min": 2.657,
+          "max": 75.314
+        },
+        "P99_ms": {
+          "count": 18,
+          "mean": 12.62861111111111,
+          "sd": 17.253004192412366,
+          "min": 3.124,
+          "max": 76.393
+        },
+        "Throughput_Hz": {
+          "count": 18,
+          "mean": 250.04444444444445,
+          "sd": 143.04937124775867,
+          "min": 14.0,
+          "max": 437.5
+        }
+      }
+    }
+  ],
+  "edge_case_warnings": [
+    "baseline_v5_snapshot\\superseded_v5_csv_archive\\v5_step4_duallmc2_selective_shadow_5seed.csv: NaN=66, Inf=0",
+    "baseline_v5_snapshot\\verified_csv\\v5_step3_complete_5seed_symmetric_benchmarks.csv: NaN=250, Inf=0",
+    "baseline_v5_snapshot\\verified_csv\\v5_step4_duallmc2_selective_shadow_5seed.csv: NaN=66, Inf=0",
+    "JVCIR_Submission_Package_Final\\07_Supplementary_Media_and_Verified_CSVs\\verified_csv\\table2_4_5seed_symmetric_benchmarks.csv: NaN=250, Inf=0",
+    "JVCIR_Submission_Package_Final\\07_Supplementary_Media_and_Verified_CSVs\\verified_csv\\table6_duallmc2_pure_geometric_shadow_5seed.csv: NaN=66, Inf=0",
+    "JVCIR_Submission_Package_v6\\verified_csv\\canonical_5seed_symmetric_benchmarks.csv: NaN=250, Inf=0",
+    "JVCIR_Submission_Package_v6\\verified_csv\\v5_step3_complete_5seed_symmetric_benchmarks.csv: NaN=250, Inf=0",
+    "JVCIR_Submission_Package_v6\\verified_csv\\v7_step5_duallmc2_pure_geometric_shadow_5seed.csv: NaN=66, Inf=0",
+    "results_reviewer_revision_v6\\v5_step3_complete_5seed_symmetric_benchmarks.csv: NaN=250, Inf=0",
+    "results_reviewer_revision_v6\\v5_step4_duallmc2_selective_shadow_5seed.csv: NaN=66, Inf=0",
+    "results_reviewer_revision_v6\\v7_step5_duallmc2_pure_geometric_shadow_5seed.csv: NaN=66, Inf=0"
+  ]
+}

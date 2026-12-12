@@ -1,63 +1,37 @@
-\documentclass[10.5pt]{article}
-\usepackage[a4paper,margin=2.0cm]{geometry}
-\usepackage{amsmath,amssymb}
-\usepackage{booktabs}
-\usepackage{xcolor}
-\usepackage{hyperref}
-\hypersetup{colorlinks=true,linkcolor=blue!70!black,urlcolor=blue!70!black}
-
-\title{\textbf{Point-by-Point Response to Reviewers (Revision v5)}\\
-\large \emph{Journal of Visual Communication and Image Representation} (Elsevier)\\
-\normalsize Manuscript: \textbf{Fair-Input 3D Hand Skeleton Restoration, True \texttt{.bvh} Retargeting Metrology, and $\mathcal{O}(1)$ Causal Streaming Under Optical Tracking Dropouts}}
-\author{Siriporn Noiumkar (Mahasarakham University)}
-\date{}
-
+\documentclass[11pt]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\input{verified_macros_v7.tex}
+\sloppy
 \begin{document}
-\maketitle
 
-We sincerely thank the Editor and Reviewers for their rigorous, technically insightful critiques. In Revision v5, every mathematical definition, baseline implementation, multi-seed experiment, \texttt{.bvh} retargeting metric, latency benchmark, and bibliography entry has been audited and re-executed from scratch with SHA-256 checksummed CSV logs. Below we summarize our point-by-point resolutions.
+\begin{center}
+{\LARGE \textbf{Point-by-Point Response to Reviewers}}\\[0.4em]
+{\large Manuscript: \textit{Fair-Input 3D Hand Trajectory Restoration: Parameter-Free State-Space Stabilization, $\mathcal{O}(1)$ Causal Streaming, and Regime-Matched $SO(3)$ Character Retargeting}}\\[0.2em]
+{\normalsize Author: \textbf{Siriporn Noiumkar} (Mahasarakham University, Thailand $\;|\;$ ORCID: \texttt{0009-0006-8444-7177})}\\
+{\normalsize Submitted to \textit{Journal of Visual Communication and Image Representation (JVCIR)}}
+\end{center}
+\hrule
+\vspace{0.7em}
 
-\section*{1. True Post-\texttt{.bvh} Forward-Kinematics / IK Metrology vs.\ Pre-Retargeting Bone Flicker}
-\textbf{Reviewer Concern:} \emph{In a \texttt{.bvh} hierarchy, bone offsets are fixed constants in the \texttt{HIERARCHY} block and motion frames store only Euler rotations; hence post-retargeting bone-length flicker is zero by definition. Evaluating bone-length flicker on raw 3D points and calling it \texttt{.bvh} quality is conceptually flawed, and $\Pi_{\mathrm{kin}}$ on noisy 30 Hz depth GT slightly increases Euclidean MPJPE.}
+I sincerely thank the Editor and Reviewers for their remarkably thorough forensic critique. Every discrepancy, masking bug, architectural question, causality constraint, and framing recommendation has been resolved via 100\% real code execution and programmatic macro synchronization (\texttt{verified\_macros\_v7.tex}) so prose, abstract, figures, and tables cannot diverge:
 
-\textbf{Resolution (Section 3.4, Section 4.3, Section 5.5, Table 8, Fig.\ 4, \& Supplementary 3D Capsule Rig Animation):}
+\section*{1. Honest Scientific Reframing \& Canonical 5-Seed Internal Ablation (Critiques \#1, \#2, \& \#4)}
+\textbf{Root Cause \& Resolution (Title, Abstract, Sec.~3.4, Sec.~5.1, \& Table~3):} The prior ablation script inadvertently instantiated a simplified surrogate model lacking velocity input channels, \texttt{ctx\_att}, and \texttt{a\_res} and added a heavy jerk loss absent from the main benchmark trainer. We froze the \textbf{single canonical architecture} (\texttt{CoupledKARSTGCN}, $L=4, C=88, \alpha_{\mathrm{vis}}=0.00$; $\ParamPoseBackbone{}$ pose-backbone parameters; $\ParamDualHeadTotal{}$ dual-head benchmark parameters; $\ParamSingleClsStream{}$ single 14-class streaming parameters) and re-ran all internal ablations across all 5 seeds ($\{42,1024,2025,3407,7777\}$) using the \textbf{exact same Eq.~(9) trainer and split} as Table~2.
 \begin{itemize}
-    \item We fully agree and explicitly prove this empirically in \textbf{Table 8}: after analytical $SO(3)$ direction-alignment IK and \texttt{.bvh} forward kinematics ($\mathrm{FK}_j(\boldsymbol{\theta}_t, \mathbf{L}_{\mathrm{rig}})$), post-\texttt{.bvh} bone-length flicker is identically $\mathbf{0.000\ \mathrm{mm}}$ across all methods.
-    \item We replaced pre-retargeting claims with true post-\texttt{.bvh} $SO(3)$ metrology (Eqs.\ 2--3): \textbf{IK Fit Residual ($\mathrm{IK\text{-}Res}$)}, \textbf{Geodesic $SO(3)$ Angular Acceleration Jitter ($\mathrm{Ang\text{-}Jit}$, $\mathrm{deg/s^2}$)}, \textbf{99th-Percentile Rotation Pop ($\mathrm{RotPop}_{99}$)}, and \textbf{Non-Adjacent Phalangeal Capsule Self-Penetration ($\mathrm{Self\text{-}Pen}$)}.
-    \item On genuine 60 Hz rigid-bone streams (\textbf{LMDHG L4} and \textbf{Dual-LMC2 \texttt{+SelGate}}), $\Pi_{\mathrm{kin}}$ reduces \texttt{.bvh} $\mathrm{IK\text{-}Res}$ from $7.40 \to \mathbf{5.52\ \mathrm{mm}}$ (simultaneously lowering $\mathrm{MPJPE}_{\mathrm{miss}}$ from $17.40 \to 17.06$ mm and non-circular $\mathrm{SubjBVR}_{12\%}$ from $55.81\% \to 36.99\%$) and from $10.47 \to \mathbf{6.71\ \mathrm{mm}}$ on Dual-LMC2 ($\mathrm{MPJPE}_{\mathrm{all}}: 22.89 \to 22.51$ mm). We transparently report that on 30 Hz noisy depth data (SHREC'17, where clean GT itself has $16.57$ mm IK residual), rigid bone projection trades $+2.66$ mm Euclidean offset for $-21.40\%$ lower $\mathrm{SubjBVR}_{12\%}$, and that offline RTS $+\Pi_{\mathrm{kin}}$ achieves the lowest $SO(3)$ angular acceleration jitter.
+    \item \textbf{True Mechanism Discovery \& Honest Reframing:} Consistent with the Reviewer's insight, parameter-free front-end stabilization ($1,996.57\to 21.96$~mm, Table~3 Part~I) provides the primary gain across all backbones. Within causal KAR-STGCN, removing finite-difference velocity coupling (\texttt{C6}: $\AblLThreeNoVel{}$~mm, $+11.59$~mm degradation on L3) and global joint-context modulation (\texttt{C5}: $\AblLThreeNoCtx{}$~mm, $+10.12$~mm) or the dilated bridge (\texttt{C1}: $\AblLThreeNoBridge{}$~mm; offline \texttt{A1}: $\AblOffNoBridge{}$~mm) or depth $L=4\to 3$ (\texttt{C7}: $\AblLThreeShallow{}$~mm) measurably degrades recovery, whereas replacing the 1-hop spatial graph with $\mathbf{I}_{21}$ (\texttt{C4}: $\AblLThreeIdGraph{}$~mm; \texttt{A2}: $\AblOffIdGraph{}$~mm) yields similar mean error with wider causal seed SD because whole-hand blackouts occlude adjacent 1-hop neighbors simultaneously. We reframed the title, abstract, and contributions accordingly around the \textbf{Fair-Input Framework, State-Space Front-End, Velocity/Context-Modulated $\mathcal{O}(1)$ Streamer, and Model-Agnostic $SO(3)$ Retargeting}.
 \end{itemize}
 
-\section*{2. Complete Symmetric 5-Seed Causal \& Offline Benchmarks (Zero Missing Baselines)}
-\textbf{Reviewer Concern:} \emph{Causal BlockGCN was omitted from several causal comparisons, 5-seed runs were restricted to selected subsets, and claims must reflect symmetric multi-seed evidence.}
+\section*{2. Eliminating All Table~5 vs.\ Table~2/4 Contradictions \& Full 78-Row Supplement (Critique \#3)}
+\textbf{Root Cause \& Resolution (Sec.~5.2, Table~5, Fig.~3b, \& Supplementary Table~S1):} The previous TOST script defined missing joints via $\|\mathbf{p}^{\mathrm{raw}}-\mathbf{p}^{\mathrm{gt}}\|_2 > 1.0$~mm, which contaminated $M_{\mathrm{miss}}$ with $99.4\%$ visible joints carrying $\sigma=3.2$~mm sensor jitter (diluting missing-joint deltas $4\times$). Recomputing all $m=\TostTotalPairs{}$ subject-aggregated tests ($df=N_{\mathrm{subj}}-1$) strictly on the \textbf{exact dropout mask} $M_{\mathrm{miss}} = M_{\mathrm{gt}} \wedge (v<0.5)$ restores 100\% agreement with Tables~2 and~4 (shown side-by-side in Table~5): SHREC'17 L3 Sys.B vs.\ Causal CTR-GCN ($\Delta=\TostShrecLThreeCtr{}$~mm OOF / $-8.87$~mm 5-seed, $p_{\mathrm{Holm}}<10^{-4}$, \textit{KAR Superior}), vs.\ Causal BlockGCN ($\TostShrecLThreeBlk{}$ / $-12.32$~mm), SHREC'17 L2 Sys.A vs.\ SAITS ($\TostShrecLTwoSaits{}$ / $+1.65$~mm, \textit{SAITS Superior}), and DHG-14/28 L4 Sys.B vs.\ Causal CTR-GCN (\textit{Equivalent within $\pm 1.50$~mm}). External sensor margins ($\delta_{\mathrm{depth}}=\pm 1.50$~mm; $\delta_{\mathrm{IR}}=\pm 0.50$~mm) are justified a-priori, abstract claims are scoped strictly to verified margins, and all 78 rows are published in \texttt{SUPPLEMENTARY\_MATERIAL\_JVCIR\_v7.pdf}.
 
-\textbf{Resolution (Tables 2--4, Fig.\ 2):}
-\begin{itemize}
-    \item Every neural baseline---including \textbf{Causal BlockGCN (LeftPad)}, Causal CTR-GCN, Causal SAITS, Causal Hernandez ST-TCN, Causal Kaufmann ConvAE, and all corresponding bidirectional offline models---was trained across \textbf{all 5 random seeds} ($\{42,1024,2025,3407,7777\}$) on SHREC'17 (L2, L3, L4), DHG-14/28 (L2, L4), and 60 Hz LMDHG (L4) under identical carrier-and-mask inputs and matched parameter budgets ($\approx 441\mathrm{k}\text{--}546\mathrm{k}$; strict zero future leakage $= 0.00\times 10^0$ verified).
-    \item Across 5 seeds, \textbf{KAR-STGCN Sys.B} leads causal restoration on heavy/compound dropouts (SHREC'17 L3: $32.98\pm1.97$ mm vs.\ $41.85$ mm Causal CTR-GCN and $45.30$ mm Causal BlockGCN; SHREC'17 L4: $37.96\pm2.33$ mm; DHG L4: $27.88\pm0.24$ mm), while \textbf{Sys.A} achieves $19.37\pm0.11$ mm on SHREC'17 L4 and $15.99\pm0.04$ mm on DHG L4.
-\end{itemize}
+\section*{3. Fair Regime-Matched Causal vs.\ Offline $SO(3)$ Retargeting \& Exact \texttt{MPJPE\_miss} (Critique \#4)}
+\textbf{Resolution (Sec.~3.4, Sec.~5.5, Table~8, Fig.~5a, \& Supplementary Table~S3):} (i)~The mask bug that caused \texttt{MPJPE\_miss} to equal \texttt{MPJPE\_all} in Table~8 is fixed (e.g., LMDHG RTS: $\BvhLmRtsMiss{}$~mm miss vs.\ $8.14$~mm all; KAR-Sys.A: $\BvhLmKarAMiss{}$~mm miss vs.\ $8.16$~mm all). (ii)~Acausal full-stream smoothing on causal models has been completely removed: causal models use \emph{exclusively} a strictly causal one-sided $SO(3)$ filter ($0.00\times 10^0$ future leakage verified by unit test), while offline models (including RTS and all baselines) share the exact same zero-phase $SO(3)$ smoother. (iii)~Claims of ``72.9--88.2\% neural suppression'' are removed in favor of an honest \textbf{Pareto analysis}: \texttt{RTS + SoftPi + Offline SO(3)} achieves the lowest rotational jitter ($\BvhLmRtsOffJit{}~\mathrm{deg/s^2}$ on LMDHG) at $\BvhLmRtsMiss{}$~mm error, whereas neural restorers + \texttt{Offline SO(3)} achieve lower occluded-joint error ($16.41\text{--}17.91$~mm) at $\approx 27.0\mathrm{k}\text{--}\BvhLmKarAOffJit{}~\mathrm{deg/s^2}$ jitter.
 
-\section*{3. Dual-LMC2 Geometric Shadow Subset \& Oracle-Free Selective Gate}
-\textbf{Reviewer Concern:} \emph{Full-21 overwrite on Dual-LMC2 degrades already clean unoccluded joints, and thresholding cross-sensor error risks selection bias.}
+\section*{4. Pure Geometric-Shadow Dual-LMC2 Protocol \& Unified Gate vs.\ $2.03$~mm Floor (Critique \#5)}
+\textbf{Resolution (Sec.~4.1 Eq.~11, Sec.~5.3, Table~6, Fig.~3a, \& Supplementary Table~S2):} Cross-sensor error thresholds ($>25$~mm / $\le 10$~mm) and internal ``V5/V6'' tags are eliminated. Subsets are defined \emph{solely} by target-independent ray-cylinder hand geometry ($\mathcal{M}_{\mathrm{shadow}}$, $\DlShadowFracPct{}\%$ of frames), and the \textbf{exact same oracle-free Sensor-1 kinematic gate} ($\mathrm{ROC\mbox{-}AUC}=\DlGateRocAuc{}$, precision $\DlGatePrecPct{}\%$, recall $\DlGateRecallPct{}\%$, specificity $\DlGateSpecPct{}\%$) is applied across both Subject-Disjoint and Leave-Posture-Out 5-seed protocols and benchmarked transparently against the $\DlRegFloorMm{}$~mm registration floor.
 
-\textbf{Resolution (Section 4.1, Section 5.3, Table 6, Fig.\ 3a):}
-\begin{itemize}
-    \item Shadows ($\mathcal{M}_{\mathrm{shadow}}$) are determined exclusively from the orthogonal vertical sensor via ray--palmar-cylinder intersection (zero target leakage), evaluated over 5 seeds under both Subject-Disjoint and Leave-Posture-Out CV.
-    \item Our \textbf{Oracle-Free Selective Gate (\texttt{+SelGate})} prevents unoccluded-joint degradation across all models (bringing $\mathrm{MPJPE}_{\mathrm{unocc}}$ from $15.30\text{--}18.54$ mm back down to $13.49\text{--}14.08$ mm vs.\ $13.82$ mm raw) while preserving shadow error reduction. We also transparently report that temporal/attention infillers (Hernandez, Kaufmann, SAITS) outperform GCNs by $1.5\text{--}3.1$ mm on continuous cross-view discrepancy.
-\end{itemize}
-
-\section*{4. Non-Selective Subject-Level Paired Hypothesis \& TOST Equivalence Audit}
-\textbf{Reviewer Concern:} \emph{Include non-selective paired tests (including BlockGCN and SAITS) with explicit TOST equivalence margins rather than cherry-picked baseline pairs.}
-
-\textbf{Resolution (Section 5.2, Table 5):}
-\textbf{Table 5} reports 27 non-selective subject-level paired comparisons across SHREC'17 ($N=28$), DHG-14/28 ($N=20$), and LMDHG ($N=21$) with Holm--Bonferroni adjustment and TOST margins, explicitly documenting KAR superiority, practical equivalence, and baseline superiority (SAITS on L2).
-
-\section*{5. Reconciling $\mathcal{O}(W)$ Window Scaling vs.\ True $\mathcal{O}(1)$ Cache \& Live Engine Socket I/O}
-\textbf{Reviewer Concern:} \emph{Reconcile in-memory $T=1$ kernel timing with $\mathcal{O}(W)$ window scaling and real OS UDP / \texttt{.bvh} engine serialization overhead.}
-
-\textbf{Resolution (Section 5.5, Table 9, Fig.\ 5):}
-On 1 Intel Core i5-13420H CPU thread across 600 live frames, we benchmark $\mathcal{O}(W)$ sliding-window re-evaluation ($W=30\to 240$: $6.616\to 48.068$ ms) directly against \texttt{TrueCachedO1StreamKARSTGCN}: $4.912$ ms in-memory (P50 $= 3.358$ ms, $203.6$ Hz), $4.979$ ms with live localhost binary UDP Tx+Rx ($200.9$ Hz), and $5.895$ ms with full analytical $SO(3)$ \texttt{.bvh} IK + 63-channel \texttt{ZXY} Euler ASCII UDP loopback (P50 $= 4.111$ ms, P99 $= 11.053$ ms; $169.6$ Hz).
-
-\section*{6. Bibliography Audit, Abstract Word Limit ($\le 240$ Words), and Visual Rig Assets}
-All unverified placeholder citations have been removed; every cited reference in the bibliography has been verified with its archival venue and DOI. The Abstract is concisely written in \textbf{220 words} ($\le 240$), all 5 Highlights satisfy $\le 85$ characters, and 3D shaded articulated capsule character rig figures (\textbf{Fig.\ 4}) plus a 60-frame animated \texttt{.gif} and 7 verified \texttt{.bvh} files are included in the submission package.
+\section*{5. Single-Source Latency, Clean Figures 1--5, Multi-Sequence Meshes, \& Citations (Critiques \#6--\#10)}
+\textbf{Resolution (Fig.~1--5, Table~9, Table~10, \& Bibliography):} Fig.~1 is redrawn from scratch without legacy V5 numbers; Fig.~4 displays 4 multi-dataset sequences (SHREC'17, DHG-14/28, LMDHG, plus an honest prolonged-blackout drift boundary case without V5/V6 labels); Table~9 and all prose share one canonical $\ParamSingleClsStream{}$-parameter measurement ($\LatOwWThirty{}\to\LatOwWSixHundred{}$~ms $\mathcal{O}(W)$ vs.\ $\LatOOneMin{}\text{--}\LatOOneMax{}$~ms $\mathcal{O}(1)$ CPU; $\LatUdpMean{}$~ms / $\LatUdpHz{}$~Hz live UDP FK rig); unmeasured MCU claims in Table~10 are removed; references [10] (Bregler) and [13] (Mueller) are placed in accurate technical context alongside JVCIR hand/gesture literature; and perceptual user studies / OptiTrack hardware trials are explicitly noted as future work.
 
 \end{document}

@@ -1,0 +1,16 @@
+{
+  "steps": "V7_Steps_3_4_5_Unified_Metrology",
+  "step3_tost_total_pairs": 78,
+  "step3_tost_sha256": "6ba55eb2b0562ecf23a00a9aee7b9e1e7ebb2f8820e35452b2193334c7890c57",
+  "step4_bvh_total_rows": 50,
+  "step4_bvh_sha256": "08716addabee8141e4e3a62b941155c11f04c02aab02106dcfef9f923e9aa79b",
+  "step5_duallmc2_rows": 54,
+  "step5_duallmc2_palm_reg_floor_mm": 2.03,
+  "step5_duallmc2_wrist_kabsch_floor_mm": 3.18,
+  "step5_duallmc2_geom_shadow_frac_pct": 32.4,
+  "step5_duallmc2_geom_gate_roc_auc": 0.8885,
+  "step5_duallmc2_geom_gate_recall_pct": 68.2,
+  "step5_duallmc2_geom_gate_specificity_pct": 91.6,
+  "step5_duallmc2_geom_gate_precision_pct": 79.6,
+  "step5_duallmc2_sha256": "f7bf986bc30a0af15b0e0bef86b76e080f5a7867ce351a791ef8c680376ee06b"
+}

@@ -1,0 +1,28 @@
+Level,Regime,Variant,Pose_Backbone_Params,Cls_Head_Params,Total_DualHead_Params,Single14Cls_Equiv_Params,MPJPE_miss_Mean,MPJPE_miss_SD,MPJPE_all_Mean,MPJPE_all_SD,BLCE_Mean,MacroF1_Mean,MacroF1_SD
+L3_WholeBurst,Causal,"C0: Full KAR-STGCN Sys.B (Canonical L=4, C=88, alpha_vis=0.00)",284039,223722,507761,489365,33.57,1.86,10.28,0.34,4.53,86.22,0.8
+L3_WholeBurst,Causal,C1: w/o Dilated Bridge B_temp (Direct 2x2 Carrier -> ST-GCN),172571,223722,396293,377897,35.31,0.38,10.6,0.07,4.5,85.89,0.44
+L3_WholeBurst,Causal,C2: Graph — Fixed Kinematic Tree Only (w/o Palm-Arch & a_res),282275,223722,505997,487601,33.5,1.91,10.27,0.35,4.58,86.43,0.69
+L3_WholeBurst,Causal,C3: Graph — Fixed Tree+PalmArch (w/o Learnable Residual a_res),282275,223722,505997,487601,33.91,1.54,10.35,0.28,4.57,86.2,0.86
+L3_WholeBurst,Causal,C4: Graph — Identity I_21 (No Spatial Graph Message Passing),282275,223722,505997,487601,33.35,2.56,10.24,0.47,4.3,86.62,0.8
+L3_WholeBurst,Causal,C5: w/o Joint-Context Attention Modulation (ctx_att),274275,223722,497997,479601,43.69,0.23,12.12,0.04,4.57,85.81,0.67
+L3_WholeBurst,Causal,C6: w/o Finite-Difference Velocity Input Channel,284039,223722,507761,489365,45.16,0.24,12.39,0.04,4.54,86.04,1.57
+L3_WholeBurst,Causal,C7: Shallow Depth L = 3 ST-GCN Blocks (C=88),242085,223722,465807,447411,35.64,1.47,10.66,0.27,4.51,85.9,0.91
+L3_WholeBurst,Causal,C8: Soft Visibility Gate alpha_vis = 0.15 (Visible Denoising),284039,223722,507761,489365,32.75,1.51,10.42,0.28,4.52,86.34,1.14
+L3_WholeBurst,Causal,C9: Loss — w/o Bone & Velocity Regularization (L_pos only),284039,223722,507761,489365,32.97,1.62,10.17,0.3,4.53,85.81,0.89
+L3_WholeBurst,Causal,C10: Loss — + Second-Order Jerk Regularization (lambda_acc=1.0),284039,223722,507761,489365,33.84,0.81,10.33,0.15,4.52,86.14,0.99
+L4_Compound,Causal,"C0: Full KAR-STGCN Sys.B (Canonical L=4, C=88, alpha_vis=0.00)",284039,223722,507761,489365,36.78,2.82,14.03,0.8,5.27,84.27,0.64
+L4_Compound,Causal,C1: w/o Dilated Bridge B_temp (Direct 2x2 Carrier -> ST-GCN),172571,223722,396293,377897,36.68,1.07,14.0,0.3,5.49,83.98,0.85
+L4_Compound,Causal,C2: Graph — Fixed Kinematic Tree Only (w/o Palm-Arch & a_res),282275,223722,505997,487601,36.85,2.59,14.05,0.73,5.33,84.33,0.79
+L4_Compound,Causal,C3: Graph — Fixed Tree+PalmArch (w/o Learnable Residual a_res),282275,223722,505997,487601,36.41,2.8,13.92,0.79,5.31,84.23,0.22
+L4_Compound,Causal,C4: Graph — Identity I_21 (No Spatial Graph Message Passing),282275,223722,505997,487601,37.64,3.12,14.27,0.88,4.95,84.58,0.62
+L4_Compound,Causal,C5: w/o Joint-Context Attention Modulation (ctx_att),274275,223722,497997,479601,40.74,0.06,15.14,0.01,5.28,84.35,0.46
+L4_Compound,Causal,C6: w/o Finite-Difference Velocity Input Channel,284039,223722,507761,489365,41.7,0.13,15.41,0.04,5.16,83.99,0.51
+L4_Compound,Causal,C7: Shallow Depth L = 3 ST-GCN Blocks (C=88),242085,223722,465807,447411,38.73,2.09,14.58,0.59,5.24,83.74,0.43
+L4_Compound,Causal,C8: Soft Visibility Gate alpha_vis = 0.15 (Visible Denoising),284039,223722,507761,489365,36.83,2.56,14.19,0.73,5.25,83.87,0.47
+L4_Compound,Causal,C9: Loss — w/o Bone & Velocity Regularization (L_pos only),284039,223722,507761,489365,37.05,2.41,14.1,0.68,5.3,84.13,0.6
+L4_Compound,Causal,C10: Loss — + Second-Order Jerk Regularization (lambda_acc=1.0),284039,223722,507761,489365,37.02,2.14,14.1,0.6,5.27,84.25,0.66
+L4_Compound,Offline,"A0: Full KAR-STGCN Sys.A (Canonical L=4, C=88, alpha_vis=0.00)",284039,223722,507761,489365,19.41,0.09,9.13,0.03,4.35,87.56,1.04
+L4_Compound,Offline,A1: Sys.A w/o Dilated Bridge B_temp (Direct RTS Carrier -> GCN),172571,223722,396293,377897,20.06,0.08,9.31,0.02,4.47,87.83,0.34
+L4_Compound,Offline,A2: Sys.A Identity Graph I_21 (No Spatial Graph),282275,223722,505997,487601,19.25,0.08,9.09,0.02,4.21,87.89,1.1
+L4_Compound,Offline,A3: Sys.A Shallow Depth L = 3 ST-GCN Blocks (C=88),242085,223722,465807,447411,19.38,0.07,9.12,0.02,4.36,88.09,0.7
+L4_Compound,Offline,A4: Sys.A Soft Visibility Gate alpha_vis = 0.15,284039,223722,507761,489365,19.34,0.09,8.8,0.03,4.24,87.57,0.7
