@@ -533,6 +533,11 @@ class DifferentiableKinematicProjection(nn.Module):
 
 
 def apply_rigid_bone_hinge_projection_np(P_hat_mm: np.ndarray, P_obs_mm: np.ndarray, V_mask: np.ndarray, causal: bool = False) -> np.ndarray:
+    _squeeze_3d = (np.asarray(P_hat_mm).ndim == 3)
+    if _squeeze_3d:
+        P_hat_mm = np.asarray(P_hat_mm)[None, ...]
+        P_obs_mm = np.asarray(P_obs_mm)[None, ...]
+        V_mask = np.asarray(V_mask)[None, ...]
     norm = VisibilityGuardedNormalizer()
     N = P_hat_mm.shape[0]
     proj_layer = DifferentiableKinematicProjection(causal=causal).eval()
@@ -555,7 +560,7 @@ def apply_rigid_bone_hinge_projection_np(P_hat_mm: np.ndarray, P_obs_mm: np.ndar
             wa_arr = np.stack(w_anc_list)
             ds_arr = np.stack(d_sc_list)
             out_mm[st:ed] = t_proj * ds_arr[:, :, None, None] + wa_arr[:, :, None, :]
-    return out_mm
+    return (out_mm[0] if _squeeze_3d else out_mm)
 
 
 class FusedKinematicSTGCNBlock(nn.Module):

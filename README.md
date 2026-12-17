@@ -2,7 +2,7 @@
 
 - **Permanent Zenodo Archive (DOI):** [10.5281/zenodo.25130494](https://doi.org/10.5281/zenodo.25130494)
 - **GitHub Repository:** [https://github.com/siripornp-msu/KAR-STGCN-3D-Hand-Restoration](https://github.com/siripornp-msu/KAR-STGCN-3D-Hand-Restoration)
-- **Author:** Siriporn Noiumkar (Department of Creative Media, Faculty of Informatics, Mahasarakham University, Thailand | ORCID: `0009-0006-8444-7177`)
+- **Author:** Siriporn Noiumkar (Department of New Media, Faculty of Informatics, Mahasarakham University, Thailand | ORCID: `0009-0006-8444-7177`)
 - **Release Date:** December 13, 2026
 
 Official source code, TorchScript `TrueCachedO1StreamKARSTGCN` O(1) streaming engine, 3D `.bvh` skeletal character animations, and SHA-256 verified CSV experimental logs accompanying the manuscript submitted to the *Journal of Visual Communication and Image Representation (JVCIR — Elsevier)*:

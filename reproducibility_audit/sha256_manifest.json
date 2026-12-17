@@ -1,7 +1,7 @@
 {
-  "generated_at_utc": "2026-12-12T17:20:40.440163+00:00",
+  "generated_at_utc": "2026-12-17T17:43:39.655877+00:00",
   "principle": "Zero Estimation / 100% Real Execution",
-  "file_count": 37,
+  "file_count": 62,
   "files": [
     {
       "file": ".zenodo.json",
@@ -12,6 +12,131 @@
       "file": "05_Manuscript_KAR_STGCN_JVCIR.pdf",
       "size_bytes": 999580,
       "sha256": "7734be2ccb3cdd70f2e1348134c2274714b1e6b391b008debfd74f126e829c1b"
+    },
+    {
+      "file": "CVIU_Submission_Ready_Single_Folder\\01_Cover_Letter_CVIU.pdf",
+      "size_bytes": 158355,
+      "sha256": "aebb44efaf14d9775ac506c67b0636dbdb7f98f87d17fe4471533d981625882d"
+    },
+    {
+      "file": "CVIU_Submission_Ready_Single_Folder\\01_Cover_Letter_CVIU.tex",
+      "size_bytes": 3333,
+      "sha256": "1cf7ec9bb34bcf2d146e91841b180f0e1f1eb7febfbc8bfdda70b92d2e817dbb"
+    },
+    {
+      "file": "CVIU_Submission_Ready_Single_Folder\\02_Title_Page_CVIU.pdf",
+      "size_bytes": 221260,
+      "sha256": "fb63ad733c22a53cf7ccc736e33df6dc5e29e4d375cdd6c742df1f402edf6e35"
+    },
+    {
+      "file": "CVIU_Submission_Ready_Single_Folder\\02_Title_Page_CVIU.tex",
+      "size_bytes": 2364,
+      "sha256": "ecd8f84d24f5d6236b89ba088086a0d6df3a86eed676eda1ec24ae212caa5ab7"
+    },
+    {
+      "file": "CVIU_Submission_Ready_Single_Folder\\03_Highlights_CVIU.pdf",
+      "size_bytes": 33032,
+      "sha256": "99f306e8a1fcd7561fc6169738f6162e9cf688e5d9580f5cf60ac5935c5d2178"
+    },
+    {
+      "file": "CVIU_Submission_Ready_Single_Folder\\03_Highlights_CVIU.tex",
+      "size_bytes": 596,
+      "sha256": "c77ee7acca58c545c30cd70fae5fec0ad3dc33c44a3d0d51724a67d09174e3d7"
+    },
+    {
+      "file": "CVIU_Submission_Ready_Single_Folder\\04_Declaration_of_Interest_CVIU.pdf",
+      "size_bytes": 150096,
+      "sha256": "f2522d3c9223017a0fa631b2ff2970ac340b0c10f6059772d5238e6f1aae42ad"
+    },
+    {
+      "file": "CVIU_Submission_Ready_Single_Folder\\04_Declaration_of_Interest_CVIU.tex",
+      "size_bytes": 2333,
+      "sha256": "eade03e5b175610111ecaadf68947cbbce1923f86107e498573271d93143eae4"
+    },
+    {
+      "file": "CVIU_Submission_Ready_Single_Folder\\04b_Graphical_Abstract_CVIU.pdf",
+      "size_bytes": 57547,
+      "sha256": "45d618352902cb221cc8330914842602daa19ee51ad061494a28e451e8011e7d"
+    },
+    {
+      "file": "CVIU_Submission_Ready_Single_Folder\\05_Manuscript_KAR_STGCN_CVIU.pdf",
+      "size_bytes": 1000532,
+      "sha256": "381574188271b0461e24c4f31b6e671c6db0f5ebb8b89370935fb942edfa100f"
+    },
+    {
+      "file": "CVIU_Submission_Ready_Single_Folder\\05_Manuscript_KAR_STGCN_CVIU.tex",
+      "size_bytes": 94597,
+      "sha256": "1f5159a1b4aa16421ed2c9e8c56fa13e30b5389c108287640cc6814525a8f5d5"
+    },
+    {
+      "file": "CVIU_Submission_Ready_Single_Folder\\06_Supplementary_Material_CVIU.pdf",
+      "size_bytes": 153445,
+      "sha256": "e6461c56d2fdcc54d9d10808528c7e48fd6e581e598d4ef452c1dbcdc6338260"
+    },
+    {
+      "file": "CVIU_Submission_Ready_Single_Folder\\06_Supplementary_Material_CVIU.tex",
+      "size_bytes": 32174,
+      "sha256": "7ece837408aa99c38f3be82b3db38aa6be5df179052523937ac0c894a0483a4f"
+    },
+    {
+      "file": "CVIU_Submission_Ready_Single_Folder\\10_ZERO_BIAS_AUDIT_AND_SHA256_CERTIFICATE.json",
+      "size_bytes": 6096,
+      "sha256": "5a8783746d69353c69078d937155fe2c9fb41f8f0f8d0118297f740710da4e79"
+    },
+    {
+      "file": "CVIU_Submission_Ready_Single_Folder\\10_ZERO_BIAS_AUDIT_AND_SHA256_CERTIFICATE.md",
+      "size_bytes": 4784,
+      "sha256": "270db4ac5156db94c804c419bc738b8beea3703806960854cee3f22a8ea491ca"
+    },
+    {
+      "file": "CVIU_Submission_Ready_Single_Folder\\figures\\fig1_system_overview.pdf",
+      "size_bytes": 74036,
+      "sha256": "74962729b04330bf91799e2044e0dd855f5fbc25862dc5e2a140c00f9570cf7d"
+    },
+    {
+      "file": "CVIU_Submission_Ready_Single_Folder\\figures\\fig2_fair_5seed_benchmarks.pdf",
+      "size_bytes": 39525,
+      "sha256": "7ef350323fbdc9309a1fc87b4fb19e4f4a04a16fc96ff78523d9fc51d2000497"
+    },
+    {
+      "file": "CVIU_Submission_Ready_Single_Folder\\figures\\fig3_duallmc2_geom_and_tost.pdf",
+      "size_bytes": 42545,
+      "sha256": "4061a615534fdaffb6e73ff1d414b981ec9cb33a9433b5c0183f57fbf44592c5"
+    },
+    {
+      "file": "CVIU_Submission_Ready_Single_Folder\\figures\\fig4_multiseq_skinned_hand_meshes.pdf",
+      "size_bytes": 232970,
+      "sha256": "a8f021a9a6a4910ada2a92583cd3e82d944ab971cc63b73a47a3d201178bb34c"
+    },
+    {
+      "file": "CVIU_Submission_Ready_Single_Folder\\figures\\fig5_fair_so3_pareto_and_o1_scaling.pdf",
+      "size_bytes": 43940,
+      "sha256": "2ef8b175f38aaf8e14f4485771567f8b10349e0d27877e3fa92599802821f510"
+    },
+    {
+      "file": "CVIU_Submission_Ready_Single_Folder\\verified_macros.tex",
+      "size_bytes": 3115,
+      "sha256": "17ac9c17b09dae9f81f7018d9e08aa2c8f167e9080cfb2e1c37694ab1eaedc0d"
+    },
+    {
+      "file": "Elsevier_Portal_Ready_Uploads\\01_Cover_Letter_New_Submission_JVCIR.pdf",
+      "size_bytes": 98100,
+      "sha256": "4d77d211611af44dc6628f6eebe42055d5b90e1aa707f2195d723e44eaa1c8fe"
+    },
+    {
+      "file": "Elsevier_Portal_Ready_Uploads\\JVCI\\06_Supplementary_Material_JVCIR.pdf",
+      "size_bytes": 153445,
+      "sha256": "a7925142326f49c030205953083b00d2bb2b39792b9267c6ae69d4b3a600f42a"
+    },
+    {
+      "file": "Elsevier_Portal_Ready_Uploads\\JVCI\\JVCI-26-4581.pdf",
+      "size_bytes": 2498169,
+      "sha256": "08ab8fa3a46c0451c8d0daa44861678ef3d41746be859c1ad249bc652dfc629c"
+    },
+    {
+      "file": "Elsevier_Portal_Ready_Uploads\\JVCI\\Send Ad Hoc Email - JVCI-26-4581 - Journal of Visual Communication and Image Representation (Editorial Manager).pdf",
+      "size_bytes": 101388,
+      "sha256": "abc985f72ff822bb333a3044d9a410dba8b11ea0619fec21603e7454f9679e3c"
     },
     {
       "file": "JVCIR_Submission_Package_Final\\01_Cover_Letter_JVCIR.pdf",
@@ -180,8 +305,8 @@
     },
     {
       "file": "README.md",
-      "size_bytes": 1960,
-      "sha256": "05d54f063178eebe39e1a12057a62f0cf68d4e9e9ec5c3a0a6831cd56f5fbbc9"
+      "size_bytes": 1955,
+      "sha256": "39adf9df21f879a3b604fecec16f859c9e6a1eee5f9f8f27b52a46e8831446ec"
     },
     {
       "file": "verified_macros_v7.tex",
