@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software or benchmark artifacts, please cite our CVIU paper and Zenodo archive."
+message: "If you use this software or benchmark artifacts, please cite our paper and Zenodo archive."
 title: "Fair-Input 3D Hand Trajectory Restoration: Parameter-Free State-Space Stabilization, O(1) Causal Streaming, and Regime-Matched SO(3) Character Retargeting"
 type: software
 authors:
