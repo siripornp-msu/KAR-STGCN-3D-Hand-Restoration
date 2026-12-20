@@ -1,15 +1,17 @@
 {
-  "title": "KAR-STGCN: 3D Hand Trajectory Restoration, O(1) Causal Streaming, and Regime-Matched SO(3) Retargeting",
+  "title": "Fair-Input 3D Hand Trajectory Restoration: Parameter-Free State-Space Stabilization, O(1) Causal Streaming, and Regime-Matched SO(3) Character Retargeting",
   "upload_type": "software",
   "creators": [
     {
       "name": "Noiumkar, Siriporn",
-      "affiliation": "Mahasarakham University, Thailand",
+      "affiliation": "Department of New Media, Faculty of Informatics, Mahasarakham University, Maha Sarakham, Thailand",
       "orcid": "0009-0006-8444-7177"
     }
   ],
   "license": "MIT",
   "notes": "Generated from verified real-execution artifacts (Zero Estimation). Populate 'doi' / 'prereserve_doi' only after Zenodo deposit.",
   "doi": "10.5281/zenodo.25130494",
-  "url": "https://doi.org/10.5281/zenodo.25130494"
+  "url": "https://doi.org/10.5281/zenodo.25130494",
+  "version": "7.0.0",
+  "publication_date": "2026-12-20"
 }

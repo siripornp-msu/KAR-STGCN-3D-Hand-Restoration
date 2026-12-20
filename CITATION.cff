@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software or benchmark artifacts, please cite our JVCIR paper and Zenodo archive."
+message: "If you use this software or benchmark artifacts, please cite our CVIU paper and Zenodo archive."
 title: "Fair-Input 3D Hand Trajectory Restoration: Parameter-Free State-Space Stabilization, O(1) Causal Streaming, and Regime-Matched SO(3) Character Retargeting"
 type: software
 authors:
@@ -11,4 +11,4 @@ doi: "10.5281/zenodo.25130494"
 url: "https://doi.org/10.5281/zenodo.25130494"
 repository-code: "https://github.com/siripornp-msu/KAR-STGCN-3D-Hand-Restoration"
 license: MIT
-date-released: "2026-12-13"
+date-released: '2026-12-20'

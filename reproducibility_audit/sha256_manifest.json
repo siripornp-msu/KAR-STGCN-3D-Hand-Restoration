@@ -1,12 +1,12 @@
 {
-  "generated_at_utc": "2026-12-17T17:43:39.655877+00:00",
+  "generated_at_utc": "2026-12-20T13:48:28.526015+00:00",
   "principle": "Zero Estimation / 100% Real Execution",
   "file_count": 62,
   "files": [
     {
       "file": ".zenodo.json",
-      "size_bytes": 435,
-      "sha256": "24fa5ef6036256117c4fb0d88e87441ac83b1ab1752fe24356c436079f2fecdd"
+      "size_bytes": 558,
+      "sha256": "b50208367948d55597545b497c0ab19dba88b90bf3395bc27364cc35997707aa"
     },
     {
       "file": "05_Manuscript_KAR_STGCN_JVCIR.pdf",
@@ -15,18 +15,18 @@
     },
     {
       "file": "CVIU_Submission_Ready_Single_Folder\\01_Cover_Letter_CVIU.pdf",
-      "size_bytes": 158355,
-      "sha256": "aebb44efaf14d9775ac506c67b0636dbdb7f98f87d17fe4471533d981625882d"
+      "size_bytes": 158353,
+      "sha256": "4ad4d5a789a0ccb3f47fc2b8cbf3a02ef109e80d660c179551dc01cb786b0c59"
     },
     {
       "file": "CVIU_Submission_Ready_Single_Folder\\01_Cover_Letter_CVIU.tex",
       "size_bytes": 3333,
-      "sha256": "1cf7ec9bb34bcf2d146e91841b180f0e1f1eb7febfbc8bfdda70b92d2e817dbb"
+      "sha256": "a8c53e2e5efe6455b140b0dc798c65aef3d0589d8d172c593c250b55d7012b48"
     },
     {
       "file": "CVIU_Submission_Ready_Single_Folder\\02_Title_Page_CVIU.pdf",
       "size_bytes": 221260,
-      "sha256": "fb63ad733c22a53cf7ccc736e33df6dc5e29e4d375cdd6c742df1f402edf6e35"
+      "sha256": "e9667064a78fa597cf047fbdccbe7fe1a50df278d0a8319967874a3a4f50c3fc"
     },
     {
       "file": "CVIU_Submission_Ready_Single_Folder\\02_Title_Page_CVIU.tex",
@@ -36,7 +36,7 @@
     {
       "file": "CVIU_Submission_Ready_Single_Folder\\03_Highlights_CVIU.pdf",
       "size_bytes": 33032,
-      "sha256": "99f306e8a1fcd7561fc6169738f6162e9cf688e5d9580f5cf60ac5935c5d2178"
+      "sha256": "c3550b8982108be67abf8cb36631d63eae4a4f6e6c22bfe537bb5ad5ffc6e24e"
     },
     {
       "file": "CVIU_Submission_Ready_Single_Folder\\03_Highlights_CVIU.tex",
@@ -46,7 +46,7 @@
     {
       "file": "CVIU_Submission_Ready_Single_Folder\\04_Declaration_of_Interest_CVIU.pdf",
       "size_bytes": 150096,
-      "sha256": "f2522d3c9223017a0fa631b2ff2970ac340b0c10f6059772d5238e6f1aae42ad"
+      "sha256": "65856392b8b661f168b4b45607ea3cdf430526f5677cfa79cb9c0dc27eb66198"
     },
     {
       "file": "CVIU_Submission_Ready_Single_Folder\\04_Declaration_of_Interest_CVIU.tex",
@@ -61,7 +61,7 @@
     {
       "file": "CVIU_Submission_Ready_Single_Folder\\05_Manuscript_KAR_STGCN_CVIU.pdf",
       "size_bytes": 1000532,
-      "sha256": "381574188271b0461e24c4f31b6e671c6db0f5ebb8b89370935fb942edfa100f"
+      "sha256": "1e195575810dabcc43367d9d37347cdf63a68b4e185b1dade8c37b8b74d9e845"
     },
     {
       "file": "CVIU_Submission_Ready_Single_Folder\\05_Manuscript_KAR_STGCN_CVIU.tex",
@@ -71,7 +71,7 @@
     {
       "file": "CVIU_Submission_Ready_Single_Folder\\06_Supplementary_Material_CVIU.pdf",
       "size_bytes": 153445,
-      "sha256": "e6461c56d2fdcc54d9d10808528c7e48fd6e581e598d4ef452c1dbcdc6338260"
+      "sha256": "2925b559dc49b1771e1fcb69e043df1cac91fbe3c0a38ad94ad640ea5def924f"
     },
     {
       "file": "CVIU_Submission_Ready_Single_Folder\\06_Supplementary_Material_CVIU.tex",
@@ -80,13 +80,13 @@
     },
     {
       "file": "CVIU_Submission_Ready_Single_Folder\\10_ZERO_BIAS_AUDIT_AND_SHA256_CERTIFICATE.json",
-      "size_bytes": 6096,
-      "sha256": "5a8783746d69353c69078d937155fe2c9fb41f8f0f8d0118297f740710da4e79"
+      "size_bytes": 6888,
+      "sha256": "d7a09e80cb0d4eb973afe72ca09779104ebc59c7b0a8d9afe7c72ccf9c82f821"
     },
     {
       "file": "CVIU_Submission_Ready_Single_Folder\\10_ZERO_BIAS_AUDIT_AND_SHA256_CERTIFICATE.md",
-      "size_bytes": 4784,
-      "sha256": "270db4ac5156db94c804c419bc738b8beea3703806960854cee3f22a8ea491ca"
+      "size_bytes": 4882,
+      "sha256": "ab8c02221b96c79bad7c683571bfc5aec2d057e5620f42c4c35b7a5dc90018a3"
     },
     {
       "file": "CVIU_Submission_Ready_Single_Folder\\figures\\fig1_system_overview.pdf",
@@ -305,8 +305,8 @@
     },
     {
       "file": "README.md",
-      "size_bytes": 1955,
-      "sha256": "39adf9df21f879a3b604fecec16f859c9e6a1eee5f9f8f27b52a46e8831446ec"
+      "size_bytes": 1937,
+      "sha256": "69eb61ac75940639cee7cca51560f11422b597cbd5de2b9eb19145045ada8cd4"
     },
     {
       "file": "verified_macros_v7.tex",

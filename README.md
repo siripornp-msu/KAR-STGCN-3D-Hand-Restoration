@@ -5,7 +5,7 @@
 - **Author:** Siriporn Noiumkar (Department of New Media, Faculty of Informatics, Mahasarakham University, Thailand | ORCID: `0009-0006-8444-7177`)
 - **Release Date:** December 13, 2026
 
-Official source code, TorchScript `TrueCachedO1StreamKARSTGCN` O(1) streaming engine, 3D `.bvh` skeletal character animations, and SHA-256 verified CSV experimental logs accompanying the manuscript submitted to the *Journal of Visual Communication and Image Representation (JVCIR — Elsevier)*:
+Official source code, TorchScript `TrueCachedO1StreamKARSTGCN` O(1) streaming engine, 3D `.bvh` skeletal character animations, and SHA-256 verified CSV experimental logs accompanying the manuscript submitted to the *Computer Vision and Image Understanding (CVIU — Elsevier)*:
 
 > **Fair-Input 3D Hand Trajectory Restoration: Parameter-Free State-Space Stabilization, O(1) Causal Streaming, and Regime-Matched SO(3) Character Retargeting**
 
